@@ -1,7 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
-    "src/index.ts",
     "src/App.tsx",
     "src/types/index.ts",
     "src/services/index.ts",
@@ -20,6 +19,7 @@
   ],
   "project": [
     "src/**/*.{ts,tsx,js,jsx}",
+    "src/**/*.css",
     "cypress/**/*.{ts,tsx,js}",
     "scripts/**/*.{js,mjs,cjs,ts}",
     "*.{ts,js,mjs,cjs}"
