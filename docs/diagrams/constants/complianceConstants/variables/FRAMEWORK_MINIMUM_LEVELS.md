@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.170**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.171**](../../../README.md)
 
 ***
 
@@ -8,6 +8,6 @@
 
 > `const` **FRAMEWORK\_MINIMUM\_LEVELS**: `Record`\<`string`, \{ `availability`: [`SecurityLevel`](../../../types/cia/type-aliases/SecurityLevel.md); `integrity`: [`SecurityLevel`](../../../types/cia/type-aliases/SecurityLevel.md); `confidentiality`: [`SecurityLevel`](../../../types/cia/type-aliases/SecurityLevel.md); \}\>
 
-Defined in: [constants/complianceConstants.ts:186](https://github.com/Hack23/cia-compliance-manager/blob/276996e15a71466c7b9b1aed3e1a103db89356a5/src/constants/complianceConstants.ts#L186)
+Defined in: [constants/complianceConstants.ts:186](https://github.com/Hack23/cia-compliance-manager/blob/13b988056aeceaed55bd44861f8bd54b1d043c4c/src/constants/complianceConstants.ts#L186)
 
 Minimum security levels required for each framework

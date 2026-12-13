@@ -157,12 +157,12 @@ FN:105,(anonymous_3)
 FN:106,(anonymous_4)
 FN:122,(anonymous_5)
 FN:125,(anonymous_6)
-FN:197,callback
-FN:226,label
+FN:197,(anonymous_7)
+FN:226,(anonymous_8)
 FN:243,(anonymous_9)
 FN:251,(anonymous_10)
 FNF:11
-FNH:9
+FNH:7
 FNDA:52,(anonymous_0)
 FNDA:132,(anonymous_1)
 FNDA:42,(anonymous_2)
@@ -170,8 +170,8 @@ FNDA:0,(anonymous_3)
 FNDA:0,(anonymous_4)
 FNDA:42,(anonymous_5)
 FNDA:47,(anonymous_6)
-FNDA:47,callback
-FNDA:47,label
+FNDA:0,(anonymous_7)
+FNDA:0,(anonymous_8)
 FNDA:1,(anonymous_9)
 FNDA:44,(anonymous_10)
 DA:15,9
@@ -1333,7 +1333,7 @@ FN:129,render
 FNF:5
 FNH:5
 FNDA:564,constructor
-FNDA:22,getDerivedStateFromError
+FNDA:50,getDerivedStateFromError
 FNDA:25,componentDidCatch
 FNDA:1,(anonymous_3)
 FNDA:1010,render
@@ -2327,7 +2327,7 @@ FNDA:110,(anonymous_7)
 FNDA:52,(anonymous_8)
 FNDA:330,(anonymous_9)
 FNDA:53,getDefaultExpertise
-DA:28,4
+DA:28,3
 DA:39,103
 DA:48,103
 DA:50,53
@@ -6466,7 +6466,7 @@ FNDA:222,constructor
 FNDA:189,initialize
 FNDA:34,getCIAOptions_2
 FNDA:34,getComponentDetails
-FNDA:17,normalizeLevel
+FNDA:18,normalizeLevel
 FNDA:6,getROIEstimate
 FNDA:7,getROIEstimates
 FNDA:7,securityLevelToROIKey
@@ -7512,9 +7512,9 @@ FN:391,getComplianceStatusForTest
 FN:445,getMockComplianceGapAnalysis
 FNF:14
 FNH:10
-FNDA:3,getComplianceStatusText
-FNDA:3,getComplianceStatus
-FNDA:3,getFrameworkDescription
+FNDA:5,getComplianceStatusText
+FNDA:1,getComplianceStatus
+FNDA:1,getFrameworkDescription
 FNDA:4,createMockComplianceStatus
 FNDA:5,createMockGapAnalysis
 FNDA:11,createLevelBasedComplianceStatus
@@ -7673,7 +7673,7 @@ FN:352,formatErrorForDisplay
 FNF:8
 FNH:8
 FNDA:3,(anonymous_0)
-FNDA:3,getInstance
+FNDA:6,getInstance
 FNDA:3,constructor
 FNDA:4,logError
 FNDA:22,getUserFriendlyMessage
@@ -9885,7 +9885,7 @@ FNDA:7,handleArrowKeyNavigation
 FNDA:3,getMetricAccessibleName
 FNDA:11,getLiveRegion
 FNDA:11,announceToScreenReader
-FNDA:7,(anonymous_14)
+FNDA:6,(anonymous_14)
 FNDA:2,(anonymous_15)
 FNDA:6,meetsContrastRequirement
 FNDA:6,calculateContrastRatio
@@ -9979,7 +9979,7 @@ DA:551,11
 DA:552,16
 DA:553,16
 DA:556,11
-DA:557,7
+DA:557,6
 DA:559,11
 DA:561,11
 DA:562,2

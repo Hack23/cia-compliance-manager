@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.170**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.171**](../../../README.md)
 
 ***
 
@@ -8,6 +8,6 @@
 
 > **SecurityLevelKey** = `"NONE"` \| `"LOW"` \| `"MODERATE"` \| `"HIGH"` \| `"VERY_HIGH"`
 
-Defined in: [constants/appConstants.ts:9](https://github.com/Hack23/cia-compliance-manager/blob/276996e15a71466c7b9b1aed3e1a103db89356a5/src/constants/appConstants.ts#L9)
+Defined in: [constants/appConstants.ts:9](https://github.com/Hack23/cia-compliance-manager/blob/13b988056aeceaed55bd44861f8bd54b1d043c4c/src/constants/appConstants.ts#L9)
 
 Type for security level constant keys

@@ -2307,7 +2307,7 @@ export function isSecurityResource(value: unknown): boolean {
  * @param value - The value to check
  * @returns True if the value has the required widget properties
  */
-export function <span class="fstat-no" title="function not covered" >hasWidgetProps(v</span>alue: unknown): boolean {
+export function <span class="fstat-no" title="function not covered" >hasWidgetProps(</span>value: unknown): boolean {
 <span class="cstat-no" title="statement not covered" >  return (</span>
     isObject(value) &amp;&amp;
     typeof value.title === "string" &amp;&amp;
@@ -2383,7 +2383,7 @@ export function isComplianceStatus(obj: unknown): boolean {
     typeof typedObj.complianceScore !== "number"
   )
 <span class="cstat-no" title="statement not covered" >    return false;</span>
-  <span class="missing-if-branch" title="if path not taken" >I</span>if (typedObj.score !== undefined &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >typeof typedObj.score !== "number") <span class="cstat-no" title="statement not covered" >r</span>eturn false;</span>
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (typedObj.score !== undefined &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >typeof typedObj.score !== "number")</span> <span class="cstat-no" title="statement not covered" >return false;</span>
 &nbsp;
   return true;
 }
@@ -2697,7 +2697,7 @@ export function getImplementationCost(costObj: unknown): number {
  * @param value - Value to check
  * @returns Whether the value is a valid business impact category
  */
-export function <span class="fstat-no" title="function not covered" >isBusinessImpactCategory(v</span>alue: unknown): boolean {
+export function <span class="fstat-no" title="function not covered" >isBusinessImpactCategory(</span>value: unknown): boolean {
 <span class="cstat-no" title="statement not covered" >  if (typeof value !== "string") <span class="cstat-no" title="statement not covered" >return false;</span></span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  return [</span>
@@ -2715,7 +2715,7 @@ export function <span class="fstat-no" title="function not covered" >isBusinessI
  * @param value - Value to check
  * @returns Whether the value is a valid compliance framework name
  */
-export function <span class="fstat-no" title="function not covered" >isComplianceFrameworkName(v</span>alue: unknown): boolean {
+export function <span class="fstat-no" title="function not covered" >isComplianceFrameworkName(</span>value: unknown): boolean {
 <span class="cstat-no" title="statement not covered" >  if (typeof value !== "string") <span class="cstat-no" title="statement not covered" >return false;</span></span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  return [</span>
@@ -2735,7 +2735,7 @@ export function <span class="fstat-no" title="function not covered" >isComplianc
  * @param value - Value to check
  * @returns Whether the value is a valid compliance framework object
  */
-export function <span class="fstat-no" title="function not covered" >isComplianceFrameworkObject(v</span>alue: unknown): boolean {
+export function <span class="fstat-no" title="function not covered" >isComplianceFrameworkObject(</span>value: unknown): boolean {
 <span class="cstat-no" title="statement not covered" >  if (!value || typeof value !== "object") <span class="cstat-no" title="statement not covered" >return false;</span></span>
 &nbsp;
   const obj = <span class="cstat-no" title="statement not covered" >value as Record&lt;string, unknown&gt;;</span>
@@ -2753,7 +2753,7 @@ export function <span class="fstat-no" title="function not covered" >isComplianc
  * @param value - Value to check
  * @returns Whether the value is a valid risk level
  */
-export function <span class="fstat-no" title="function not covered" >isRiskLevel(v</span>alue: unknown): boolean {
+export function <span class="fstat-no" title="function not covered" >isRiskLevel(</span>value: unknown): boolean {
 <span class="cstat-no" title="statement not covered" >  if (typeof value !== "string") <span class="cstat-no" title="statement not covered" >return false;</span></span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  return [</span>
@@ -2778,7 +2778,7 @@ export function <span class="fstat-no" title="function not covered" >isRiskLevel
  * @param value - Value to check
  * @returns Whether the value is a valid widget
  */
-export function <span class="fstat-no" title="function not covered" >isWidget(v</span>alue: unknown): boolean {
+export function <span class="fstat-no" title="function not covered" >isWidget(</span>value: unknown): boolean {
 <span class="cstat-no" title="statement not covered" >  if (!value || typeof value !== "object") <span class="cstat-no" title="statement not covered" >return false;</span></span>
 &nbsp;
   const obj = <span class="cstat-no" title="statement not covered" >value as Record&lt;string, unknown&gt;;</span>
@@ -2796,7 +2796,7 @@ export function <span class="fstat-no" title="function not covered" >isWidget(v<
  * @param value - Value to check
  * @returns Whether the value is a valid widget type
  */
-export function <span class="fstat-no" title="function not covered" >isWidgetType(v</span>alue: unknown): boolean {
+export function <span class="fstat-no" title="function not covered" >isWidgetType(</span>value: unknown): boolean {
 <span class="cstat-no" title="statement not covered" >  if (typeof value !== "string") <span class="cstat-no" title="statement not covered" >return false;</span></span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  return [</span>
@@ -2928,7 +2928,7 @@ export const <span class="fstat-no" title="function not covered" >toSecurityLeve
  * @param value The value to check
  * @returns Whether the value is a valid StatusType
  */
-export function <span class="fstat-no" title="function not covered" >isStatusType(v</span>alue: unknown): value is StatusType {
+export function <span class="fstat-no" title="function not covered" >isStatusType(</span>value: unknown): value is StatusType {
 <span class="cstat-no" title="statement not covered" >  if (typeof value !== "string") <span class="cstat-no" title="statement not covered" >return false;</span></span>
 &nbsp;
   const validStatusTypes: StatusType[] = <span class="cstat-no" title="statement not covered" >[</span>
@@ -2981,8 +2981,8 @@ export function hasMethod&lt;T extends object, K extends PropertyKey&gt;(
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-06T17:26:32.982Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-13T16:21:08.220Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

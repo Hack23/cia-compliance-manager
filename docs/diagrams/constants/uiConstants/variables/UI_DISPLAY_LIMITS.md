@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.170**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.171**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > `const` **UI\_DISPLAY\_LIMITS**: `object`
 
-Defined in: [constants/uiConstants.ts:113](https://github.com/Hack23/cia-compliance-manager/blob/276996e15a71466c7b9b1aed3e1a103db89356a5/src/constants/uiConstants.ts#L113)
+Defined in: [constants/uiConstants.ts:113](https://github.com/Hack23/cia-compliance-manager/blob/13b988056aeceaed55bd44861f8bd54b1d043c4c/src/constants/uiConstants.ts#L113)
 
 UI display limits for compact layouts
 

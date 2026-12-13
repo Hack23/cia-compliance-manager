@@ -1586,7 +1586,7 @@ const SecurityResourcesWidget: React.FC&lt;SecurityResourcesWidgetProps&gt; = ({
     );
 &nbsp;
     observer.observe(widgetElement);
-<span class="fstat-no" title="function not covered" >    expandFiltersForWideLayout(() =&gt; <span class="cstat-no" title="statement not covered" >w</span>idgetElement.getBoundingClientRect().width)</span>;
+<span class="fstat-no" title="function not covered" >    expandFiltersForWideLayout(()</span> =&gt; <span class="cstat-no" title="statement not covered" >widgetElement.getBoundingClientRect().width)</span>;
 &nbsp;
     return (): void =&gt; {
       observer.disconnect();
@@ -1820,7 +1820,7 @@ const SecurityResourcesWidget: React.FC&lt;SecurityResourcesWidgetProps&gt; = ({
           &gt;
             &lt;button
               type="button"
-<span class="fstat-no" title="function not covered" >              onClick={() =&gt; <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >s</span>etShowFilters((v</span>) =&gt; <span class="cstat-no" title="statement not covered" >!v)</span>}</span>
+<span class="fstat-no" title="function not covered" >              onClick={()</span> =&gt; <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >setShowFilters((v</span>) =&gt; <span class="cstat-no" title="statement not covered" >!v)</span>}</span>
               aria-expanded={showFilters}
               aria-controls={`${testId}-filters-panel`}
               className={cn(
@@ -1898,7 +1898,7 @@ const SecurityResourcesWidget: React.FC&lt;SecurityResourcesWidgetProps&gt; = ({
                           ? "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
                           : <span class="branch-1 cbranch-no" title="branch not covered" >"bg-gray-100 hover:bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"</span>
                       )}
-<span class="fstat-no" title="function not covered" >                      onClick={() =&gt; <span class="cstat-no" title="statement not covered" >h</span>andleCategorySelect(null)}</span>
+<span class="fstat-no" title="function not covered" >                      onClick={()</span> =&gt; <span class="cstat-no" title="statement not covered" >handleCategorySelect(null)}</span>
                       data-testid={SECURITY_RESOURCES_WIDGET_IDS.button('category-all')}
                       aria-pressed={selectedCategory === null}
                     &gt;
@@ -1916,7 +1916,7 @@ const SecurityResourcesWidget: React.FC&lt;SecurityResourcesWidgetProps&gt; = ({
                             ? <span class="branch-0 cbranch-no" title="branch not covered" >"bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"</span>
                             : "bg-gray-100 hover:bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
                         )}
-<span class="fstat-no" title="function not covered" >                        onClick={() =&gt; <span class="cstat-no" title="statement not covered" >h</span>andleCategorySelect(category)}</span>
+<span class="fstat-no" title="function not covered" >                        onClick={()</span> =&gt; <span class="cstat-no" title="statement not covered" >handleCategorySelect(category)}</span>
                         data-testid={SECURITY_RESOURCES_WIDGET_IDS.button(`category-${index}`)}
                         aria-pressed={selectedCategory === category}
                       &gt;
@@ -1967,7 +1967,7 @@ const SecurityResourcesWidget: React.FC&lt;SecurityResourcesWidgetProps&gt; = ({
                 &lt;h3 className="text-subheading font-medium"&gt;Security Resources&lt;/h3&gt;
                 &lt;div className="text-body text-gray-600 dark:text-gray-400"&gt;
                   {filteredResources.length}{" "}
-                  {filteredResources.length === 1 ? <span class="branch-0 cbranch-no" title="branch not covered" >"resource" : "</span>resources"}{" "}
+                  {filteredResources.length === 1 ? <span class="branch-0 cbranch-no" title="branch not covered" >"resource" </span>: "resources"}{" "}
                   found
                 &lt;/div&gt;
               &lt;/div&gt;
@@ -1992,7 +1992,7 @@ const SecurityResourcesWidget: React.FC&lt;SecurityResourcesWidgetProps&gt; = ({
                 &lt;div className="grid grid-cols-1 lg:grid-cols-2 gap-sm"&gt;
                   {currentResources.map((resource, index) =&gt; (
                     &lt;ResourceCard
-                      key={`${resource.url || <span class="branch-1 cbranch-no" title="branch not covered" >""}-</span>${index}`}
+                      key={`${resource.url || <span class="branch-1 cbranch-no" title="branch not covered" >""}</span>-${index}`}
                       resource={resource}
                       testId={`${testId}-resource-${index}`}
                     /&gt;
@@ -2008,7 +2008,7 @@ const SecurityResourcesWidget: React.FC&lt;SecurityResourcesWidgetProps&gt; = ({
                     aria-label="Pagination"
                   &gt;
                     &lt;button
-<span class="fstat-no" title="function not covered" >                      onClick={() =&gt; <span class="cstat-no" title="statement not covered" >h</span>andlePageChange(currentPage - 1)}</span>
+<span class="fstat-no" title="function not covered" >                      onClick={()</span> =&gt; <span class="cstat-no" title="statement not covered" >handlePageChange(currentPage - 1)}</span>
                       disabled={currentPage === 1}
                       className={`relative inline-flex items-center px-2 py-2 rounded-l-md border ${
                         currentPage === 1
@@ -2023,7 +2023,7 @@ const SecurityResourcesWidget: React.FC&lt;SecurityResourcesWidgetProps&gt; = ({
                     {Array.from({ length: totalPages }).map((_, index) =&gt; (
                       &lt;button
                         key={index}
-<span class="fstat-no" title="function not covered" >                        onClick={() =&gt; <span class="cstat-no" title="statement not covered" >h</span>andlePageChange(index + 1)}</span>
+<span class="fstat-no" title="function not covered" >                        onClick={()</span> =&gt; <span class="cstat-no" title="statement not covered" >handlePageChange(index + 1)}</span>
                         className={`relative inline-flex items-center px-4 py-2 border text-body font-medium ${
                           currentPage === index + 1
                             ? "z-10 bg-blue-50 border-blue-500 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300"
@@ -2035,7 +2035,7 @@ const SecurityResourcesWidget: React.FC&lt;SecurityResourcesWidgetProps&gt; = ({
                     ))}
 &nbsp;
                     &lt;button
-<span class="fstat-no" title="function not covered" >                      onClick={() =&gt; <span class="cstat-no" title="statement not covered" >h</span>andlePageChange(currentPage + 1)}</span>
+<span class="fstat-no" title="function not covered" >                      onClick={()</span> =&gt; <span class="cstat-no" title="statement not covered" >handlePageChange(currentPage + 1)}</span>
                       disabled={currentPage === totalPages}
                       className={`relative inline-flex items-center px-2 py-2 rounded-r-md border ${
                         currentPage === totalPages
@@ -2072,8 +2072,8 @@ export default SecurityResourcesWidget;
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-06T17:26:32.866Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-13T16:21:08.115Z
             </div>
         <script src="../../../../prettify.js"></script>
         <script>

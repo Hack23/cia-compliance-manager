@@ -3794,7 +3794,7 @@ export class CIAContentService extends BaseService {
   /**
    * Get overall ROI estimates map
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etAllROIEstimates(): ROIEstimatesMap {
+  public <span class="fstat-no" title="function not covered" >getAllROIEstimates(): ROIEstimatesMap {</span>
 <span class="cstat-no" title="statement not covered" >    return this.dataProvider.roiEstimates;</span>
   }
 &nbsp;
@@ -3821,7 +3821,7 @@ export class CIAContentService extends BaseService {
   /**
    * Get component implementation details
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etComponentImplementationDetails(
+  public <span class="fstat-no" title="function not covered" >getComponentImplementationDetails(</span>
     component: CIAComponentType,
     level: SecurityLevel
   ): TechnicalImplementationDetails {
@@ -3834,7 +3834,7 @@ export class CIAContentService extends BaseService {
   /**
    * Get business impact description
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etBusinessImpactDescription(
+  public <span class="fstat-no" title="function not covered" >getBusinessImpactDescription(</span>
     component: CIAComponentType,
     level: SecurityLevel
   ): string {
@@ -3847,7 +3847,7 @@ export class CIAContentService extends BaseService {
   /**
    * Get technical description
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etTechnicalDescription(
+  public <span class="fstat-no" title="function not covered" >getTechnicalDescription(</span>
     component: CIAComponentType,
     level: SecurityLevel
   ): string {
@@ -3860,7 +3860,7 @@ export class CIAContentService extends BaseService {
   /**
    * Get detailed description
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etDetailedDescription(
+  public <span class="fstat-no" title="function not covered" >getDetailedDescription(</span>
     component: CIAComponentType,
     level: SecurityLevel
   ): BusinessImpactDetails {
@@ -3935,7 +3935,7 @@ export class CIAContentService extends BaseService {
   /**
    * Get security metrics
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etSecurityMetrics(
+  public <span class="fstat-no" title="function not covered" >getSecurityMetrics(</span>
     availabilityLevel: SecurityLevel,
     integrityLevel: SecurityLevel = <span class="branch-0 cbranch-no" title="branch not covered" >availabilityLevel,</span>
     confidentialityLevel: SecurityLevel = <span class="branch-0 cbranch-no" title="branch not covered" >availabilityLevel</span>
@@ -3950,7 +3950,7 @@ export class CIAContentService extends BaseService {
   /**
    * Get compliance status
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etComplianceStatus(
+  public <span class="fstat-no" title="function not covered" >getComplianceStatus(</span>
     availabilityLevel: SecurityLevel,
     integrityLevel: SecurityLevel,
     confidentialityLevel: SecurityLevel
@@ -3965,7 +3965,7 @@ export class CIAContentService extends BaseService {
   /**
    * Get component metrics
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etComponentMetrics(
+  public <span class="fstat-no" title="function not covered" >getComponentMetrics(</span>
     component: CIAComponentType,
     level: SecurityLevel
   ) {
@@ -3975,7 +3975,7 @@ export class CIAContentService extends BaseService {
   /**
    * Get impact metrics
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etImpactMetrics(component: CIAComponentType, level: SecurityLevel) {
+  public <span class="fstat-no" title="function not covered" >ge</span>tImpactMetrics(component: CIAComponentType, level: SecurityLevel) {
 <span class="cstat-no" title="statement not covered" >    return this.securityMetricsService.getImpactMetrics(component, level);</span>
   }
 &nbsp;
@@ -3992,14 +3992,14 @@ export class CIAContentService extends BaseService {
   /**
    * Get security level description
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etSecurityLevelDescription(level: SecurityLevel) {
+  public <span class="fstat-no" title="function not covered" >ge</span>tSecurityLevelDescription(level: SecurityLevel) {
 <span class="cstat-no" title="statement not covered" >    return this.securityMetricsService.getSecurityLevelDescription(level);</span>
   }
 &nbsp;
   /**
    * Get protection level
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etProtectionLevel(level: SecurityLevel) {
+  public <span class="fstat-no" title="function not covered" >ge</span>tProtectionLevel(level: SecurityLevel) {
 <span class="cstat-no" title="statement not covered" >    return this.securityMetricsService.getProtectionLevel(level);</span>
   }
 &nbsp;
@@ -4026,14 +4026,14 @@ export class CIAContentService extends BaseService {
   /**
    * Get risk badge variant
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etRiskBadgeVariant(riskLevel: string) {
+  public <span class="fstat-no" title="function not covered" >ge</span>tRiskBadgeVariant(riskLevel: string) {
 <span class="cstat-no" title="statement not covered" >    return this.securityMetricsService.getRiskBadgeVariant(riskLevel);</span>
   }
 &nbsp;
   /**
    * Get category icon
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etCategoryIcon(category: string) {
+  public <span class="fstat-no" title="function not covered" >ge</span>tCategoryIcon(category: string) {
 <span class="cstat-no" title="statement not covered" >    return this.businessImpactService.getCategoryIcon(category);</span>
   }
 &nbsp;
@@ -4050,7 +4050,7 @@ export class CIAContentService extends BaseService {
    * @param levels - Tuple containing exactly three security levels in order: [availability, integrity, confidentiality]
    * @returns String with implementation considerations
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etImplementationConsiderations(
+  public <span class="fstat-no" title="function not covered" >getImplementationConsiderations(</span>
     levels: [SecurityLevel, SecurityLevel, SecurityLevel]
   ): string {
 <span class="cstat-no" title="statement not covered" >    if (!levels || !Array.isArray(levels) || levels.length !== 3) {</span>
@@ -4065,21 +4065,21 @@ export class CIAContentService extends BaseService {
   /**
    * Get security icon
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etSecurityIcon(level: SecurityLevel) {
+  public <span class="fstat-no" title="function not covered" >ge</span>tSecurityIcon(level: SecurityLevel) {
 <span class="cstat-no" title="statement not covered" >    return this.securityMetricsService.getSecurityIcon(level);</span>
   }
 &nbsp;
   /**
    * Get compliant frameworks
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etCompliantFrameworks(level: SecurityLevel): string[] {
+  public <span class="fstat-no" title="function not covered" >ge</span>tCompliantFrameworks(level: SecurityLevel): string[] {
 <span class="cstat-no" title="statement not covered" >    return this.complianceService.getCompliantFrameworks(level, level, level);</span>
   }
 &nbsp;
   /**
    * Get framework description
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etFrameworkDescription(framework: string) {
+  public <span class="fstat-no" title="function not covered" >ge</span>tFrameworkDescription(framework: string) {
 <span class="cstat-no" title="statement not covered" >    return this.complianceService.getFrameworkDescription(framework);</span>
   }
 &nbsp;
@@ -4113,7 +4113,7 @@ export class CIAContentService extends BaseService {
       componentSpecificStatus.partiallyCompliantFrameworks.length &gt; 0
     ) {
       return `Current ${level} level for ${component} partially meets requirements; consider upgrading to ${
-        level === "Low" ? <span class="branch-0 cbranch-no" title="branch not covered" >"Moderate" : "</span>High"
+        level === "Low" ? <span class="branch-0 cbranch-no" title="branch not covered" >"Moderate" </span>: "High"
       } for full compliance`;
     } else <span class="missing-if-branch" title="else path not taken" >E</span>{
 <span class="cstat-no" title="statement not covered" >      return `Current ${level} level for ${component} is insufficient; upgrade to at least ${</span>
@@ -4125,7 +4125,7 @@ export class CIAContentService extends BaseService {
   /**
    * Get implementation time
    */
-<span class="fstat-no" title="function not covered" >  public g</span>etImplementationTime(level: SecurityLevel) {
+  public <span class="fstat-no" title="function not covered" >ge</span>tImplementationTime(level: SecurityLevel) {
 <span class="cstat-no" title="statement not covered" >    return this.technicalImplementationService.getImplementationTime(level);</span>
   }
 &nbsp;
@@ -4603,7 +4603,7 @@ export default defaultService;
  * @param level - Security level
  * @returns Icon representing the security level
  */
-function <span class="fstat-no" title="function not covered" >getDefaultSecurityIconImpl(l</span>evel: SecurityLevel): string {
+function <span class="fstat-no" title="function not covered" >getDefaultSecurityIconImpl(</span>level: SecurityLevel): string {
   const icons: Record&lt;SecurityLevel, string&gt; = <span class="cstat-no" title="statement not covered" >{</span>
     None: "⚠️",
     Low: "🔑",
@@ -4620,7 +4620,7 @@ function <span class="fstat-no" title="function not covered" >getDefaultSecurity
  * @param level - Security level
  * @returns Array of value points for the security level
  */
-function <span class="fstat-no" title="function not covered" >getDefaultValuePointsImpl(l</span>evel: SecurityLevel): string[] {
+function <span class="fstat-no" title="function not covered" >getDefaultValuePointsImpl(</span>level: SecurityLevel): string[] {
   const basePoints = <span class="cstat-no" title="statement not covered" >[</span>
     `Provides ${level.toLowerCase()} level of protection`,
     `Meets ${
@@ -4982,8 +4982,8 @@ function getRpoForLevel(level: SecurityLevel): string {
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-06T17:26:32.982Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-13T16:21:08.220Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

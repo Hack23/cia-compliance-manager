@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.170**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.171**](../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **isComplianceStatus**: (`obj`) => `boolean`
 
-Defined in: [utils/index.ts:189](https://github.com/Hack23/cia-compliance-manager/blob/276996e15a71466c7b9b1aed3e1a103db89356a5/src/utils/index.ts#L189)
+Defined in: [utils/index.ts:189](https://github.com/Hack23/cia-compliance-manager/blob/13b988056aeceaed55bd44861f8bd54b1d043c4c/src/utils/index.ts#L189)
 
 Checks if an object is a valid compliance status
 
