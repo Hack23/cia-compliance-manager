@@ -33,7 +33,7 @@ updates:
           - "@vitejs/*"
           - "vite-*"
 
-      # Vitest ecosystem - testing framework and coverage tools
+      # Vitest ecosystem - testing framework and coverage tools.
       vitest:
         patterns:
           - "vitest"
