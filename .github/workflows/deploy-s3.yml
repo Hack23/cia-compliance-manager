@@ -69,6 +69,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Add Cloudflare Web Analytics to static HTML
+        run: node scripts/inject-cloudflare-analytics.mjs docs
+
       - name: configure aws credentials
         uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:

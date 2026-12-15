@@ -197,6 +197,9 @@ jobs:
           cp -r build/test-results/. docs/test-results/
           echo "Test results copied at $(date)" > docs/test-results-info.txt
 
+      - name: Add Cloudflare Web Analytics to generated HTML
+        run: npm run docs:analytics
+
       # Generate the sitemap after all documentation and report HTML is present.
       - name: Generate sitemap
         run: npm run docs:sitemap

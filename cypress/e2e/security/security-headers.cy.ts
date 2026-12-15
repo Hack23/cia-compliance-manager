@@ -74,6 +74,30 @@ describe("Security Headers", () => {
         });
     });
 
+    it("should allow Cloudflare Web Analytics", () => {
+      cy.get('script[data-cf-beacon]')
+        .should("have.attr", "type", "module")
+        .and(
+          "have.attr",
+          "src",
+          "https://static.cloudflareinsights.com/beacon.min.js"
+        );
+
+      cy.get(SECURITY_HEADER_SELECTORS.CSP)
+        .should("have.attr", "content")
+        .then((content) => {
+          const cspContent = content as string;
+          expect(cspContent).to.include("https://static.cloudflareinsights.com");
+          expect(cspContent).to.include("https://cloudflareinsights.com");
+        });
+
+      cy.request("/").then((response) => {
+        const cspHeader = response.headers["content-security-policy"] as string;
+        expect(cspHeader).to.include("https://static.cloudflareinsights.com");
+        expect(cspHeader).to.include("https://cloudflareinsights.com");
+      });
+    });
+
     it("should allow required font sources for Orbitron and Share Tech Mono", () => {
       cy.get(SECURITY_HEADER_SELECTORS.CSP)
         .should("have.attr", "content")
