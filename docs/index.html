@@ -23,7 +23,7 @@
     <!-- Content Security Policy: Defines sources of content that can be loaded -->
     <meta 
       http-equiv="Content-Security-Policy" 
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; font-src 'self' data: https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com; font-src 'self' data: https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
     />
     <!-- Prevent MIME-type sniffing -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -36,14 +36,14 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     
     <title>CIA Compliance Manager</title>
-    <script type="module" crossorigin src="./assets/index-B7fWVFEK.js"></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2970031bfc314f63a29a2bd4dd566c20"}'></script><!-- End Cloudflare Web Analytics -->
+    <script type="module" crossorigin src="./assets/index-Cei50TBs.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
-    <link rel="modulepreload" crossorigin href="./assets/react-vendor-Bp1Rt95b.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-vendor-9WPb7GUD.js">
     <link rel="modulepreload" crossorigin href="./assets/chart-_MiNC5ev.js">
-    <link rel="modulepreload" crossorigin href="./assets/widgets-assessment-WaruyiTg.js">
+    <link rel="modulepreload" crossorigin href="./assets/widgets-assessment-DFUTNSvm.js">
     <link rel="stylesheet" crossorigin href="./assets/index-B3TutGhQ.css">
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2970031bfc314f63a29a2bd4dd566c20"}'></script><!-- End Cloudflare Web Analytics -->
-</head>
+  </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
