@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.171**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.172**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **isErrorWithMessage**(`error`): `error is { message: string }`
 
-Defined in: [utils/errorUtils.ts:115](https://github.com/Hack23/cia-compliance-manager/blob/13b988056aeceaed55bd44861f8bd54b1d043c4c/src/utils/errorUtils.ts#L115)
+Defined in: [utils/errorUtils.ts:115](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/utils/errorUtils.ts#L115)
 
 Type guard to check if an error has a message property
 

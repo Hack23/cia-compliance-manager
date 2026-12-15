@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.171**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.172**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getTabPanelAriaProps**(`id`, `labelledBy`, `isHidden`): `object`
 
-Defined in: [utils/accessibility.ts:205](https://github.com/Hack23/cia-compliance-manager/blob/13b988056aeceaed55bd44861f8bd54b1d043c4c/src/utils/accessibility.ts#L205)
+Defined in: [utils/accessibility.ts:205](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/utils/accessibility.ts#L205)
 
 Generate ARIA props for a tab panel
 

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.171**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.172**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getImplementationDetails**(`component`, `level`): `object`
 
-Defined in: [data/ciaOptionsData.ts:331](https://github.com/Hack23/cia-compliance-manager/blob/13b988056aeceaed55bd44861f8bd54b1d043c4c/src/data/ciaOptionsData.ts#L331)
+Defined in: [data/ciaOptionsData.ts:331](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/data/ciaOptionsData.ts#L331)
 
 Get the implementation details for a specific component and level
 

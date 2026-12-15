@@ -230,6 +230,7 @@ src/styles/utilities.css
 src/styles/variables.css
 src/test/index.ts
 src/tests/README.md
+src/tests/cloudflare-analytics-script.test.ts
 src/tests/setup-tests.ts
 src/tests/smoke.test.tsx
 src/tests/testMocks/ciaOptionsMocks.test.ts

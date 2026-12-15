@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.171**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.172**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **toStatusType**(`value`, `fallback?`): [`StatusType`](../../../types/common/StatusTypes/type-aliases/StatusType.md)
 
-Defined in: [utils/typeGuards.ts:942](https://github.com/Hack23/cia-compliance-manager/blob/13b988056aeceaed55bd44861f8bd54b1d043c4c/src/utils/typeGuards.ts#L942)
+Defined in: [utils/typeGuards.ts:942](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/utils/typeGuards.ts#L942)
 
 Safely converts a string to a StatusType, with fallback
 

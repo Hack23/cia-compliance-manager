@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.171**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.172**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **calculateBusinessImpactLevel**(`availabilityLevel`, `integrityLevel`, `confidentialityLevel`): `string`
 
-Defined in: [utils/riskUtils.ts:382](https://github.com/Hack23/cia-compliance-manager/blob/13b988056aeceaed55bd44861f8bd54b1d043c4c/src/utils/riskUtils.ts#L382)
+Defined in: [utils/riskUtils.ts:382](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/utils/riskUtils.ts#L382)
 
 Calculates the overall business impact level based on security levels
 

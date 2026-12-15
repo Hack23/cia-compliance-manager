@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.171**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.172**](../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **compareSecurityLevels**: (`levelA`, `levelB`) => `number`
 
-Defined in: [utils/index.ts:95](https://github.com/Hack23/cia-compliance-manager/blob/13b988056aeceaed55bd44861f8bd54b1d043c4c/src/utils/index.ts#L95)
+Defined in: [utils/index.ts:95](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/utils/index.ts#L95)
 
 Compare two security levels
 

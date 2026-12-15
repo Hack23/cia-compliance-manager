@@ -1,8 +1,8 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.171**](README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.172**](README.md)
 
 ***
 
-# CIA Compliance Manager — UML Diagrams v1.1.171
+# CIA Compliance Manager — UML Diagrams v1.1.172
 
 ## Modules
 

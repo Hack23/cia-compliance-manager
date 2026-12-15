@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.171**](../../../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.172**](../../../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > `const` **SecurityBusinessTab**: `React.FC`\<[`SecurityBusinessTabProps`](../interfaces/SecurityBusinessTabProps.md)\>
 
-Defined in: [components/widgets/assessmentcenter/SecurityBusinessTab.tsx:25](https://github.com/Hack23/cia-compliance-manager/blob/13b988056aeceaed55bd44861f8bd54b1d043c4c/src/components/widgets/assessmentcenter/SecurityBusinessTab.tsx#L25)
+Defined in: [components/widgets/assessmentcenter/SecurityBusinessTab.tsx:25](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/components/widgets/assessmentcenter/SecurityBusinessTab.tsx#L25)
 
 Business Value tab component for SecuritySummaryWidget
 Displays business impact, ROI, costs, and business enablement
