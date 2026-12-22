@@ -4,7 +4,7 @@
  * @module components/common/KeyboardShortcutHelp
  */
 
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { KeyboardShortcutHelpProps, GroupedShortcuts } from '../../types/keyboard';
 import { ShortcutBadge } from './ShortcutBadge';
 import { SHORTCUT_CATEGORY_LABELS, KEYBOARD_TEST_IDS } from '../../constants/keyboardShortcuts';
@@ -23,6 +23,7 @@ export const KeyboardShortcutHelp: React.FC<KeyboardShortcutHelpProps> = ({
   onClose,
   shortcuts: providedShortcuts,
 }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const context = useKeyboardShortcutContext();
   const shortcuts = providedShortcuts || context.shortcuts;
 
@@ -58,10 +59,11 @@ export const KeyboardShortcutHelp: React.FC<KeyboardShortcutHelpProps> = ({
   useEffect(() => {
     if (!isOpen) return;
 
+    const previouslyFocused = document.activeElement;
     let cleanup: (() => void) | undefined;
 
     const rafId = requestAnimationFrame(() => {
-      const modal = document.querySelector('[role="dialog"]');
+      const modal = dialogRef.current;
       if (!modal) return;
 
       const focusableElements = modal.querySelectorAll<HTMLElement>(
@@ -83,15 +85,16 @@ export const KeyboardShortcutHelp: React.FC<KeyboardShortcutHelpProps> = ({
         }
       };
 
-      modal.addEventListener('keydown', handleTab as EventListener);
+      modal.addEventListener('keydown', handleTab);
       firstElement?.focus();
 
-      cleanup = () => modal.removeEventListener('keydown', handleTab as EventListener);
+      cleanup = () => modal.removeEventListener('keydown', handleTab);
     });
 
     return () => {
       cancelAnimationFrame(rafId);
       cleanup?.();
+      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
     };
   }, [isOpen]);
 
@@ -99,34 +102,36 @@ export const KeyboardShortcutHelp: React.FC<KeyboardShortcutHelpProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
       onClick={onClose}
       data-testid={KEYBOARD_TEST_IDS.HELP_MODAL}
-      aria-label="Close keyboard shortcuts dialog by clicking outside"
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="keyboard-shortcuts-title"
-        className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col"
+        className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
           <h2
             id="keyboard-shortcuts-title"
-            className="text-2xl font-bold text-gray-900 dark:text-white"
+            className="text-heading font-bold text-gray-900 dark:text-white"
             data-testid={KEYBOARD_TEST_IDS.HELP_MODAL_TITLE}
           >
-            ⌨️ Keyboard Shortcuts
+            <span aria-hidden="true">⌨️</span> Keyboard Shortcuts
           </h2>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-            aria-label="Close keyboard shortcuts"
+            className="flex min-h-11 min-w-11 items-center justify-center text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            aria-label="Close keyboard shortcuts dialog"
             data-testid={KEYBOARD_TEST_IDS.HELP_MODAL_CLOSE}
           >
             <svg
               className="w-6 h-6"
+              aria-hidden="true"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -155,7 +160,7 @@ export const KeyboardShortcutHelp: React.FC<KeyboardShortcutHelpProps> = ({
                 {categoryShortcuts.map((shortcut) => (
                   <div
                     key={shortcut.id}
-                    className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                    className="flex flex-wrap items-center justify-between gap-sm py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                     data-testid={KEYBOARD_TEST_IDS.HELP_MODAL_SHORTCUT}
                   >
                     <span className="text-gray-700 dark:text-gray-300">
@@ -174,7 +179,7 @@ export const KeyboardShortcutHelp: React.FC<KeyboardShortcutHelpProps> = ({
         </div>
 
         <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-          <p className="text-sm text-gray-600 dark:text-gray-400 text-center">
+          <p className="text-body text-gray-700 dark:text-gray-300 text-center">
             Press <ShortcutBadge shortcut="Escape" size="sm" /> to close this dialog
           </p>
         </div>

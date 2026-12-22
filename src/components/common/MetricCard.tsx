@@ -68,31 +68,31 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       container: 'border-primary-light dark:border-primary-dark bg-primary-light/10 dark:bg-primary-dark/20',
       value: 'text-primary-dark dark:text-primary-light',
       label: 'text-primary-dark dark:text-primary-light',
-      description: 'text-primary-dark/70 dark:text-primary-light/70',
+      description: 'text-primary-dark dark:text-primary-light',
     },
     success: {
       container: 'border-green-300 dark:border-green-700 bg-green-50 dark:bg-green-900/20',
-      value: 'text-green-700 dark:text-green-300',
-      label: 'text-green-700 dark:text-green-300',
-      description: 'text-green-600 dark:text-green-400',
+      value: 'text-green-800 dark:text-green-300',
+      label: 'text-green-800 dark:text-green-300',
+      description: 'text-green-800 dark:text-green-400',
     },
     warning: {
       container: 'border-yellow-300 dark:border-yellow-700 bg-yellow-50 dark:bg-yellow-900/20',
-      value: 'text-yellow-700 dark:text-yellow-300',
-      label: 'text-yellow-700 dark:text-yellow-300',
-      description: 'text-yellow-600 dark:text-yellow-400',
+      value: 'text-yellow-800 dark:text-yellow-300',
+      label: 'text-yellow-800 dark:text-yellow-300',
+      description: 'text-yellow-800 dark:text-yellow-400',
     },
     error: {
       container: 'border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-900/20',
-      value: 'text-red-700 dark:text-red-300',
-      label: 'text-red-700 dark:text-red-300',
-      description: 'text-red-600 dark:text-red-400',
+      value: 'text-red-800 dark:text-red-300',
+      label: 'text-red-800 dark:text-red-300',
+      description: 'text-red-800 dark:text-red-400',
     },
     info: {
       container: 'border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/20',
-      value: 'text-blue-700 dark:text-blue-300',
-      label: 'text-blue-700 dark:text-blue-300',
-      description: 'text-blue-600 dark:text-blue-400',
+      value: 'text-blue-800 dark:text-blue-300',
+      label: 'text-blue-800 dark:text-blue-300',
+      description: 'text-blue-800 dark:text-blue-400',
     },
   };
 
@@ -100,33 +100,34 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
   return (
     <div
-      className={`p-sm border rounded-md ${colors.container} ${className}`}
+      className={`min-w-0 p-md border rounded-md ${colors.container} ${className}`}
       data-testid={testId}
+      role="group"
       aria-label={ariaLabel || `${label}: ${value}${unit || ''}`}
     >
-      <div className={`flex items-center ${icon ? 'justify-between' : 'justify-end'} mb-sm`}>
+      <div className="flex items-start gap-xs">
         {icon && (
-          <span className="text-body" aria-hidden="true">
+          <span className="text-caption" aria-hidden="true">
             {icon}
           </span>
         )}
-        <span
-          className={`text-heading font-bold leading-none ${colors.value}`}
-          data-testid={`${testId}-value`}
+        <p
+          className={`text-caption font-medium ${colors.label}`}
+          data-testid={`${testId}-label`}
         >
-          {value}
-          {unit && <span className={unit.startsWith(' ') ? '' : 'ml-1'}>{unit}</span>}
-        </span>
+          {label}
+        </p>
       </div>
       <p
-        className={`text-caption font-medium ${colors.label}`}
-        data-testid={`${testId}-label`}
+        className={`mt-xs text-subheading font-bold leading-tight wrap-break-word ${colors.value}`}
+        data-testid={`${testId}-value`}
       >
-        {label}
+        {value}
+        {unit && <span className={unit.startsWith(' ') ? '' : 'ml-1'}>{unit}</span>}
       </p>
       {description && (
         <p
-          className={`text-xs mt-sm ${colors.description}`}
+          className={`text-caption mt-xs ${colors.description}`}
           data-testid={`${testId}-description`}
         >
           {description}

@@ -1,19 +1,21 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { WIDGET_ICONS, WIDGET_TITLES } from "../../../constants/appConstants";
-import { SECURITY_RESOURCES_WIDGET_IDS } from "../../../constants/testIds";
-import { SECURITY_RESOURCES_TEST_IDS } from "../../../constants/testIds";
-import { useCIAContentService } from "../../../hooks/useCIAContentService";
-import { SecurityLevel } from "../../../types/cia";
-import { SecurityResource } from "../../../types/securityResources";
-import { SecurityResourcesWidgetProps } from "../../../types/widget-props";
 import {
-  isArray,
-  isNullish,
-  isObject,
-  isString,
-} from "../../../utils/typeGuards";
-import { getWidgetAriaDescription } from "../../../utils/accessibility";
-import { WidgetClasses, cn } from "../../../utils/tailwindClassHelpers";
+  SECURITY_RESOURCES_TEST_IDS,
+  SECURITY_RESOURCES_WIDGET_IDS,
+} from "../../../constants/testIds";
+import { useCIAContentService } from "../../../hooks/useCIAContentService";
+import { useWideWidget } from "../../../hooks/useWideWidget";
+import type { CIAComponent, SecurityLevel } from "../../../types/cia";
+import type { TechnicalImplementationDetails } from "../../../types/cia-services";
+import type { SecurityResource } from "../../../types/securityResources";
+import type { SecurityResourcesWidgetProps } from "../../../types/widget-props";
+import { formatDataLabel } from "../../../utils/formatUtils";
+import logger from "../../../utils/logger";
+import { WidgetClasses } from "../../../utils/tailwindClassHelpers";
+import { isObject } from "../../../utils/typeGuards";
+import Disclosure from "../../common/Disclosure";
+import Pagination from "../../common/Pagination";
 import ResourceCard from "../../common/ResourceCard";
 import WidgetContainer from "../../common/WidgetContainer";
 import WidgetErrorBoundary from "../../common/WidgetErrorBoundary";
@@ -21,6 +23,7 @@ import ImplementationGuidancePanel from "./ImplementationGuidancePanel";
 
 const TOP_RESOURCES_PERCENTAGE = 0.5; // 50%
 const MIN_TOP_RESOURCES = 5;
+/** Widget width in pixels from which filters sit beside the list. */
 const WIDE_LAYOUT_BREAKPOINT = 760;
 
 /**
@@ -32,6 +35,106 @@ const getResourceRelevanceScore = (resource: SecurityResource): number => {
   return isObject(resource) && "relevance" in resource && typeof resource.relevance === "number"
     ? resource.relevance
     : 0;
+};
+
+/**
+ * Remove resources listed for several components and sort by relevance.
+ */
+function prepareResources(resources: SecurityResource[]): SecurityResource[] {
+  const unique = new Map<string, SecurityResource>();
+  resources.forEach((resource) => {
+    const key = resource.url || resource.title;
+    if (!unique.has(key)) unique.set(key, resource);
+  });
+  return [...unique.values()].sort(
+    (a, b) =>
+      getResourceRelevanceScore(b) - getResourceRelevanceScore(a) ||
+      a.title.localeCompare(b.title)
+  );
+}
+
+/**
+ * Whether a resource's title, description, or a tag contains the search term.
+ */
+function matchesSearch(resource: SecurityResource, term: string): boolean {
+  return [resource.title, resource.description, ...(resource.tags ?? [])].some(
+    (text) => text?.toLowerCase().includes(term)
+  );
+}
+
+interface ResourceFiltersProps {
+  searchTerm: string;
+  onSearchChange: (term: string) => void;
+  categories: string[];
+  selectedCategory: string | null;
+  onCategoryChange: (category: string | null) => void;
+}
+
+/**
+ * Search field and category buttons.
+ */
+const ResourceFilters: React.FC<ResourceFiltersProps> = ({
+  searchTerm,
+  onSearchChange,
+  categories,
+  selectedCategory,
+  onCategoryChange,
+}) => {
+  const options = [
+    { category: null, label: "All Resources", id: "category-all" },
+    ...categories.map((category, index) => ({
+      category,
+      label: formatDataLabel(category),
+      id: `category-${index}`,
+    })),
+  ];
+
+  return (
+    <div className="space-y-md">
+      <div>
+        <label
+          htmlFor="resource-search"
+          className="mb-xs block text-body font-medium"
+        >
+          Search Resources
+        </label>
+        <input
+          id="resource-search"
+          type="search"
+          className="min-h-11 w-full rounded-md border border-gray-400 bg-white px-md text-body dark:border-gray-500 dark:bg-gray-900"
+          placeholder="Title, description, or tag"
+          value={searchTerm}
+          onChange={(event) => onSearchChange(event.target.value)}
+          data-testid={SECURITY_RESOURCES_WIDGET_IDS.input("search")}
+        />
+      </div>
+
+      {categories.length > 0 && (
+        <div role="group" aria-labelledby="resource-categories-heading">
+          <p
+            id="resource-categories-heading"
+            className="mb-xs text-body font-medium"
+          >
+            Categories
+          </p>
+          <div className="flex flex-wrap gap-xs">
+            {options.map(({ category, label, id }) => (
+              <button
+                key={id}
+                type="button"
+                className="min-h-11 rounded-md border px-md text-body text-gray-700 transition-colors hover:bg-gray-100 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white dark:text-gray-200 dark:hover:bg-gray-700"
+                onClick={() => onCategoryChange(category)}
+                data-testid={SECURITY_RESOURCES_WIDGET_IDS.button(id)}
+                aria-pressed={selectedCategory === category}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 };
 
 /**
@@ -97,166 +200,36 @@ const SecurityResourcesWidget: React.FC<SecurityResourcesWidgetProps> = ({
 
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-  const [resourcesPerPage, setResourcesPerPage] = useState(maxItems);
-  const widgetContentRef = useRef<HTMLDivElement | null>(null);
+  const [requestedPage, setRequestedPage] = useState(1);
   const [showFilters, setShowFilters] = useState(false);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  useWideWidget(contentRef, WIDE_LAYOUT_BREAKPOINT, () => setShowFilters(true));
 
-  useEffect(() => {
-    setResourcesPerPage(maxItems);
-  }, [maxItems]);
-
-  /**
-   * Synchronizes filter panel expansion with the responsive sidebar contract.
-   *
-   * Dependencies: none; registers one `ResizeObserver` after mount.
-   * Behavior: expands filters when the rendered widget body reaches the same
-   * wide-layout breakpoint used by the container-query CSS, but does not
-   * auto-collapse user-opened filters when the widget becomes narrow again.
-   * Cleanup: disconnects the observer and clears any pending 150ms debounce timer.
-   */
-  useEffect(() => {
-    if (
-      typeof document === "undefined" ||
-      typeof ResizeObserver === "undefined"
-    ) {
-      return undefined;
-    }
-
-    const widgetElement =
-      widgetContentRef.current?.closest<HTMLElement>(".widget-body") ??
-      widgetContentRef.current;
-
-    if (isNullish(widgetElement)) {
-      return undefined;
-    }
-
-    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
-
-    const getInlineSize = (entry: ResizeObserverEntry): number => {
-      const { contentBoxSize, contentRect } = entry;
-      const boxSize = contentBoxSize as
-        | ResizeObserverSize
-        | readonly ResizeObserverSize[]
-        | undefined;
-
-      if (Array.isArray(boxSize)) {
-        if (boxSize.length > 0) {
-          return boxSize[0].inlineSize;
-        }
-
-        return contentRect.width;
-      }
-
-      const singleBoxSize = boxSize as ResizeObserverSize | undefined;
-
-      if (!isNullish(singleBoxSize)) {
-        return singleBoxSize.inlineSize;
-      }
-
-      return contentRect.width;
-    };
-
-    const expandFiltersForWideLayout = (getObservedInlineSize: () => number): void => {
-      if (resizeTimer !== undefined) {
-        clearTimeout(resizeTimer);
-      }
-
-      resizeTimer = setTimeout((): void => {
-        if (getObservedInlineSize() >= WIDE_LAYOUT_BREAKPOINT) {
-          setShowFilters(true);
-        }
-      }, 150);
-    };
-
-    const observer = new ResizeObserver(
-      (entries: readonly ResizeObserverEntry[]): void => {
-        const [entry] = entries;
-
-        if (isNullish(entry)) {
-          return;
-        }
-
-        expandFiltersForWideLayout(() => getInlineSize(entry));
-      }
-    );
-
-    observer.observe(widgetElement);
-    expandFiltersForWideLayout(() => widgetElement.getBoundingClientRect().width);
-
-    return (): void => {
-      observer.disconnect();
-
-      if (resizeTimer !== undefined) {
-        clearTimeout(resizeTimer);
-      }
-    };
-  }, []);
-  const securityResources = useMemo((): SecurityResource[] => {
+  const { resources, guides } = useMemo((): {
+    resources: SecurityResource[];
+    guides: (TechnicalImplementationDetails | undefined)[];
+  } => {
+    const selections: [CIAComponent, SecurityLevel][] = [
+      ["availability", availabilityLevel],
+      ["integrity", integrityLevel],
+      ["confidentiality", confidentialityLevel],
+    ];
     try {
-      if (isNullish(ciaContentService)) {
-        return [];
-      }
-
-      const availabilityResources = isArray(
-        ciaContentService.getSecurityResources?.(
-          "availability",
-          availabilityLevel
-        )
-      )
-        ? ciaContentService.getSecurityResources?.(
-            "availability",
-            availabilityLevel
+      return {
+        resources: prepareResources(
+          selections.flatMap(
+            (selection) =>
+              ciaContentService?.getSecurityResources?.(...selection) ?? []
           )
-        : [];
-
-      const integrityResources = isArray(
-        ciaContentService.getSecurityResources?.("integrity", integrityLevel)
-      )
-        ? ciaContentService.getSecurityResources?.("integrity", integrityLevel)
-        : [];
-
-      const confidentialityResources = isArray(
-        ciaContentService.getSecurityResources?.(
-          "confidentiality",
-          confidentialityLevel
-        )
-      )
-        ? ciaContentService.getSecurityResources?.(
-            "confidentiality",
-            confidentialityLevel
-          )
-        : [];
-
-      const allResources = [
-        ...(availabilityResources || []),
-        ...(integrityResources || []),
-        ...(confidentialityResources || []),
-      ];
-
-      const uniqueResources: SecurityResource[] = [];
-      const resourceKeys = new Set();
-
-      allResources.forEach((resource) => {
-        const key = isString(resource.url) ? resource.url : resource.title;
-        if (!resourceKeys.has(key)) {
-          resourceKeys.add(key);
-          uniqueResources.push(resource);
-        }
-      });
-
-      return uniqueResources.sort((a, b) => {
-        const aScore = getResourceRelevanceScore(a);
-        const bScore = getResourceRelevanceScore(b);
-
-        if (aScore !== bScore) {
-          return bScore - aScore;
-        }
-        return a.title.localeCompare(b.title);
-      });
+        ),
+        // Missing guides stay in place: the panel identifies them by position.
+        guides: selections.map((selection) =>
+          ciaContentService?.getTechnicalImplementation?.(...selection)
+        ),
+      };
     } catch (err) {
-      console.error("Error getting security resources:", err);
-      return [];
+      logger.error("Error getting security resources", err);
+      return { resources: [], guides: [] };
     }
   }, [
     ciaContentService,
@@ -265,110 +238,49 @@ const SecurityResourcesWidget: React.FC<SecurityResourcesWidgetProps> = ({
     confidentialityLevel,
   ]);
 
-  const resourceCategories = useMemo(() => {
-    const categories = new Set<string>();
-    securityResources.forEach((resource) => {
-      if (resource.category) {
-        categories.add(resource.category);
-      }
-    });
-    return Array.from(categories).sort();
-  }, [securityResources]);
+  const categories = useMemo(
+    () =>
+      [...new Set(resources.flatMap(({ category }) => category || []))].sort(),
+    [resources]
+  );
+  // A level change can remove the selected category or the current page.
+  const activeCategory =
+    selectedCategory !== null && categories.includes(selectedCategory)
+      ? selectedCategory
+      : null;
 
   const filteredResources = useMemo(() => {
-    let filtered = securityResources;
+    const candidates = showTopResourcesOnly
+      ? resources.slice(
+          0,
+          Math.max(
+            Math.ceil(resources.length * TOP_RESOURCES_PERCENTAGE),
+            MIN_TOP_RESOURCES
+          )
+        )
+      : resources;
+    const term = searchTerm.trim().toLowerCase();
 
-    if (showTopResourcesOnly) {
-      const sortedByRelevance = [...filtered].sort((a, b) => {
-        const aScore = getResourceRelevanceScore(a);
-        const bScore = getResourceRelevanceScore(b);
-        return bScore - aScore;
-      });
-      
-      const topCount = Math.max(
-        Math.ceil(sortedByRelevance.length * TOP_RESOURCES_PERCENTAGE), 
-        MIN_TOP_RESOURCES
-      );
-      filtered = sortedByRelevance.slice(0, topCount);
-    }
+    return candidates.filter(
+      (resource) =>
+        (activeCategory === null || resource.category === activeCategory) &&
+        (term === "" || matchesSearch(resource, term))
+    );
+  }, [resources, activeCategory, searchTerm, showTopResourcesOnly]);
 
-    if (selectedCategory) {
-      filtered = filtered.filter(
-        (resource) => resource.category === selectedCategory
-      );
-    }
-
-    if (searchTerm.trim()) {
-      const normalizedSearch = searchTerm.toLowerCase().trim();
-      filtered = filtered.filter(
-        (resource) =>
-          resource.title.toLowerCase().includes(normalizedSearch) ||
-          resource.description?.toLowerCase().includes(normalizedSearch) ||
-          (resource.tags &&
-            resource.tags.some((tag) =>
-              tag.toLowerCase().includes(normalizedSearch)
-            ))
-      );
-    }
-
-    return filtered;
-  }, [securityResources, selectedCategory, searchTerm, showTopResourcesOnly]);
-
-  const currentResources = useMemo(() => {
-    const indexOfLastResource = currentPage * resourcesPerPage;
-    const indexOfFirstResource = indexOfLastResource - resourcesPerPage;
-    return filteredResources.slice(indexOfFirstResource, indexOfLastResource);
-  }, [filteredResources, currentPage, resourcesPerPage]);
-
-  const handleCategorySelect = useCallback((category: string | null) => {
-    setSelectedCategory(category);
-    setCurrentPage(1); // Reset to first page when changing filters
-  }, []);
-
-  const handleSearchChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      setSearchTerm(e.target.value);
-      setCurrentPage(1); // Reset to first page when changing search
-    },
-    []
+  const totalPages = Math.max(1, Math.ceil(filteredResources.length / maxItems));
+  const currentPage = Math.min(requestedPage, totalPages);
+  const visibleResources = filteredResources.slice(
+    (currentPage - 1) * maxItems,
+    currentPage * maxItems
   );
+  const hasFilters = activeCategory !== null || searchTerm.trim() !== "";
 
-  const handlePageChange = useCallback((pageNumber: number) => {
-    setCurrentPage(pageNumber);
-  }, []);
-
-  const totalPages = Math.ceil(filteredResources.length / resourcesPerPage);
-
-  const implementationGuides = useMemo(() => {
-    try {
-      if (isNullish(ciaContentService)) {
-        return [];
-      }
-
-      return [
-        ciaContentService.getTechnicalImplementation?.(
-          "availability",
-          availabilityLevel
-        ),
-        ciaContentService.getTechnicalImplementation?.(
-          "integrity",
-          integrityLevel
-        ),
-        ciaContentService.getTechnicalImplementation?.(
-          "confidentiality",
-          confidentialityLevel
-        ),
-      ].filter((guide) => guide !== undefined);
-    } catch (err) {
-      console.error("Error getting implementation guides:", err);
-      return [];
-    }
-  }, [
-    ciaContentService,
-    availabilityLevel,
-    integrityLevel,
-    confidentialityLevel,
-  ]);
+  const clearFilters = (): void => {
+    setSearchTerm("");
+    setSelectedCategory(null);
+    setRequestedPage(1);
+  };
 
   return (
     <WidgetErrorBoundary widgetName="Security Resources">
@@ -380,283 +292,97 @@ const SecurityResourcesWidget: React.FC<SecurityResourcesWidgetProps> = ({
         isLoading={isLoading}
         error={serviceError}
       >
-      <div 
-        ref={widgetContentRef}
-        className="p-sm sm:p-md"
-        role="region"
-        aria-label={getWidgetAriaDescription(
-          "Security Resources",
-          "Curated security resources and implementation guides for selected CIA security levels"
-        )}
-      >
-        {/* Widget introduction */}
-        <section 
-          className={cn(
-            WidgetClasses.section,
-            "p-sm rounded-lg",
-            "bg-blue-50 dark:bg-blue-900/20"
-          )}
-          aria-labelledby="resources-intro-heading"
-        >
-          <h2 id="resources-intro-heading" className="sr-only">Security Resources Introduction</h2>
+        <div ref={contentRef} className="space-y-lg">
           <p className={WidgetClasses.body}>
-            This widget provides curated security resources to help implement
-            controls that align with your selected security levels across the
-            CIA triad.
+            Curated references for implementing your selected security levels.
           </p>
-        </section>
 
-        <div className="security-resources-layout">
-          {/* Filters and search - left column on larger screens.
-              Sidebar contents can collapse to reduce vertical space; the toggle is hidden
-              once the sidebar shares horizontal space with the resource list. */}
-          <aside 
-            className="security-resources-sidebar"
-            aria-label="Resource filters and search"
-          >
-            <button
-              type="button"
-              onClick={() => setShowFilters((v) => !v)}
-              aria-expanded={showFilters}
-              aria-controls={`${testId}-filters-panel`}
-              className={cn(
-                "security-resources-sidebar-toggle",
-                "w-full flex items-center justify-between px-sm py-xs mb-sm rounded-md",
-                "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200",
-                "hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors",
-                WidgetClasses.focusVisible
-              )}
-              data-testid={`${testId}-toggle-filters`}
+          <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-lg @min-[760px]:grid-cols-[16rem_minmax(0,1fr)]">
+            <Disclosure
+              title="Filters and Search"
+              icon="🔍"
+              expanded={showFilters}
+              onToggle={setShowFilters}
+              buttonTestId={`${testId}-toggle-filters`}
             >
-              <span className="flex items-center gap-xs text-sm font-medium">
-                <span aria-hidden="true">⚙️</span>
-                Filters &amp; Guidelines
-              </span>
-              <span aria-hidden="true" className="text-xs">
-                {showFilters ? "▲" : "▼"}
-              </span>
-            </button>
+              <ResourceFilters
+                searchTerm={searchTerm}
+                onSearchChange={(term) => {
+                  setSearchTerm(term);
+                  setRequestedPage(1);
+                }}
+                categories={categories}
+                selectedCategory={activeCategory}
+                onCategoryChange={(category) => {
+                  setSelectedCategory(category);
+                  setRequestedPage(1);
+                }}
+              />
+            </Disclosure>
 
-            <div
-              id={`${testId}-filters-panel`}
-              className={cn(
-                "security-resources-sidebar-panel",
-                !showFilters && "hidden"
-              )}
-              aria-hidden={!showFilters ? "true" : "false"}
-            >
-            <div className="mb-md">
-              <label
-                htmlFor="resource-search"
-                className={cn(WidgetClasses.body, "block font-medium mb-xs")}
-              >
-                Search Resources
-              </label>
-              <div className="relative">
-                <input
-                  id="resource-search"
-                  type="text"
-                  className={cn(
-                    "w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md dark:bg-gray-800",
-                    WidgetClasses.focusVisible
-                  )}
-                  placeholder="Search by title, description..."
-                  value={searchTerm}
-                  onChange={handleSearchChange}
-                  data-testid={SECURITY_RESOURCES_WIDGET_IDS.input('search')}
-                  aria-label="Search security resources by title or description"
-                />
-                <span 
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 dark:text-gray-400"
-                  aria-hidden="true"
-                >
-                  🔍
-                </span>
+            <section aria-labelledby="resource-list-heading">
+              <div className="mb-sm flex flex-wrap items-center justify-between gap-sm">
+                <h3 id="resource-list-heading" className="text-body-lg font-semibold">
+                  References
+                </h3>
+                <p aria-live="polite" className={WidgetClasses.body}>
+                  {filteredResources.length}{" "}
+                  {filteredResources.length === 1 ? "resource" : "resources"} found
+                </p>
               </div>
-            </div>
 
-            {resourceCategories.length > 0 && (
-              <nav 
-                className="mb-md"
-                aria-label="Resource categories"
-              >
-                <h3 className={cn(WidgetClasses.body, "font-medium mb-sm")}>Categories</h3>
-                <ul 
-                  className="space-y-xs"
-                  role="list"
+              {filteredResources.length === 0 ? (
+                <div
+                  className={WidgetClasses.card}
+                  data-testid={SECURITY_RESOURCES_WIDGET_IDS.label("no-resources")}
                 >
-                  <li>
+                  <p className="text-body font-medium">No resources found.</p>
+                  {hasFilters ? (
                     <button
-                      className={cn(
-                        "w-full text-left px-3 py-2 rounded-md",
-                        WidgetClasses.textResponsive,
-                        selectedCategory === null
-                          ? "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
-                          : "bg-gray-100 hover:bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
-                      )}
-                      onClick={() => handleCategorySelect(null)}
-                      data-testid={SECURITY_RESOURCES_WIDGET_IDS.button('category-all')}
-                      aria-pressed={selectedCategory === null}
+                      type="button"
+                      className="min-h-11 text-body font-medium text-primary-dark underline dark:text-primary-light"
+                      onClick={clearFilters}
                     >
-                    All Resources
-                  </button>
-                  </li>
-
-                  {resourceCategories.map((category, index) => (
-                    <li key={category}>
-                      <button
-                        className={cn(
-                          "w-full text-left px-3 py-2 rounded-md",
-                          WidgetClasses.textResponsive,
-                          selectedCategory === category
-                            ? "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
-                            : "bg-gray-100 hover:bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
-                        )}
-                        onClick={() => handleCategorySelect(category)}
-                        data-testid={SECURITY_RESOURCES_WIDGET_IDS.button(`category-${index}`)}
-                        aria-pressed={selectedCategory === category}
-                      >
-                        {category}
-                      </button>
+                      Clear filters
+                    </button>
+                  ) : (
+                    <p className={WidgetClasses.body}>
+                      There are no references for these security levels.
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <ul className={WidgetClasses.grid2Cols}>
+                  {visibleResources.map((resource, index) => (
+                    <li key={resource.url || resource.title} className="flex min-w-0">
+                      <ResourceCard
+                        resource={resource}
+                        testId={`${testId}-resource-${index}`}
+                      />
                     </li>
                   ))}
                 </ul>
-              </nav>
-            )}
+              )}
 
-            {/* Implementation Guidelines */}
-            <section className="mb-md" aria-labelledby="implementation-guidelines-heading">
-              <h3 id="implementation-guidelines-heading" className={cn(WidgetClasses.body, "font-medium mb-sm")}>
-                Implementation Guidelines
-              </h3>
-              <div className={cn(WidgetClasses.card, "bg-gray-50 dark:bg-gray-800 shadow-none")}>
-                <p className={cn(WidgetClasses.body, "mb-sm font-medium")}>Selected Security Levels:</p>
-                <dl className={cn(WidgetClasses.labelNormal, "mb-sm")}>
-                  <div className="flex flex-wrap justify-between gap-xs">
-                    <dt>Confidentiality:</dt>
-                    <dd className="font-medium">{confidentialityLevel}</dd>
-                  </div>
-                  <div className="flex flex-wrap justify-between gap-xs mb-xs">
-                    <dt>Integrity:</dt>
-                    <dd className="font-medium">{integrityLevel}</dd>
-                  </div>
-                  <div className="flex flex-wrap justify-between gap-xs mb-xs">
-                    <dt>Availability:</dt>
-                    <dd className="font-medium">{availabilityLevel}</dd>
-                  </div>
-                </dl>
-
-                <p className="mb-sm text-caption text-gray-600 dark:text-gray-400">
-                  Focus on implementing controls that satisfy all three
-                  components for a balanced security posture.
-                </p>
+              <div className="mt-md">
+                <Pagination
+                  label="Resource pages"
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={setRequestedPage}
+                />
               </div>
             </section>
-            </div>
-          </aside>
-
-          {/* Resources grid - right column on larger screens */}
-          <div className="security-resources-list">
-            {/* Resources list */}
-            <div className="mb-md">
-              <div className="flex justify-between items-center mb-sm">
-                <h3 className="text-subheading font-medium">Security Resources</h3>
-                <div className="text-body text-gray-600 dark:text-gray-400">
-                  {filteredResources.length}{" "}
-                  {filteredResources.length === 1 ? "resource" : "resources"}{" "}
-                  found
-                </div>
-              </div>
-
-              {/* Empty state */}
-              {filteredResources.length === 0 && (
-                <div
-                  className="p-md bg-gray-50 dark:bg-gray-800 rounded-lg text-center text-gray-500 dark:text-gray-400"
-                  data-testid={SECURITY_RESOURCES_WIDGET_IDS.label('no-resources')}
-                >
-                  <p className="mb-sm">No resources found.</p>
-                  <p className="text-sm">
-                    {searchTerm
-                      ? "Try adjusting your search terms or clearing filters."
-                      : "Resources will appear here when available."}
-                  </p>
-                </div>
-              )}
-
-              {/* Resources grid */}
-              {filteredResources.length > 0 && (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-sm">
-                  {currentResources.map((resource, index) => (
-                    <ResourceCard
-                      key={`${resource.url || ""}-${index}`}
-                      resource={resource}
-                      testId={`${testId}-resource-${index}`}
-                    />
-                  ))}
-                </div>
-              )}
-
-              {/* Pagination controls */}
-              {totalPages > 1 && (
-                <div className="mt-md flex justify-center">
-                  <nav
-                    className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px"
-                    aria-label="Pagination"
-                  >
-                    <button
-                      onClick={() => handlePageChange(currentPage - 1)}
-                      disabled={currentPage === 1}
-                      className={`relative inline-flex items-center px-2 py-2 rounded-l-md border ${
-                        currentPage === 1
-                          ? "bg-gray-100 text-gray-400 dark:bg-gray-800 dark:text-gray-600 cursor-not-allowed"
-                          : "bg-white text-gray-500 hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
-                      } text-body font-medium`}
-                    >
-                      Previous
-                    </button>
-
-                    {/* Page numbers */}
-                    {Array.from({ length: totalPages }).map((_, index) => (
-                      <button
-                        key={index}
-                        onClick={() => handlePageChange(index + 1)}
-                        className={`relative inline-flex items-center px-4 py-2 border text-body font-medium ${
-                          currentPage === index + 1
-                            ? "z-10 bg-blue-50 border-blue-500 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300"
-                            : "bg-white text-gray-500 hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
-                        }`}
-                      >
-                        {index + 1}
-                      </button>
-                    ))}
-
-                    <button
-                      onClick={() => handlePageChange(currentPage + 1)}
-                      disabled={currentPage === totalPages}
-                      className={`relative inline-flex items-center px-2 py-2 rounded-r-md border ${
-                        currentPage === totalPages
-                          ? "bg-gray-100 text-gray-400 dark:bg-gray-800 dark:text-gray-600 cursor-not-allowed"
-                          : "bg-white text-gray-500 hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
-                      } text-body font-medium`}
-                    >
-                      Next
-                    </button>
-                  </nav>
-                </div>
-              )}
-            </div>
-
-            {/* Implementation Guidance Panel */}
-            <ImplementationGuidancePanel
-              implementationGuides={implementationGuides}
-              availabilityLevel={availabilityLevel}
-              integrityLevel={integrityLevel}
-              confidentialityLevel={confidentialityLevel}
-            />
           </div>
+
+          <ImplementationGuidancePanel
+            implementationGuides={guides}
+            availabilityLevel={availabilityLevel}
+            integrityLevel={integrityLevel}
+            confidentialityLevel={confidentialityLevel}
+          />
         </div>
-      </div>
-    </WidgetContainer>
+      </WidgetContainer>
     </WidgetErrorBoundary>
   );
 };

@@ -1,242 +1,106 @@
 import React from "react";
-import type { BusinessImpactSectionProps, CIAComponentColor } from "../../types/componentPropExports";
+import type { BusinessImpactDetail } from "../../types/cia-services";
+import type { BusinessImpactSectionProps } from "../../types/componentPropExports";
+import { getBusinessImpactIcon } from "../../constants/uiConstants";
+import { getCIAColors } from "../../utils/ciaColorUtils";
+import { WidgetClasses, cn } from "../../utils/tailwindClassHelpers";
+import RiskLevelBadge from "./RiskLevelBadge";
+
+/** Impact categories in display order, with their category-specific facts. */
+const CATEGORIES = [
+  "financial",
+  "operational",
+  "reputational",
+  "strategic",
+  "regulatory",
+] as const;
+
+type ImpactCategory = (typeof CATEGORIES)[number];
 
 /**
- * Get explicit background color classes to avoid dynamic Tailwind class generation
- * @param color - Color name (blue, green, orange)
- * @returns Explicit className string for background colors
+ * Category-specific extra facts, e.g. annual revenue loss for financial impact.
  */
-const getBackgroundColorClasses = (color: CIAComponentColor): string => {
-  switch (color) {
-    case "blue":
-      return "bg-blue-100 dark:bg-blue-900 border-blue-200 dark:border-blue-800";
-    case "green":
-      return "bg-green-100 dark:bg-green-900 border-green-200 dark:border-green-800";
-    case "orange":
-      return "bg-orange-100 dark:bg-orange-900 border-orange-200 dark:border-orange-800";
-    default: {
-      const exhaustiveCheck: never = color;
-      throw new Error(`Unsupported color: ${String(exhaustiveCheck)}`);
-    }
-  }
-};
+function getFacts(
+  category: ImpactCategory,
+  detail: BusinessImpactDetail
+): [string, string][] {
+  const facts: Record<ImpactCategory, [string, string | undefined]> = {
+    financial: ["Annual Revenue Loss", detail.annualRevenueLoss],
+    operational: ["Mean Time to Recover", detail.meanTimeToRecover],
+    reputational: ["Reputation", detail.reputationalImpact],
+    strategic: ["Competitive Advantage", detail.competitiveAdvantage],
+    regulatory: ["Compliance", detail.complianceImpact],
+  };
+  const [label, value] = facts[category];
+  return value ? [[label, value]] : [];
+}
 
 /**
- * Get explicit text color classes to avoid dynamic Tailwind class generation
- * @param color - Color name (blue, green, orange)
- * @returns Explicit className string for text colors
- */
-const getTextColorClasses = (color: CIAComponentColor): string => {
-  switch (color) {
-    case "blue":
-      return "text-blue-700 dark:text-blue-300";
-    case "green":
-      return "text-green-700 dark:text-green-300";
-    case "orange":
-      return "text-orange-700 dark:text-orange-300";
-    default: {
-      const exhaustiveCheck: never = color;
-      throw new Error(`Unsupported color: ${String(exhaustiveCheck)}`);
-    }
-  }
-};
-
-/**
- * Get explicit badge color classes for rounded-full badges
- * This provides complete styling for small badges including dark mode support
- * @param color - Color name (blue, green, orange)
- * @returns Explicit className string for badge styling
- */
-const getBadgeColorClasses = (color: CIAComponentColor): string => {
-  switch (color) {
-    case "blue":
-      return "bg-blue-50 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300";
-    case "green":
-      return "bg-green-50 text-green-700 dark:bg-green-900/50 dark:text-green-300";
-    case "orange":
-      return "bg-orange-50 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300";
-    default: {
-      const exhaustiveCheck: never = color;
-      throw new Error(`Unsupported color: ${String(exhaustiveCheck)}`);
-    }
-  }
-};
-
-/**
- * Reusable component for displaying business impact information
- * Used by various CIA impact widgets to provide consistent UI
+ * Lists the business impact of one CIA component by category.
+ *
+ * ## Business Perspective
+ *
+ * Shows how a security level affects finances, operations, reputation,
+ * strategy, and regulatory standing, each with its own risk level. 💼
+ *
+ * @example
+ * ```tsx
+ * <BusinessImpactSection impact={impact} component="availability" />
+ * ```
  */
 const BusinessImpactSection: React.FC<BusinessImpactSectionProps> = ({
   impact,
-  color,
+  component,
   testId = "business-impact-section",
 }) => {
-  const riskLevelForDisplay =
-    impact.financial?.riskLevel || impact.operational?.riskLevel || "Unknown";
-
-  const bgClasses = getBackgroundColorClasses(color);
-  const textClasses = getTextColorClasses(color);
-  const badgeClasses = getBadgeColorClasses(color);
+  const colors = getCIAColors(component);
 
   return (
-    <div
-      className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border shadow-sm security-card"
-      data-testid={testId}
-    >
-      <h4 className="text-md font-medium mb-3 flex items-center">
-        <span className="mr-2">💼</span>
-        Business Impact
-        <span className="ml-2 text-sm text-gray-500">
-          Risk: {riskLevelForDisplay}
-        </span>
-      </h4>
-
-      <p
-        className="text-gray-600 dark:text-gray-300 mb-4"
-        data-testid={`${testId}-summary`}
-      >
+    <div data-testid={testId}>
+      <p className={cn(WidgetClasses.body, "mb-sm")} data-testid={`${testId}-summary`}>
         {impact.summary || "No business impact data available"}
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        {/* Financial Impact */}
-        {impact.financial && (
-          <div
-            className={`p-2 rounded-md bg-opacity-10 dark:bg-opacity-20 border ${bgClasses}`}
-          >
-            <div className="flex items-center mb-2">
-              <span className="mr-2">💰</span>
-              <span className={`font-medium ${textClasses}`}>
-                Financial Impact
-              </span>
-            </div>
-            <p className="text-caption text-gray-700 dark:text-gray-300">
-              {impact.financial.description ||
-                "No financial impact information available"}
-            </p>
-            {impact.financial.annualRevenueLoss && (
-              <p className="text-caption text-gray-700 dark:text-gray-300 mt-1">
-                <span className="font-medium">Annual Revenue Loss: </span>
-                {impact.financial.annualRevenueLoss}
-              </p>
-            )}
-          </div>
-        )}
+      <ul className="space-y-sm">
+        {CATEGORIES.map((category) => {
+          const detail = impact[category];
+          if (!detail) return null;
+          const name = `${category.charAt(0).toUpperCase()}${category.slice(1)}`;
+          const violations = detail.complianceViolations ?? [];
 
-        {/* Operational Impact */}
-        {impact.operational && (
-          <div
-            className={`p-2 rounded-md bg-opacity-10 dark:bg-opacity-20 border ${bgClasses}`}
-          >
-            <div className="flex items-center mb-2">
-              <span className="mr-2">⚙️</span>
-              <span className={`font-medium ${textClasses}`}>
-                Operational Impact
-              </span>
-            </div>
-            <p className="text-caption text-gray-700 dark:text-gray-300">
-              {impact.operational.description ||
-                "No operational impact information available"}
-            </p>
-            {impact.operational.meanTimeToRecover && (
-              <p className="text-caption text-gray-700 dark:text-gray-300 mt-1">
-                <span className="font-medium">Mean Time to Recover: </span>
-                {impact.operational.meanTimeToRecover}
+          return (
+            <li key={category} className={cn("rounded-md p-md", colors.bg)}>
+              <div className="flex flex-wrap items-center justify-between gap-xs">
+                <h4 className={cn("flex items-center gap-xs text-body font-semibold", colors.text)}>
+                  <span aria-hidden="true">{getBusinessImpactIcon(category)}</span>
+                  <span>{name} Impact</span>
+                </h4>
+                {detail.riskLevel && (
+                  <RiskLevelBadge
+                    risk={detail.riskLevel}
+                    testId={`${testId}-${category}-risk`}
+                  />
+                )}
+              </div>
+              <p className="mt-xs text-body text-gray-700 dark:text-gray-300">
+                {detail.description || `No ${category} impact information available`}
               </p>
-            )}
-          </div>
-        )}
-
-        {/* Reputational Impact */}
-        {impact.reputational && (
-          <div
-            className={`p-2 rounded-md bg-opacity-10 dark:bg-opacity-20 border ${bgClasses}`}
-          >
-            <div className="flex items-center mb-2">
-              <span className="mr-2">🏆</span>
-              <span className={`font-medium ${textClasses}`}>
-                Reputational Impact
-              </span>
-            </div>
-            <p className="text-caption text-gray-700 dark:text-gray-300">
-              {impact.reputational.description ||
-                "No reputational impact information available"}
-            </p>
-            {impact.reputational.reputationalImpact && (
-              <p className="text-caption text-gray-700 dark:text-gray-300 mt-1">
-                {impact.reputational.reputationalImpact}
-              </p>
-            )}
-          </div>
-        )}
-
-        {/* Strategic Impact */}
-        {impact.strategic && (
-          <div
-            className={`p-2 rounded-md bg-opacity-10 dark:bg-opacity-20 border ${bgClasses}`}
-          >
-            <div className="flex items-center mb-2">
-              <span className="mr-2">🎯</span>
-              <span className={`font-medium ${textClasses}`}>
-                Strategic Impact
-              </span>
-            </div>
-            <p className="text-caption text-gray-700 dark:text-gray-300">
-              {impact.strategic.description ||
-                "No strategic impact information available"}
-            </p>
-            {impact.strategic.competitiveAdvantage && (
-              <p className="text-caption text-gray-700 dark:text-gray-300 mt-1">
-                <span className="font-medium">Competitive Advantage: </span>
-                {impact.strategic.competitiveAdvantage}
-              </p>
-            )}
-          </div>
-        )}
-
-        {/* Regulatory Impact */}
-        {impact.regulatory && (
-          <div
-            className={`p-2 rounded-md bg-opacity-10 dark:bg-opacity-20 border ${bgClasses}`}
-          >
-            <div className="flex items-center mb-2">
-              <span className="mr-2">📜</span>
-              <span className={`font-medium ${textClasses}`}>
-                Regulatory Impact
-              </span>
-            </div>
-            <p className="text-caption text-gray-700 dark:text-gray-300">
-              {impact.regulatory.description ||
-                "No regulatory impact information available"}
-            </p>
-            {impact.regulatory.complianceImpact && (
-              <p className="text-caption text-gray-700 dark:text-gray-300 mt-1">
-                {impact.regulatory.complianceImpact}
-              </p>
-            )}
-            {impact.regulatory.complianceViolations &&
-              impact.regulatory.complianceViolations.length > 0 && (
-                <div className="mt-1">
-                  <span className="text-caption font-medium text-gray-700 dark:text-gray-300">
-                    Potential Violations:{" "}
-                  </span>
-                  <div className="flex flex-wrap gap-1 mt-1">
-                    {impact.regulatory.complianceViolations.map(
-                      (violation, index) => (
-                        <span
-                          key={index}
-                          className={`px-2 py-0.5 text-xs rounded-full ${badgeClasses}`}
-                        >
-                          {violation}
-                        </span>
-                      )
-                    )}
-                  </div>
-                </div>
+              {getFacts(category, detail).map(([label, value]) => (
+                <p key={label} className="mt-xs text-caption text-gray-700 dark:text-gray-300">
+                  <span className="font-semibold">{label}: </span>
+                  {value}
+                </p>
+              ))}
+              {violations.length > 0 && (
+                <p className="mt-xs text-caption text-gray-700 dark:text-gray-300">
+                  <span className="font-semibold">Potential Violations: </span>
+                  {violations.join(", ")}
+                </p>
               )}
-          </div>
-        )}
-      </div>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 };

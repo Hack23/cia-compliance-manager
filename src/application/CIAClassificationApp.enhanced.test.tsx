@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { KEYBOARD_SHORTCUTS } from "../constants/keyboardShortcuts";
+import { fireEvent, render, screen } from "@testing-library/react";
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { KeyboardShortcutProvider } from "../contexts/KeyboardShortcutContext";
@@ -142,6 +143,23 @@ describe("CIAClassificationApp", () => {
     // Fix the selector to match actual text
     const themeButton = screen.getByText(/🌙 Dark|☀️ Light/);
     expect(themeButton).toBeInTheDocument();
+  });
+
+  it("lists the available shortcuts in the help dialog", () => {
+    renderWithProviders(<CIAClassificationApp />);
+    fireEvent.click(screen.getByRole("button", { name: /shortcuts/i }));
+
+    expect(screen.getByRole("dialog")).toHaveTextContent(
+      KEYBOARD_SHORTCUTS.SHOW_HELP.description
+    );
+  });
+
+  it("offers a skip link to the main content", () => {
+    renderWithProviders(<CIAClassificationApp />);
+
+    expect(
+      screen.getByRole("link", { name: "Skip to dashboard" })
+    ).toHaveAttribute("href", `#${screen.getByRole("main").id}`);
   });
 
   // For the failing tests, simplify them to check just the basics

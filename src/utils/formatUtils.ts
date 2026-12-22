@@ -398,3 +398,19 @@ export function formatTimeframe(minutes: number): string {
       : `${days} days`;
   }
 }
+
+/**
+ * Turn a data key such as "best_practices" into the label "Best practices".
+ *
+ * @param key - Key from a data set
+ * @returns Label with spaces and a leading capital
+ *
+ * @example
+ * ```typescript
+ * formatDataLabel("best_practices") // "Best practices"
+ * ```
+ */
+export function formatDataLabel(key: string): string {
+  const text = key.replace(/_/g, " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}

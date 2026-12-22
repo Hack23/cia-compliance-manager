@@ -52,3 +52,21 @@ export function getCIAColors(component: CIAComponent): CIAColors {
 
   return colors[component];
 }
+
+/**
+ * CIA components in the order every widget presents them.
+ */
+export const CIA_COMPONENTS: readonly CIAComponent[] = [
+  "confidentiality",
+  "integrity",
+  "availability",
+];
+
+/**
+ * Display names for the CIA components.
+ */
+export const CIA_COMPONENT_LABELS: Record<CIAComponent, string> = {
+  confidentiality: "Confidentiality",
+  integrity: "Integrity",
+  availability: "Availability",
+};

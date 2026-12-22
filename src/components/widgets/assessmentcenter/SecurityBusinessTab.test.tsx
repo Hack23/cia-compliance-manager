@@ -5,8 +5,6 @@ import { SecurityBusinessTab, SecurityBusinessTabProps } from "./SecurityBusines
 describe("SecurityBusinessTab", () => {
   const defaultProps: SecurityBusinessTabProps = {
     businessMaturityLevel: "Optimizing",
-    businessMaturityDescription: "Advanced security practices with continuous improvement",
-    securityScore: 75,
     costDetails: {
       totalCapex: 50000,
       totalOpex: 30000,

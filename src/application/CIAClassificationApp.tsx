@@ -1,54 +1,163 @@
 import React, { useCallback, useEffect, lazy, Suspense, useMemo } from "react";
-import SecurityLevelWidget from "../components/widgets/assessmentcenter/SecurityLevelWidget";
-
-const BusinessImpactAnalysisWidget = lazy(
-  () => import("../components/widgets/assessmentcenter/BusinessImpactAnalysisWidget")
-);
-const SecuritySummaryWidget = lazy(
-  () => import("../components/widgets/assessmentcenter/SecuritySummaryWidget")
-);
-
-const ComplianceStatusWidget = lazy(
-  () => import("../components/widgets/businessvalue/ComplianceStatusWidget")
-);
-const CostEstimationWidget = lazy(
-  () => import("../components/widgets/businessvalue/CostEstimationWidget")
-);
-const ValueCreationWidget = lazy(
-  () => import("../components/widgets/businessvalue/ValueCreationWidget")
-);
-
-const AvailabilityImpactWidget = lazy(
-  () => import("../components/widgets/impactanalysis/AvailabilityImpactWidget")
-);
-const ConfidentialityImpactWidget = lazy(
-  () => import("../components/widgets/impactanalysis/ConfidentialityImpactWidget")
-);
-const IntegrityImpactWidget = lazy(
-  () => import("../components/widgets/impactanalysis/IntegrityImpactWidget")
-);
-
-const SecurityResourcesWidget = lazy(
-  () => import("../components/widgets/implementationguide/SecurityResourcesWidget")
-);
-const SecurityVisualizationWidget = lazy(
-  () => import("../components/widgets/implementationguide/SecurityVisualizationWidget")
-);
-const TechnicalDetailsWidget = lazy(
-  () => import("../components/widgets/implementationguide/TechnicalDetailsWidget")
-);
-
-import WidgetErrorBoundary from "../components/common/WidgetErrorBoundary";
 import KeyboardShortcutHelp from "../components/common/KeyboardShortcutHelp";
+import LoadingSkeleton from "../components/common/LoadingSkeleton";
+import WidgetErrorBoundary from "../components/common/WidgetErrorBoundary";
+import SecurityLevelWidget from "../components/widgets/assessmentcenter/SecurityLevelWidget";
 import { APP_TEST_IDS, UI_TEXT } from "../constants";
 import { KEYBOARD_SHORTCUTS } from "../constants/keyboardShortcuts";
+import { useKeyboardShortcutContext } from "../contexts/KeyboardShortcutContext";
 import { useSecurityLevelState, useLocalStorage, SecurityLevelState } from "../hooks";
 import { useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts";
-import { useKeyboardShortcutContext } from "../contexts/KeyboardShortcutContext";
-import { SecurityLevel } from "../types/cia";
-import { ShortcutMap } from "../types/keyboard";
-import LoadingSkeleton from "../components/common/LoadingSkeleton";
+import type { SecurityLevel } from "../types/cia";
+import type { ShortcutMap } from "../types/keyboard";
 import logger from "../utils/logger";
+import { cn } from "../utils/tailwindClassHelpers";
+
+/** Props every dashboard widget accepts. */
+interface DashboardWidgetProps {
+  availabilityLevel: SecurityLevel;
+  integrityLevel: SecurityLevel;
+  confidentialityLevel: SecurityLevel;
+  testId?: string;
+}
+
+/** Widgets after the level selector, in display order and loaded on demand. */
+const LAZY_WIDGETS: readonly {
+  id: string;
+  name: string;
+  Widget: React.ComponentType<DashboardWidgetProps>;
+}[] = [
+  {
+    id: "business-impact",
+    name: "Business Impact Analysis",
+    Widget: lazy(
+      () => import("../components/widgets/assessmentcenter/BusinessImpactAnalysisWidget")
+    ),
+  },
+  {
+    id: "security-summary",
+    name: "Security Summary",
+    Widget: lazy(
+      () => import("../components/widgets/assessmentcenter/SecuritySummaryWidget")
+    ),
+  },
+  {
+    id: "value-creation",
+    name: "Value Creation",
+    Widget: lazy(
+      () => import("../components/widgets/businessvalue/ValueCreationWidget")
+    ),
+  },
+  {
+    id: "cost-estimation",
+    name: "Cost Estimation",
+    Widget: lazy(
+      () => import("../components/widgets/businessvalue/CostEstimationWidget")
+    ),
+  },
+  {
+    id: "compliance-status",
+    name: "Compliance Status",
+    Widget: lazy(
+      () => import("../components/widgets/businessvalue/ComplianceStatusWidget")
+    ),
+  },
+  {
+    id: "confidentiality-impact",
+    name: "Confidentiality Impact",
+    Widget: lazy(
+      () => import("../components/widgets/impactanalysis/ConfidentialityImpactWidget")
+    ),
+  },
+  {
+    id: "integrity-impact",
+    name: "Integrity Impact",
+    Widget: lazy(
+      () => import("../components/widgets/impactanalysis/IntegrityImpactWidget")
+    ),
+  },
+  {
+    id: "availability-impact",
+    name: "Availability Impact",
+    Widget: lazy(
+      () => import("../components/widgets/impactanalysis/AvailabilityImpactWidget")
+    ),
+  },
+  {
+    id: "technical-details",
+    name: "Technical Details",
+    Widget: lazy(
+      () => import("../components/widgets/implementationguide/TechnicalDetailsWidget")
+    ),
+  },
+  {
+    id: "security-visualization",
+    name: "Security Visualization",
+    Widget: lazy(
+      () => import("../components/widgets/implementationguide/SecurityVisualizationWidget")
+    ),
+  },
+  {
+    id: "security-resources",
+    name: "Security Resources",
+    Widget: lazy(
+      () => import("../components/widgets/implementationguide/SecurityResourcesWidget")
+    ),
+  },
+];
+
+const PROJECT_LINKS = [
+  {
+    label: "Source",
+    href: "https://github.com/Hack23/cia-compliance-manager",
+    testId: APP_TEST_IDS.SOURCE_LINK,
+  },
+  {
+    label: "Docs",
+    href: "https://www.hack23.com/cia-compliance-manager-features.html",
+    testId: APP_TEST_IDS.DOCS_LINK,
+  },
+  {
+    label: "Hack23",
+    href: "https://hack23.com/",
+    testId: APP_TEST_IDS.AUTHOR_LINK,
+  },
+] as const;
+
+const HEADER_CONTROL_CLASSES =
+  "inline-flex min-h-11 items-center rounded-md px-sm text-body font-medium text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800";
+
+const handleWidgetError = (error: Error, errorInfo: React.ErrorInfo): void => {
+  logger.error("Widget error caught by error boundary", { error, errorInfo });
+};
+
+interface DashboardCellProps {
+  id: string;
+  name: string;
+  children: React.ReactNode;
+}
+
+/**
+ * Grid cell that isolates one widget: a failed render or download shows an
+ * error in the cell and leaves the rest of the dashboard working.
+ */
+const DashboardCell: React.FC<DashboardCellProps> = ({ id, name, children }) => (
+  <div className="grid-widget-container">
+    <WidgetErrorBoundary widgetName={name} onError={handleWidgetError}>
+      <Suspense
+        fallback={
+          <LoadingSkeleton
+            lines={5}
+            className="rounded-lg border bg-white p-lg dark:bg-gray-800"
+            testId={`loading-${id}`}
+          />
+        }
+      >
+        {children}
+      </Suspense>
+    </WidgetErrorBoundary>
+  </div>
+);
 
 /**
  * Main application component for CIA Classification
@@ -60,8 +169,6 @@ import logger from "../utils/logger";
  * and providing a unified user experience for security professionals. 🔒
  */
 const CIAClassificationApp: React.FC = () => {
-  const appVersion = APP_VERSION;
-  
   const { showHelp, setShowHelp } = useKeyboardShortcutContext();
 
   const defaultLevels: SecurityLevelState = {
@@ -118,10 +225,6 @@ const CIAClassificationApp: React.FC = () => {
     setDarkMode((prev) => !prev);
   };
 
-  const handleWidgetError = useCallback((error: Error, errorInfo: React.ErrorInfo) => {
-    logger.error('Widget error caught by error boundary', { error, errorInfo });
-  }, []);
-  
   const shortcuts: ShortcutMap = useMemo(() => ({
     [KEYBOARD_SHORTCUTS.SHOW_HELP.id]: {
       ...KEYBOARD_SHORTCUTS.SHOW_HELP,
@@ -149,262 +252,105 @@ const CIAClassificationApp: React.FC = () => {
     }
   }, [darkMode]);
 
+  const levelProps = {
+    availabilityLevel: levels.availability,
+    integrityLevel: levels.integrity,
+    confidentialityLevel: levels.confidentiality,
+  };
+
   return (
-    <div className="app-container">
-      <div
-        className={`min-h-screen ${
-          darkMode ? "dark bg-gray-900" : "bg-gray-100"
-        } p-4 transition-colors duration-300`}
-      >
-        <div className="mb-2 px-2 py-0.5 bg-white dark:bg-gray-800 rounded-lg shadow-md flex justify-between items-center app-header">
-          <div className="flex items-center">
-            <div className="flex items-center justify-center mr-1.5">
-              <img
-                src="./icon-192.png"
-                alt="CIA Compliance Manager Logo"
-                className="w-5 h-5 object-contain"
-                data-testid={APP_TEST_IDS.APP_LOGO}
-              />
-            </div>
-            <div className="flex flex-row items-center">
-              <h1
-                data-testid={APP_TEST_IDS.APP_TITLE}
-                className="text-sm font-semibold text-gray-800 dark:text-gray-100 transition-colors duration-300 mr-2"
-              >
-                {UI_TEXT.APP_TITLE}
-              </h1>
-              <div className="cyber-nav flex items-center flex-wrap">
-                <span
-                  className="inline-block pulse-dot mr-1"
-                  data-testid={APP_TEST_IDS.APP_INDICATOR}
-                >
-                  ■
-                </span>
-                <span className="mr-1 version-tag" data-testid={APP_TEST_IDS.APP_VERSION}>
-                  v{appVersion}
-                </span>
-                <span className="mx-1 nav-separator">•</span>
-                <a
-                  href="https://github.com/Hack23/cia-compliance-manager"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cyber-link"
-                  data-testid={APP_TEST_IDS.SOURCE_LINK}
-                >
-                  Source
-                </a>
-                <span className="mx-1 nav-separator">•</span>
-                <a
-                  href="https://www.hack23.com/cia-compliance-manager-features.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cyber-link"
-                  data-testid={APP_TEST_IDS.DOCS_LINK}
-                >
-                  Doc
-                </a>
-                <span className="mx-1 nav-separator">•</span>
-                <a
-                  href="https://hack23.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cyber-link"
-                  data-testid={APP_TEST_IDS.AUTHOR_LINK}
-                >
-                  Hack23
-                </a>
-              </div>
-            </div>
-          </div>
+    <div className="min-h-screen">
+      <a href="#dashboard" className="skip-link">
+        Skip to dashboard
+      </a>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setShowHelp(true)}
-              className="px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded transition-colors"
-              title="Keyboard Shortcuts (? or Ctrl+/)"
-              data-testid={APP_TEST_IDS.KEYBOARD_SHORTCUTS_BUTTON}
-            >
-              ⌨️ Shortcuts
-            </button>
-            <button
-              onClick={toggleDarkMode}
-              className="theme-toggle-btn"
-              data-testid={APP_TEST_IDS.THEME_TOGGLE}
-            >
-              {darkMode ? "☀️ Light" : "🌙 Dark"}
-            </button>
-          </div>
-        </div>
-
-        {/* Full-window dashboard grid. The viewport-fit layout (≥1024px) sizes
-            each three-widget row to fill the screen; widgets use internal scrolling. */}
-        <div className="w-full mx-auto">
-          <div
-            data-testid={APP_TEST_IDS.DASHBOARD_GRID}
-            className="dashboard-grid-container"
+      <header className="app-header flex flex-wrap items-center justify-between gap-x-lg px-lg py-xs">
+        <div className="flex items-center gap-sm">
+          <img
+            src="./icon-192.png"
+            alt=""
+            className="h-8 w-8 object-contain"
+            data-testid={APP_TEST_IDS.APP_LOGO}
+          />
+          <h1
+            data-testid={APP_TEST_IDS.APP_TITLE}
+            className="text-body-lg font-semibold"
           >
-            <div className="grid-widget-container">
-              <SecurityLevelWidget
-                availabilityLevel={levels.availability}
-                integrityLevel={levels.integrity}
-                confidentialityLevel={levels.confidentiality}
-                onAvailabilityChange={handleAvailabilityChange}
-                onIntegrityChange={handleIntegrityChange}
-                onConfidentialityChange={handleConfidentialityChange}
-                testId="widget-security-level"
-              />
-            </div>
-
-            <div className="grid-widget-container">
-              <WidgetErrorBoundary widgetName="Business Impact Analysis" onError={handleWidgetError}>
-                <Suspense fallback={<LoadingSkeleton lines={5} className="p-4" testId="loading-business-impact" />}>
-                  <BusinessImpactAnalysisWidget
-                    availabilityLevel={levels.availability}
-                    integrityLevel={levels.integrity}
-                    confidentialityLevel={levels.confidentiality}
-                    testId="widget-business-impact"
-                  />
-                </Suspense>
-              </WidgetErrorBoundary>
-            </div>
-
-            <div className="grid-widget-container">
-              <WidgetErrorBoundary widgetName="Security Summary" onError={handleWidgetError}>
-                <Suspense fallback={<LoadingSkeleton lines={5} className="p-4" testId="loading-security-summary" />}>
-                  <SecuritySummaryWidget
-                    availabilityLevel={levels.availability}
-                    integrityLevel={levels.integrity}
-                    confidentialityLevel={levels.confidentiality}
-                    testId="widget-security-summary"
-                  />
-                </Suspense>
-              </WidgetErrorBoundary>
-            </div>
-
-            <div className="grid-widget-container">
-              <WidgetErrorBoundary widgetName="Value Creation" onError={handleWidgetError}>
-                <Suspense fallback={<LoadingSkeleton lines={5} className="p-4" testId="loading-value-creation" />}>
-                  <ValueCreationWidget
-                    availabilityLevel={levels.availability}
-                    integrityLevel={levels.integrity}
-                    confidentialityLevel={levels.confidentiality}
-                    testId="widget-value-creation"
-                  />
-                </Suspense>
-              </WidgetErrorBoundary>
-            </div>
-
-            <div className="grid-widget-container">
-              <WidgetErrorBoundary widgetName="Cost Estimation" onError={handleWidgetError}>
-                <Suspense fallback={<LoadingSkeleton lines={5} className="p-4" testId="loading-cost-estimation" />}>
-                  <CostEstimationWidget
-                    availabilityLevel={levels.availability}
-                    integrityLevel={levels.integrity}
-                    confidentialityLevel={levels.confidentiality}
-                    testId="widget-cost-estimation"
-                  />
-                </Suspense>
-              </WidgetErrorBoundary>
-            </div>
-
-            <div className="grid-widget-container">
-              <WidgetErrorBoundary widgetName="Compliance Status" onError={handleWidgetError}>
-                <Suspense fallback={<LoadingSkeleton lines={5} className="p-4" testId="loading-compliance-status" />}>
-                  <ComplianceStatusWidget
-                    availabilityLevel={levels.availability}
-                    integrityLevel={levels.integrity}
-                    confidentialityLevel={levels.confidentiality}
-                    testId="widget-compliance-status"
-                  />
-                </Suspense>
-              </WidgetErrorBoundary>
-            </div>
-
-            <div className="grid-widget-container">
-              <WidgetErrorBoundary widgetName="Confidentiality Impact" onError={handleWidgetError}>
-                <Suspense fallback={<LoadingSkeleton lines={5} className="p-4" testId="loading-confidentiality-impact" />}>
-                  <ConfidentialityImpactWidget
-                    availabilityLevel={levels.availability}
-                    integrityLevel={levels.integrity}
-                    confidentialityLevel={levels.confidentiality}
-                    testId="widget-confidentiality-impact"
-                  />
-                </Suspense>
-              </WidgetErrorBoundary>
-            </div>
-
-            <div className="grid-widget-container">
-              <WidgetErrorBoundary widgetName="Integrity Impact" onError={handleWidgetError}>
-                <Suspense fallback={<LoadingSkeleton lines={5} className="p-4" testId="loading-integrity-impact" />}>
-                  <IntegrityImpactWidget
-                    availabilityLevel={levels.availability}
-                    integrityLevel={levels.integrity}
-                    confidentialityLevel={levels.confidentiality}
-                    testId="widget-integrity-impact"
-                  />
-                </Suspense>
-              </WidgetErrorBoundary>
-            </div>
-
-            <div className="grid-widget-container">
-              <WidgetErrorBoundary widgetName="Availability Impact" onError={handleWidgetError}>
-                <Suspense fallback={<LoadingSkeleton lines={5} className="p-4" testId="loading-availability-impact" />}>
-                  <AvailabilityImpactWidget
-                    availabilityLevel={levels.availability}
-                    integrityLevel={levels.integrity}
-                    confidentialityLevel={levels.confidentiality}
-                    testId="widget-availability-impact"
-                  />
-                </Suspense>
-              </WidgetErrorBoundary>
-            </div>
-
-            <div className="grid-widget-container">
-              <WidgetErrorBoundary widgetName="Technical Details" onError={handleWidgetError}>
-                <Suspense fallback={<LoadingSkeleton lines={5} className="p-4" testId="loading-technical-details" />}>
-                  <TechnicalDetailsWidget
-                    availabilityLevel={levels.availability}
-                    integrityLevel={levels.integrity}
-                    confidentialityLevel={levels.confidentiality}
-                    testId="widget-technical-details"
-                  />
-                </Suspense>
-              </WidgetErrorBoundary>
-            </div>
-
-            <div className="grid-widget-container">
-              <WidgetErrorBoundary widgetName="Security Visualization" onError={handleWidgetError}>
-                <Suspense fallback={<LoadingSkeleton lines={5} className="p-4" testId="loading-security-visualization" />}>
-                  <SecurityVisualizationWidget
-                    availabilityLevel={levels.availability}
-                    integrityLevel={levels.integrity}
-                    confidentialityLevel={levels.confidentiality}
-                    testId="widget-security-visualization"
-                  />
-                </Suspense>
-              </WidgetErrorBoundary>
-            </div>
-
-            <div className="grid-widget-container">
-              <WidgetErrorBoundary widgetName="Security Resources" onError={handleWidgetError}>
-                <Suspense fallback={<LoadingSkeleton lines={5} className="p-4" testId="loading-security-resources" />}>
-                  <SecurityResourcesWidget
-                    availabilityLevel={levels.availability}
-                    integrityLevel={levels.integrity}
-                    confidentialityLevel={levels.confidentiality}
-                    testId="widget-security-resources"
-                  />
-                </Suspense>
-              </WidgetErrorBoundary>
-            </div>
-          </div>
+            {UI_TEXT.APP_TITLE}
+          </h1>
+          <span
+            className="text-caption text-gray-600 dark:text-gray-400"
+            data-testid={APP_TEST_IDS.APP_VERSION}
+          >
+            v{APP_VERSION}
+          </span>
         </div>
-        
-        <KeyboardShortcutHelp
-          isOpen={showHelp}
-          onClose={() => setShowHelp(false)}
-        />
-      </div>
+
+        <div className="flex flex-wrap items-center gap-x-sm">
+          <nav aria-label="Project links" className="flex items-center">
+            {PROJECT_LINKS.map(({ label, href, testId }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={HEADER_CONTROL_CLASSES}
+                data-testid={testId}
+              >
+                {label}{" "}
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            ))}
+          </nav>
+          <button
+            type="button"
+            onClick={() => setShowHelp(true)}
+            className={cn(HEADER_CONTROL_CLASSES, "max-md:hidden")}
+            title="Keyboard Shortcuts (? or Ctrl+/)"
+            data-testid={APP_TEST_IDS.KEYBOARD_SHORTCUTS_BUTTON}
+          >
+            ⌨️ Shortcuts
+          </button>
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            className={cn(HEADER_CONTROL_CLASSES, "border")}
+            title={`Switch to ${darkMode ? "light" : "dark"} theme`}
+            data-testid={APP_TEST_IDS.THEME_TOGGLE}
+          >
+            {darkMode ? "☀️ Light" : "🌙 Dark"}
+          </button>
+        </div>
+      </header>
+
+      <main id="dashboard" tabIndex={-1} className="focus:outline-none">
+        <div
+          data-testid={APP_TEST_IDS.DASHBOARD_GRID}
+          className="dashboard-grid-container"
+        >
+          <DashboardCell id="security-level" name="Security Level">
+            <SecurityLevelWidget
+              {...levelProps}
+              onAvailabilityChange={handleAvailabilityChange}
+              onIntegrityChange={handleIntegrityChange}
+              onConfidentialityChange={handleConfidentialityChange}
+              testId="widget-security-level"
+            />
+          </DashboardCell>
+
+          {LAZY_WIDGETS.map(({ id, name, Widget }) => (
+            <DashboardCell key={id} id={id} name={name}>
+              <Widget {...levelProps} testId={`widget-${id}`} />
+            </DashboardCell>
+          ))}
+        </div>
+      </main>
+
+      <KeyboardShortcutHelp
+        isOpen={showHelp}
+        onClose={() => setShowHelp(false)}
+        shortcuts={shortcuts}
+      />
     </div>
   );
 };

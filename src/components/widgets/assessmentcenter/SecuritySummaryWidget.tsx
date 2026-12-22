@@ -5,14 +5,9 @@ import { useCIAContentService } from "../../../hooks/useCIAContentService";
 import { useComplianceService } from "../../../hooks/useComplianceService";
 import { useSecurityMetricsService } from "../../../hooks/useSecurityMetricsService";
 import { useSecuritySummaryData } from "../../../hooks/useSecuritySummaryData";
-import { SecurityLevel } from "../../../types/cia";
 import { SecuritySummaryWidgetProps } from "../../../types/widget-props";
 import { Tab } from "../../../types/tabs";
-import { 
-  getWidgetAriaDescription,
-  ARIA_ROLES 
-} from "../../../utils/accessibility";
-import { cn } from "../../../utils/tailwindClassHelpers";
+import RiskLevelBadge from "../../common/RiskLevelBadge";
 import WidgetContainer from "../../common/WidgetContainer";
 import WidgetErrorBoundary from "../../common/WidgetErrorBoundary";
 import TabContainer from "../../common/TabContainer";
@@ -61,17 +56,14 @@ const SecuritySummaryWidget: React.FC<SecuritySummaryWidgetProps> = ({
     securityScore,
     riskLevel,
     securityClassification,
-    dataClassification,
     implementationComplexity,
     complianceStatus,
     businessMaturityLevel,
-    businessMaturityDescription,
     costDetails,
     implementationTime,
     requiredResources,
     roiEstimate,
     getStatusVariant,
-    getRiskColorClass,
   } = useSecuritySummaryData(
     availabilityLevel,
     integrityLevel,
@@ -89,13 +81,11 @@ const SecuritySummaryWidget: React.FC<SecuritySummaryWidgetProps> = ({
           availabilityLevel={availabilityLevel}
           integrityLevel={integrityLevel}
           confidentialityLevel={confidentialityLevel}
-          dataClassification={dataClassification}
           implementationComplexity={implementationComplexity}
           businessMaturityLevel={businessMaturityLevel}
-          businessMaturityDescription={businessMaturityDescription}
           securityScore={securityScore}
           complianceScore={complianceStatus?.complianceScore}
-          testId={testId}
+          testId={`${testId}-overview`}
           getStatusVariant={getStatusVariant}
         />
       ),
@@ -107,10 +97,8 @@ const SecuritySummaryWidget: React.FC<SecuritySummaryWidgetProps> = ({
       content: (
         <SecurityBusinessTab
           businessMaturityLevel={businessMaturityLevel}
-          businessMaturityDescription={businessMaturityDescription}
-          securityScore={securityScore}
           costDetails={costDetails}
-          testId={testId}
+          testId={`${testId}-business`}
           roiEstimate={roiEstimate}
         />
       ),
@@ -125,7 +113,7 @@ const SecuritySummaryWidget: React.FC<SecuritySummaryWidgetProps> = ({
           integrityLevel={integrityLevel}
           confidentialityLevel={confidentialityLevel}
           implementationComplexity={implementationComplexity}
-          testId={testId}
+          testId={`${testId}-implementation`}
           implementationTime={implementationTime}
           requiredResources={requiredResources}
         />
@@ -142,12 +130,9 @@ const SecuritySummaryWidget: React.FC<SecuritySummaryWidgetProps> = ({
         : undefined,
       content: (
         <SecurityComplianceTab
-          availabilityLevel={availabilityLevel}
-          integrityLevel={integrityLevel}
-          confidentialityLevel={confidentialityLevel}
           securityScore={securityScore}
           complianceStatus={complianceStatus}
-          testId={testId}
+          testId={`${testId}-compliance`}
         />
       ),
       testId: `${testId}-tab-compliance`,
@@ -164,67 +149,32 @@ const SecuritySummaryWidget: React.FC<SecuritySummaryWidgetProps> = ({
         isLoading={isLoading}
         error={error}
       >
-        <div
-          className="space-y-sm"
-          role={ARIA_ROLES.REGION}
-          aria-label={getWidgetAriaDescription(
-            "Security Summary",
-            "Comprehensive executive summary of security posture with key metrics"
-          )}
-        >
+        <div className="space-y-md">
           <section
-            className={cn(
-              "p-sm rounded-md border-l-4 border-info dark:border-info-light",
-              "bg-info-light/10 dark:bg-info-dark/20"
-            )}
+            className="flex flex-wrap items-center justify-between gap-sm rounded-md border border-blue-200 bg-blue-50 p-md dark:border-blue-800 dark:bg-blue-900/20"
             aria-labelledby="security-classification-heading"
             data-testid={SECURITY_SUMMARY_WIDGET_IDS.section('classification-banner')}
           >
-            <div className="flex justify-between items-center gap-sm">
-              <div className="flex-1 min-w-0">
-                <h2
-                  id="security-classification-heading"
-                  className="text-body-lg font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-sm mb-sm"
-                >
-                  <span 
-                    className="inline-block w-2 h-2 rounded-full bg-info dark:bg-info-light pulse-dot"
-                    aria-hidden="true"
-                  ></span>
-                  {securityClassification}
-                </h2>
-                <p 
-                  className="text-caption text-gray-600 dark:text-gray-400"
-                  id="security-classification-description"
-                >
-                  {securityLevelDescription}
-                </p>
-              </div>
-              <div className="text-right flex-shrink-0" role="group" aria-label="Security metrics">
-                <div
-                  className="text-xs font-medium text-gray-500 dark:text-gray-500 uppercase tracking-wide mb-sm"
-                  id="security-score-label"
-                >
-                  Score
-                </div>
-                <div
-                  className="font-bold text-heading text-info dark:text-info-light leading-none"
-                  aria-labelledby="security-score-label"
-                  aria-live="polite"
-                >
-                  {securityScore}%
-                </div>
-                <div
-                  className={cn(
-                    "text-caption font-medium mt-sm",
-                    getRiskColorClass(riskLevel)
-                  )}
-                  data-testid={SECURITY_SUMMARY_WIDGET_IDS.label('risk-level')}
-                  aria-label={`Risk level: ${riskLevel}`}
-                  role="status"
-                >
-                  {riskLevel}
-                </div>
-              </div>
+            <div className="min-w-0 flex-1 basis-48">
+              <h3
+                id="security-classification-heading"
+                className="text-body-lg font-semibold text-gray-900 dark:text-gray-100"
+              >
+                {securityClassification}
+              </h3>
+              <p className="mt-xs text-body text-gray-700 dark:text-gray-300">
+                {securityLevelDescription}
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-xs @sm:items-end">
+              <p className="text-title font-bold leading-none text-info-dark dark:text-info-light">
+                <span className="sr-only">Security score: </span>
+                {securityScore}%
+              </p>
+              <RiskLevelBadge
+                risk={riskLevel}
+                testId={SECURITY_SUMMARY_WIDGET_IDS.label('risk-level')}
+              />
             </div>
           </section>
 

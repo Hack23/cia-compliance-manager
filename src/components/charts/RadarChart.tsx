@@ -9,8 +9,11 @@ import {
   Legend,
   CategoryScale,
 } from "chart.js";
+import type { ChartOptions } from "chart.js";
 import React, { useEffect, useRef, useState } from "react";
 import { CHART_TEST_IDS } from "../../constants/testIds";
+import type { SecurityLevel } from "../../types/cia";
+import { getSecurityLevelValue } from "../../utils/securityLevelUtils";
 
 const isRadarRegistered = Chart.overrides.radar !== undefined;
 if (!isRadarRegistered) {
@@ -24,6 +27,84 @@ if (!isRadarRegistered) {
     Legend,
     CategoryScale
   );
+}
+
+/** Level names indexed by security level value. */
+const LEVEL_LABELS = ["None", "Low", "Moderate", "High", "Very High"] as const;
+
+/** Canvas colors per theme; canvas cannot use CSS classes. */
+const CHART_COLORS = {
+  light: {
+    fill: "rgba(37, 99, 235, 0.2)",
+    line: "#2563eb",
+    grid: "rgba(15, 23, 42, 0.18)",
+    text: "#334155",
+  },
+  dark: {
+    fill: "rgba(147, 197, 253, 0.25)",
+    line: "#93c5fd",
+    grid: "rgba(255, 255, 255, 0.25)",
+    text: "#e2e8f0",
+  },
+} as const;
+
+function isDarkTheme(): boolean {
+  return document.documentElement.classList.contains("dark");
+}
+
+/**
+ * Track the theme class on the root element.
+ */
+function useIsDarkTheme(): boolean {
+  const [isDark, setIsDark] = useState(isDarkTheme);
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => setIsDark(isDarkTheme()));
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return isDark;
+}
+
+/**
+ * Build the Chart.js options for the current theme.
+ */
+function getChartOptions(isDark: boolean): ChartOptions<"radar"> {
+  const colors = isDark ? CHART_COLORS.dark : CHART_COLORS.light;
+  const reduceMotion =
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    ...(reduceMotion && { animation: false as const }),
+    scales: {
+      r: {
+        min: 0,
+        max: 4,
+        beginAtZero: true,
+        angleLines: { color: colors.grid },
+        grid: { color: colors.grid },
+        pointLabels: { color: colors.text, font: { size: 12, weight: 600 } },
+        // One ring per level. Points would cover ring labels, so the levels
+        // are listed below the chart instead.
+        ticks: { display: false, stepSize: 1 },
+      },
+    },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: (context) =>
+            `${context.label}: ${LEVEL_LABELS[Number(context.raw)] ?? ""}`,
+        },
+      },
+    },
+  };
 }
 
 /**
@@ -60,239 +141,118 @@ interface RadarChartProps {
  * />
  * ```
  */
-
 const RadarChart: React.FC<RadarChartProps> = ({
-  availabilityLevel = "None",
-  integrityLevel = "None",
-  confidentialityLevel = "None",
+  availabilityLevel,
+  integrityLevel,
+  confidentialityLevel,
   className = "",
   testId = CHART_TEST_IDS.RADAR_CHART,
 }) => {
   const chartRef = useRef<HTMLCanvasElement>(null);
-  const chartInstanceRef = useRef<Chart<"radar", number[], string> | null>(
-    null
-  );
   const [renderError, setRenderError] = useState<string | null>(null);
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(
-    document.documentElement.classList.contains("dark")
-  );
+  const isDark = useIsDarkTheme();
 
-  const [_securityLevels] = useState({
-    availabilityLevel,
-    integrityLevel,
-    confidentialityLevel,
-  });
+  const values = [
+    {
+      label: "Confidentiality",
+      level: confidentialityLevel || "None",
+      testId: CHART_TEST_IDS.RADAR_CONFIDENTIALITY_VALUE,
+    },
+    {
+      label: "Integrity",
+      level: integrityLevel || "None",
+      testId: CHART_TEST_IDS.RADAR_INTEGRITY_VALUE,
+    },
+    {
+      label: "Availability",
+      level: availabilityLevel || "None",
+      testId: CHART_TEST_IDS.RADAR_AVAILABILITY_VALUE,
+    },
+  ];
 
-  const mapLevelToValue = (level: string): number => {
-    switch (level) {
-      case "None":
-        return 0;
-      case "Basic":
-      case "Low":
-        return 1;
-      case "Moderate":
-        return 2;
-      case "High":
-        return 3;
-      case "Very High":
-        return 4;
-      default:
-        return 0;
+  useEffect(() => {
+    const context = chartRef.current?.getContext("2d");
+    if (!context) {
+      setRenderError("Could not get canvas context");
+      return undefined;
     }
-  };
 
-  useEffect(() => {
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (
-          mutation.attributeName === "class" &&
-          mutation.target === document.documentElement
-        ) {
-          const newDarkMode =
-            document.documentElement.classList.contains("dark");
-          if (newDarkMode !== isDarkMode) {
-            setIsDarkMode(newDarkMode);
-          }
-        }
-      });
-    });
-
-    observer.observe(document.documentElement, { attributes: true });
-
-    return () => observer.disconnect();
-  }, [isDarkMode]);
-
-  useEffect(() => {
-    if (!chartRef.current) return;
-
+    const colors = isDark ? CHART_COLORS.dark : CHART_COLORS.light;
+    let chart: Chart<"radar", number[], string>;
     try {
-      if (chartInstanceRef.current) {
-        chartInstanceRef.current.destroy();
-      }
-
-      const ctx = chartRef.current?.getContext("2d");
-      if (!ctx) {
-        setRenderError("Could not get canvas context");
-        return;
-      }
-
-      const availabilityValue = mapLevelToValue(availabilityLevel);
-      const integrityValue = mapLevelToValue(integrityLevel);
-      const confidentialityValue = mapLevelToValue(confidentialityLevel);
-
-      const backgroundColor = isDarkMode
-        ? "rgba(0, 204, 102, 0.2)"
-        : "rgba(0, 102, 51, 0.2)";
-      const borderColor = isDarkMode ? "#00cc66" : "#006633";
-      const gridColor = isDarkMode
-        ? "rgba(255, 255, 255, 0.1)"
-        : "rgba(0, 0, 0, 0.1)";
-      const textColor = isDarkMode ? "#f0f0f0" : "#222222";
-
-      chartInstanceRef.current = new Chart(ctx, {
+      chart = new Chart(context, {
         type: "radar",
         data: {
-          labels: ["Availability", "Integrity", "Confidentiality"],
+          labels: ["Confidentiality", "Integrity", "Availability"],
           datasets: [
             {
               label: "Security Profile",
-              data: [availabilityValue, integrityValue, confidentialityValue],
-              backgroundColor: backgroundColor,
-              borderColor: borderColor,
+              data: [
+                confidentialityLevel,
+                integrityLevel,
+                availabilityLevel,
+              ].map((level) => getSecurityLevelValue(level as SecurityLevel)),
+              backgroundColor: colors.fill,
+              borderColor: colors.line,
               borderWidth: 2,
-              pointBackgroundColor: borderColor,
-              pointBorderColor: "#fff",
-              pointHoverBackgroundColor: "#fff",
-              pointHoverBorderColor: borderColor,
+              pointBackgroundColor: colors.line,
+              pointRadius: 4,
             },
           ],
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: true,
-          scales: {
-            r: {
-              angleLines: {
-                color: gridColor,
-              },
-              grid: {
-                color: gridColor,
-              },
-              pointLabels: {
-                color: textColor,
-                font: {
-                  size: 12,
-                },
-              },
-              min: 0,
-              max: 4,
-              ticks: {
-                backdropColor: "transparent",
-                color: textColor,
-                z: 100,
-                stepSize: 1,
-                font: {
-                  size: 10,
-                },
-                callback: function (value) {
-                  const levels = [
-                    "None",
-                    "Basic",
-                    "Moderate",
-                    "High",
-                    "Very High",
-                  ];
-                  return levels[value as number] || "";
-                },
-              },
-              beginAtZero: true,
-            },
-          },
-          plugins: {
-            legend: {
-              display: false,
-              labels: {
-                color: isDarkMode ? "#00cc66" : "#006633",
-                font: {
-                  family: "'Share Tech Mono', monospace",
-                  size: 12,
-                },
-                boxWidth: 15,
-                boxHeight: 2,
-              },
-            },
-            tooltip: {
-              callbacks: {
-                label: function (context) {
-                  const levels = [
-                    "None",
-                    "Basic",
-                    "Moderate",
-                    "High",
-                    "Very High",
-                  ];
-                  const value = context.raw as number;
-                  return `${context.label}: ${levels[value] || ""}`;
-                },
-              },
-            },
-          },
-        },
+        options: getChartOptions(isDark),
       });
-
-      const resizeHandler = () => {
-        if (chartInstanceRef.current) {
-          chartInstanceRef.current.resize();
-        }
-      };
-
-      window.addEventListener("resize", resizeHandler);
-
-      return () => {
-        window.removeEventListener("resize", resizeHandler);
-        if (chartInstanceRef.current) {
-          chartInstanceRef.current.destroy();
-        }
-      };
     } catch (error) {
       setRenderError(error instanceof Error ? error.message : String(error));
+      return undefined;
     }
-    return undefined;
-  }, [availabilityLevel, integrityLevel, confidentialityLevel, isDarkMode]);
 
-  const containerClassName = className
-    ? `radar-chart-container ${className}`.trim()
-    : "radar-chart-container";
+    setRenderError(null);
+    const handleResize = (): void => chart.resize();
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      chart.destroy();
+    };
+  }, [availabilityLevel, integrityLevel, confidentialityLevel, isDark]);
+
+  const summary = values
+    .map(({ label, level }) => `${label} ${level}`)
+    .join(", ");
 
   return (
-    <div className={containerClassName} data-testid={`${testId}-container`}>
-      {renderError ? (
-        <div data-testid={`${testId}-error`} className="error-message">
+    <div
+      className={`radar-chart-container ${className}`.trim()}
+      data-testid={`${testId}-container`}
+    >
+      {renderError && (
+        <p
+          role="alert"
+          data-testid={`${testId}-error`}
+          className="text-body text-error-dark dark:text-error-light"
+        >
           Error loading chart: {renderError}
-        </div>
-      ) : (
-        <div className="radar-values flex justify-between mb-2">
-          <div>
-            <strong>Availability:</strong>{" "}
-            <span data-testid={CHART_TEST_IDS.RADAR_AVAILABILITY_VALUE}>
-              {availabilityLevel || "None"}
-            </span>
-          </div>
-          <div>
-            <strong>Integrity:</strong>{" "}
-            <span data-testid={CHART_TEST_IDS.RADAR_INTEGRITY_VALUE}>
-              {integrityLevel || "None"}
-            </span>
-          </div>
-          <div>
-            <strong>Confidentiality:</strong>{" "}
-            <span data-testid={CHART_TEST_IDS.RADAR_CONFIDENTIALITY_VALUE}>
-              {confidentialityLevel || "None"}
-            </span>
-          </div>
-        </div>
+        </p>
       )}
-      <canvas ref={chartRef} data-testid={testId}></canvas>
+      <div className="radar-chart-canvas" hidden={renderError !== null}>
+        <canvas
+          ref={chartRef}
+          role="img"
+          aria-label={`Radar chart of security levels: ${summary}`}
+          data-testid={testId}
+        />
+      </div>
+      <dl className="radar-values mt-sm flex flex-wrap justify-center gap-x-md gap-y-xs text-caption text-gray-700 dark:text-gray-300">
+        {values.map(({ label, level, testId: valueTestId }) => (
+          <div key={label} className="flex gap-xs">
+            <dt>{label}:</dt>
+            <dd className="font-semibold" data-testid={valueTestId}>
+              {level}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 };

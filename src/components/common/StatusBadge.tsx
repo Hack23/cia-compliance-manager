@@ -106,7 +106,7 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({
 
   return (
     <span
-      className={`font-medium rounded-md ${getStatusClasses()} ${getSizeClasses()} ${className}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap font-medium rounded-md ${getStatusClasses()} ${getSizeClasses()} ${className}`}
       data-testid={testId}
     >
       {children}

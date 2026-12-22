@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SecurityLevel } from "../../../types/cia";
 import { EnhancedSecurityResource } from "../../../types/securityResources";
@@ -178,12 +178,13 @@ describe("SecurityResourcesWidget", () => {
   };
 
   const getFiltersPanel = (): HTMLElement => {
-    const panel = document.getElementById(`${defaultProps.testId}-filters-panel`);
+    const panelId = screen
+      .getByRole("button", { name: "Filters and Search" })
+      .getAttribute("aria-controls");
+    const panel = document.getElementById(panelId ?? "");
 
     if (!panel) {
-      throw new Error(
-        `Expected filters panel "${defaultProps.testId}-filters-panel" to be rendered`
-      );
+      throw new Error("Expected the filters panel to be rendered");
     }
 
     return panel;
@@ -202,7 +203,7 @@ describe("SecurityResourcesWidget", () => {
 
     // Check for description text - use findByText since it might be async
     expect(
-      screen.getByText(/This widget provides curated security resources/)
+      screen.getByText(/Curated references for implementing/)
     ).toBeInTheDocument();
   });
 
@@ -211,11 +212,8 @@ describe("SecurityResourcesWidget", () => {
 
     const searchInput = screen.getByTestId("widget-security-resources-input-search");
     expect(searchInput).toBeInTheDocument();
-    expect(searchInput).toHaveAttribute("type", "text");
-    expect(searchInput).toHaveAttribute(
-      "placeholder",
-      expect.stringContaining("Search")
-    );
+    expect(searchInput).toHaveAttribute("type", "search");
+    expect(searchInput).toHaveAccessibleName("Search Resources");
   });
 
   it("expands filters when the observed widget body is wide", () => {
@@ -281,55 +279,71 @@ describe("SecurityResourcesWidget", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it("displays resources filtered by security level", () => {
+  it("lists each matching resource once, most relevant first", () => {
     render(<SecurityResourcesWidget {...defaultProps} />);
 
-    // Check if resource cards are rendered - use queryAllByText to avoid errors if not found
-    const basicGuide = screen.queryByText("Basic Security Guide");
-    const authPractices = screen.queryByText("Authentication Best Practices");
-
-    // If resources are shown, verify their presence
-    if (basicGuide) {
-      expect(basicGuide).toBeInTheDocument();
-    }
-
-    if (authPractices) {
-      expect(authPractices).toBeInTheDocument();
-    }
-
-    // Check for "No resources found" message as a fallback
-    const noResources = screen.queryByTestId(
-      "security-resources-widget-no-resources"
-    );
-    if (noResources) {
-      expect(noResources).toBeInTheDocument();
-    }
+    // "Basic Security Guide" is returned for all three components.
+    const list = screen.getByRole("region", { name: "References" });
+    expect(
+      within(list)
+        .getAllByRole("heading", { level: 4 })
+        .map((heading) => heading.textContent)
+    ).toEqual(["Basic Security Guide", "Authentication Best Practices"]);
+    expect(within(list).getByText("2 resources found")).toBeInTheDocument();
   });
 
-  it("filters resources based on search query", () => {
+  it("filters by search term and clears the filter", () => {
     render(<SecurityResourcesWidget {...defaultProps} />);
+    const search = screen.getByTestId("widget-security-resources-input-search");
 
-    // Get search input
-    const searchInput = screen.getByTestId("widget-security-resources-input-search");
+    fireEvent.change(search, { target: { value: " IDENTITY " } });
+    expect(screen.getByText("Authentication Best Practices")).toBeInTheDocument();
+    expect(screen.queryByText("Basic Security Guide")).not.toBeInTheDocument();
 
-    // Type search query
-    fireEvent.change(searchInput, { target: { value: "encryption" } });
+    fireEvent.change(search, { target: { value: "nothing matches" } });
+    expect(screen.getByText("No resources found.")).toBeInTheDocument();
 
-    // Check if filtered resources are shown - use queryByText to avoid errors
-    const encryptionResource = screen.queryByText(
-      "Advanced Encryption Techniques"
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(search).toHaveValue("");
+    expect(screen.getByText("Basic Security Guide")).toBeInTheDocument();
+  });
+
+  it("filters by category and drops the category when levels remove it", () => {
+    const { rerender } = render(<SecurityResourcesWidget {...defaultProps} />);
+    fireEvent.click(screen.getByRole("button", { name: "Filters and Search" }));
+    const category = screen.getByRole("button", { name: "Documentation" });
+
+    fireEvent.click(category);
+    expect(category).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.queryByText("Authentication Best Practices")
+    ).not.toBeInTheDocument();
+
+    rerender(
+      <SecurityResourcesWidget {...defaultProps} confidentialityLevel="Very High" availabilityLevel="None" integrityLevel="None" />
     );
+    expect(
+      screen.getByText("Advanced Encryption Techniques")
+    ).toBeInTheDocument();
+  });
 
-    // If the search is working and resource is found
-    if (encryptionResource) {
-      expect(encryptionResource).toBeInTheDocument();
-    }
+  it("pages through resources and stays in range when levels change", () => {
+    const { rerender } = render(
+      <SecurityResourcesWidget {...defaultProps} maxItems={1} />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
 
-    // The other resources should not be visible - but use queryByText to avoid errors
-    const basicGuide = screen.queryByText("Basic Security Guide");
-    if (basicGuide) {
-      expect(basicGuide).not.toBeInTheDocument();
-    }
+    expect(screen.getByRole("button", { name: "Page 2" })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+    expect(screen.getByText("Authentication Best Practices")).toBeInTheDocument();
+
+    rerender(
+      <SecurityResourcesWidget {...defaultProps} maxItems={1} confidentialityLevel="Low" />
+    );
+    expect(screen.getByText("Basic Security Guide")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 
   it("shows implementation tips section", () => {
@@ -356,6 +370,6 @@ describe("SecurityResourcesWidget", () => {
     render(<SecurityResourcesWidget {...defaultProps} />);
 
     // Check if the component shows the selected security levels
-    expect(screen.getAllByText("Moderate").length).toBeGreaterThan(0);
+    expect(screen.getByText("Integrity (Moderate)")).toBeInTheDocument();
   });
 });

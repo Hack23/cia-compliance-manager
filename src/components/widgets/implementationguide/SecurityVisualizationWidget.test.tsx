@@ -28,6 +28,6 @@ describe("SecurityVisualizationWidget", () => {
       "widget-security-visualization-label-risk-level",
     );
     expect(riskLevel).toBeInTheDocument();
-    expect(riskLevel.textContent).toContain("Low Risk");
+    expect(riskLevel.textContent).toContain("Medium Risk");
   });
 });

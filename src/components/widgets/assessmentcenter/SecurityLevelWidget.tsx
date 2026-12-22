@@ -1,23 +1,151 @@
-import React, { useCallback, useEffect, useState } from "react";
-import {
-  SECURITY_LEVELS,
-  WIDGET_ICONS,
-  WIDGET_TITLES,
-} from "../../../constants/appConstants";
-import { CIA_COMPONENT_ICONS } from "../../../constants/uiConstants";
-import { SECURITY_LEVEL_WIDGET_IDS, CIA_TEST_IDS } from "../../../constants/testIds";
+import React, { useMemo, useState } from "react";
+import { WIDGET_ICONS, WIDGET_TITLES } from "../../../constants/appConstants";
+import { SECURITY_LEVEL_WIDGET_IDS } from "../../../constants/testIds";
 import { useCIAContentService } from "../../../hooks/useCIAContentService";
-import { SecurityLevel } from "../../../types/cia";
-import { CIADetails } from "../../../types/cia-services";
-import { SecurityLevelWidgetProps } from "../../../types/widget-props";
-import { 
-  getWidgetAriaDescription,
-  announceToScreenReader 
-} from "../../../utils/accessibility";
+import type { CIAComponent, SecurityLevel } from "../../../types/cia";
+import type { CIADetails } from "../../../types/cia-services";
+import type { SecurityLevelWidgetProps } from "../../../types/widget-props";
+import { announceToScreenReader } from "../../../utils/accessibility";
+import {
+  CIA_COMPONENTS,
+  CIA_COMPONENT_LABELS,
+  getCIAColors,
+} from "../../../utils/ciaColorUtils";
+import logger from "../../../utils/logger";
 import { WidgetClasses, cn } from "../../../utils/tailwindClassHelpers";
-import SecurityLevelBadge from "../../common/SecurityLevelBadge";
+import Disclosure from "../../common/Disclosure";
+import LoadingSkeleton from "../../common/LoadingSkeleton";
+import SecurityLevelControl from "../../common/SecurityLevelControl";
+import SecurityLevelIndicator from "../../common/SecurityLevelIndicator";
 import WidgetContainer from "../../common/WidgetContainer";
 import WidgetErrorBoundary from "../../common/WidgetErrorBoundary";
+
+/** One-line meaning of every level, per CIA component. */
+const LEVEL_SUMMARIES: Record<CIAComponent, Record<SecurityLevel, string>> = {
+  availability: {
+    None: "No uptime guarantees",
+    Low: "~95% uptime, 24-48h recovery",
+    Moderate: "~99% uptime, 4-8h recovery",
+    High: "~99.9% uptime, 15-60min recovery",
+    "Very High": "~99.99% uptime, <5min recovery",
+  },
+  integrity: {
+    None: "No validation controls",
+    Low: "Manual validation with basic checks",
+    Moderate: "Automated validation with checks",
+    High: "Cryptographic verification",
+    "Very High": "Blockchain validation",
+  },
+  confidentiality: {
+    None: "No access controls",
+    Low: "Basic access control",
+    Moderate: "RBAC with encryption",
+    High: "E2E encryption with MFA",
+    "Very High": "Zero-trust architecture",
+  },
+};
+
+/** What each level means in general, shown in the level guide. */
+const LEVEL_GUIDE: readonly [SecurityLevel, string][] = [
+  ["None", "Minimal to no security controls"],
+  ["Low", "Basic security controls"],
+  ["Moderate", "Standard security controls"],
+  ["High", "Advanced security controls"],
+  ["Very High", "Maximum security controls"],
+];
+
+const FALLBACK_DETAILS: Partial<CIADetails> = {
+  description: "No details available",
+  technical: "No technical information available",
+  businessImpact: "No business impact information available",
+};
+
+/**
+ * Component-specific facts shown under the details text.
+ */
+function getDetailFacts(
+  component: CIAComponent,
+  details: Partial<CIADetails>
+): [string, string][] {
+  const facts: Record<CIAComponent, [string, string | undefined][]> = {
+    availability: [
+      ["Uptime", details.uptime || "N/A"],
+      ["Recovery Time", details.rto || "N/A"],
+    ],
+    integrity: [["Validation Method", details.validationMethod]],
+    confidentiality: [["Protection Method", details.protectionMethod]],
+  };
+
+  return facts[component].filter((fact): fact is [string, string] =>
+    Boolean(fact[1])
+  );
+}
+
+interface ComponentDetailsPanelProps {
+  component: CIAComponent;
+  level: SecurityLevel;
+  details: Partial<CIADetails>;
+}
+
+/**
+ * Description, technical, and business text for the selected component.
+ */
+const ComponentDetailsPanel: React.FC<ComponentDetailsPanelProps> = ({
+  component,
+  level,
+  details,
+}) => {
+  const colors = getCIAColors(component);
+  const texts: [string, string][] = [
+    ["Description", details.description || "No description available"],
+    [
+      "Technical Implementation",
+      details.technical || "No technical details available",
+    ],
+    [
+      "Business Impact",
+      details.businessImpact || "No business impact details available",
+    ],
+  ];
+
+  return (
+    <div
+      className={cn(WidgetClasses.card, "security-level-details-card")}
+      data-testid={`${component}-details-content`}
+    >
+      <div className="mb-sm flex flex-wrap items-center justify-between gap-sm">
+        <h3
+          className={cn("text-body font-semibold", colors.text)}
+        >
+          {CIA_COMPONENT_LABELS[component]} Details
+        </h3>
+        <SecurityLevelIndicator level={level} size="sm" />
+      </div>
+
+      <dl className="space-y-sm">
+        {texts.map(([term, text]) => (
+          <div key={term}>
+            <dt className="text-caption font-semibold text-gray-800 dark:text-gray-200">
+              {term}
+            </dt>
+            <dd className={WidgetClasses.body}>{text}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <dl className="mt-sm grid grid-cols-2 gap-sm empty:hidden">
+        {getDetailFacts(component, details).map(([term, value]) => (
+          <div key={term} className={cn("rounded-md p-sm", colors.badge)}>
+            <dt className={cn("text-caption font-medium", colors.text)}>
+              {term}
+            </dt>
+            <dd className="text-body font-semibold">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+};
 
 /**
  * Widget for configuring CIA triad security levels
@@ -51,149 +179,59 @@ const SecurityLevelWidget: React.FC<SecurityLevelWidgetProps> = ({
   className = "",
   testId = SECURITY_LEVEL_WIDGET_IDS.root,
 }) => {
-  const { ciaContentService, isLoading: serviceLoading, error: serviceError } = useCIAContentService();
-
-  const [isLoadingDetails, setIsLoadingDetails] = useState(false);
-
-  const [activeComponent, setActiveComponent] = useState<
-    "availability" | "integrity" | "confidentiality"
-  >("availability");
-
-  const [error, setError] = useState<Error | null>(null);
-  const [activeDetails, setActiveDetails] = useState<CIADetails | null>(null);
-
-  const [lastChangedComponent, setLastChangedComponent] = useState<
-    "availability" | "integrity" | "confidentiality" | null
-  >(null);
-
-  useEffect(() => {
-    if (!ciaContentService) {
-      setIsLoadingDetails(true);
-      return;
-    }
-
-    setIsLoadingDetails(true);
-    try {
-      const selectedLevel =
-        activeComponent === "availability"
-          ? availabilityLevel
-          : activeComponent === "integrity"
-          ? integrityLevel
-          : confidentialityLevel;
-
-      const details = ciaContentService.getComponentDetails(
-        activeComponent,
-        selectedLevel
-      ) || {
-        description: "No details available",
-        technical: "No technical information available",
-        businessImpact: "No business impact information available",
-        recommendations: [],
-      };
-
-      setActiveDetails(details);
-      setError(null);
-    } catch (err) {
-      console.error("Error loading component details:", err);
-      setError(
-        err instanceof Error
-          ? err
-          : new Error("Failed to load component details")
-      );
-    } finally {
-      setIsLoadingDetails(false);
-    }
-  }, [
+  const {
     ciaContentService,
-    activeComponent,
-    availabilityLevel,
-    integrityLevel,
-    confidentialityLevel,
-  ]);
-
-  const handleAvailabilityChange = useCallback(
-    (event: React.ChangeEvent<HTMLSelectElement>) => {
-      const newLevel = event.target.value as SecurityLevel;
-      if (onAvailabilityChange) onAvailabilityChange(newLevel);
-      setLastChangedComponent("availability");
-      announceToScreenReader(`Availability security level changed to ${newLevel}`, 'polite');
-    },
-    [onAvailabilityChange]
+    isLoading,
+    error: serviceError,
+  } = useCIAContentService();
+  const [activeComponent, setActiveComponent] =
+    useState<CIAComponent>("confidentiality");
+  const [updatedComponent, setUpdatedComponent] = useState<CIAComponent | null>(
+    null
   );
 
-  const handleIntegrityChange = useCallback(
-    (event: React.ChangeEvent<HTMLSelectElement>) => {
-      const newLevel = event.target.value as SecurityLevel;
-      if (onIntegrityChange) onIntegrityChange(newLevel);
-      setLastChangedComponent("integrity");
-      announceToScreenReader(`Integrity security level changed to ${newLevel}`, 'polite');
-    },
-    [onIntegrityChange]
-  );
-
-  const handleConfidentialityChange = useCallback(
-    (event: React.ChangeEvent<HTMLSelectElement>) => {
-      const newLevel = event.target.value as SecurityLevel;
-      if (onConfidentialityChange) onConfidentialityChange(newLevel);
-      setLastChangedComponent("confidentiality");
-      announceToScreenReader(`Confidentiality security level changed to ${newLevel}`, 'polite');
-    },
-    [onConfidentialityChange]
-  );
-
-  const securityLevelOptions = [
-    SECURITY_LEVELS.NONE,
-    SECURITY_LEVELS.LOW,
-    SECURITY_LEVELS.MODERATE,
-    SECURITY_LEVELS.HIGH,
-    SECURITY_LEVELS.VERY_HIGH,
-  ];
-
-  const getComponentSummary = (
-    component: string,
-    level: SecurityLevel
-  ): string => {
-    switch (component) {
-      case "availability":
-        if (level === "None") return "No uptime guarantees";
-        if (level === "Low") return "~95% uptime, 24-48h recovery";
-        if (level === "Moderate") return "~99% uptime, 4-8h recovery";
-        if (level === "High") return "~99.9% uptime, 15-60min recovery";
-        if (level === "Very High") return "~99.99% uptime, <5min recovery";
-        return "";
-
-      case "integrity":
-        if (level === "None") return "No validation controls";
-        if (level === "Low") return "Manual validation with basic checks";
-        if (level === "Moderate") return "Automated validation with checks";
-        if (level === "High") return "Cryptographic verification";
-        if (level === "Very High") return "Blockchain validation";
-        return "";
-
-      case "confidentiality":
-        if (level === "None") return "No access controls";
-        if (level === "Low") return "Basic access control";
-        if (level === "Moderate") return "RBAC with encryption";
-        if (level === "High") return "E2E encryption with MFA";
-        if (level === "Very High") return "Zero-trust architecture";
-        return "";
-
-      default:
-        return "No details available";
-    }
+  const levels: Record<CIAComponent, SecurityLevel> = {
+    availability: availabilityLevel,
+    integrity: integrityLevel,
+    confidentiality: confidentialityLevel,
   };
+  const activeLevel = levels[activeComponent];
 
-  const getComponentColor = (component: string): string => {
-    switch (component) {
-      case "availability":
-        return "text-blue-600 dark:text-blue-400";
-      case "integrity":
-        return "text-green-600 dark:text-green-400";
-      case "confidentiality":
-        return "text-purple-600 dark:text-purple-400";
-      default:
-        return "text-gray-600 dark:text-gray-400";
+  const { details, error } = useMemo(() => {
+    if (!ciaContentService) return { details: null, error: false };
+    try {
+      return {
+        details:
+          ciaContentService.getComponentDetails(activeComponent, activeLevel) ??
+          FALLBACK_DETAILS,
+        error: false,
+      };
+    } catch (err) {
+      logger.error("Error loading component details", err);
+      return { details: null, error: true };
     }
+  }, [ciaContentService, activeComponent, activeLevel]);
+
+  const handleLevelChange = (
+    component: CIAComponent,
+    level: SecurityLevel
+  ): void => {
+    const callbacks: Record<
+      CIAComponent,
+      ((level: SecurityLevel) => void) | undefined
+    > = {
+      availability: onAvailabilityChange,
+      integrity: onIntegrityChange,
+      confidentiality: onConfidentialityChange,
+    };
+    callbacks[component]?.(level);
+    // Show what the new level means without requiring a second click.
+    setActiveComponent(component);
+    setUpdatedComponent(component);
+    announceToScreenReader(
+      `${CIA_COMPONENT_LABELS[component]} security level changed to ${level}`,
+      "polite"
+    );
   };
 
   return (
@@ -204,418 +242,58 @@ const SecurityLevelWidget: React.FC<SecurityLevelWidgetProps> = ({
         className={className}
         testId={testId}
       >
-      <div 
-        className="p-sm space-y-sm security-level-widget-content"
-        role="region"
-        aria-label={getWidgetAriaDescription(
-          "Security Level Configuration",
-          "Configure security levels for each CIA component to set your organization's security posture"
-        )}
-      >
-        <div className={cn(
-          WidgetClasses.section,
-          "p-sm rounded-md security-level-intro",
-          "bg-info-light/10 dark:bg-info-dark/20"
-        )}>
+        <div className="space-y-md">
           <p className={WidgetClasses.body}>
-            Configure security levels for each CIA component to set your
-            organization's security posture. Higher levels provide stronger
-            protection but may require more resources to implement.
+            Set a level for each CIA component. Higher levels give stronger
+            protection but need more resources.
           </p>
-        </div>
 
-        {(error || serviceError) && (
-          <div className={cn(
-            WidgetClasses.card,
-            "mb-sm bg-error-light/10 dark:bg-error-dark/20 text-error-dark dark:text-error-light shadow-none"
-          )}>
-            <h4 className="font-medium">Error</h4>
-            <p className={WidgetClasses.body}>
+          {(error || serviceError) && (
+            <p
+              role="alert"
+              className="rounded-md bg-red-50 p-md text-body text-error-dark dark:bg-red-900/20 dark:text-error-light"
+            >
               Unable to load component details. Please try again later.
             </p>
-          </div>
-        )}
+          )}
 
-        {(serviceLoading || isLoadingDetails) && (
-          <div className={cn(
-            WidgetClasses.card,
-            WidgetClasses.loading,
-            "mb-sm bg-info-light/10 dark:bg-info-dark/20 text-info-dark dark:text-info-light shadow-none"
-          )}>
-            <p className={WidgetClasses.body}>Loading security level details...</p>
-          </div>
-        )}
-
-        <div className={cn(WidgetClasses.grid2Cols, "security-level-config-layout")}>
-          <div className="security-level-selector-panel">
-            <h3 className={WidgetClasses.heading}>
-              Configure Security Levels
-            </h3>
-
-            <div className="space-y-sm">
-              <div
-                className={cn(
-                  WidgetClasses.card,
-                  "bg-neutral-light/10 dark:bg-neutral-dark/20 security-level-control-card"
-                )}
-                data-testid={SECURITY_LEVEL_WIDGET_IDS.section('confidentiality')}
-              >
-                <div className="flex justify-between items-center mb-sm">
-                  <label
-                    htmlFor="confidentiality-select"
-                    className={cn(WidgetClasses.body, "font-medium flex items-center")}
-                  >
-                    <span className="text-purple-500 dark:text-purple-400 mr-sm">
-                      {CIA_COMPONENT_ICONS.confidentiality}
-                    </span>
-                    Confidentiality
-                  </label>
-                  <SecurityLevelBadge
-                    category=""
-                    level={confidentialityLevel}
-                    colorClass="bg-purple-100 dark:bg-purple-900/20"
-                    textClass="text-purple-800 dark:text-purple-300"
-                    testId="security-level-widget-confidentiality-badge"
-                  />
-                </div>
-
-                <select
-                  id="confidentiality-select"
-                  className={cn(
-                    "w-full p-sm border rounded-md bg-white dark:bg-gray-700 dark:border-gray-600 transition-all duration-normal hover:border-purple-400",
-                    WidgetClasses.focusVisible
-                  )}
-                  value={confidentialityLevel}
-                  onChange={handleConfidentialityChange}
-                  data-testid={CIA_TEST_IDS.CONFIDENTIALITY_SELECT}
-                >
-                  {securityLevelOptions.map((level) => (
-                    <option key={`confidentiality-${level}`} value={level}>
-                      {level}
-                    </option>
-                  ))}
-                </select>
-
-                <div
-                  className={cn(WidgetClasses.labelNormal, "mt-sm")}
-                  data-testid={SECURITY_LEVEL_WIDGET_IDS.label('confidentiality-summary')}
-                >
-                  {confidentialityLevel}:{" "}
-                  {getComponentSummary("confidentiality", confidentialityLevel)}
-                </div>
-
-                <button
-                  className={cn(
-                    WidgetClasses.buttonPrimary,
-                    "mt-sm min-h-[40px]"
-                  )}
-                  onClick={() => setActiveComponent("confidentiality")}
-                  data-testid={SECURITY_LEVEL_WIDGET_IDS.button('confidentiality-details')}
-                >
-                  View details
-                </button>
-
-                {lastChangedComponent === "confidentiality" && (
-                  <div
-                    className={cn(WidgetClasses.labelNormal, "mt-sm text-green-600 dark:text-green-400 animate-pulse")}
-                    data-testid={SECURITY_LEVEL_WIDGET_IDS.label('confidentiality-changed')}
-                  >
-                    ✓ Security level updated
-                  </div>
-                )}
-              </div>
-
-              <div
-                className={cn(WidgetClasses.card, "p-sm security-level-control-card")}
-                data-testid={SECURITY_LEVEL_WIDGET_IDS.section('integrity')}
-              >
-                <div className="flex justify-between items-center mb-sm">
-                  <label
-                    htmlFor="integrity-select"
-                    className="text-sm font-medium flex items-center"
-                  >
-                    <span className="text-green-500 dark:text-green-400 mr-sm">
-                      {CIA_COMPONENT_ICONS.integrity}
-                    </span>
-                    Integrity
-                  </label>
-                  <SecurityLevelBadge
-                    category=""
-                    level={integrityLevel}
-                    colorClass="bg-green-100 dark:bg-green-900/20"
-                    textClass="text-green-800 dark:text-green-300"
-                    testId="security-level-widget-integrity-badge"
-                  />
-                </div>
-
-                <select
-                  id="integrity-select"
-                  className="w-full p-sm border rounded-md bg-white dark:bg-gray-700 dark:border-gray-600 transition-all duration-300 hover:border-green-400 focus:border-green-500 focus:ring-2 focus:ring-green-200"
-                  value={integrityLevel}
-                  onChange={handleIntegrityChange}
-                  data-testid={CIA_TEST_IDS.INTEGRITY_SELECT}
-                >
-                  {securityLevelOptions.map((level) => (
-                    <option key={`integrity-${level}`} value={level}>
-                      {level}
-                    </option>
-                  ))}
-                </select>
-
-                <div
-                  className="mt-sm text-xs text-gray-600 dark:text-gray-400"
-                  data-testid={SECURITY_LEVEL_WIDGET_IDS.label('integrity-summary')}
-                >
-                  {integrityLevel}:{" "}
-                  {getComponentSummary("integrity", integrityLevel)}
-                </div>
-
-                <button
-                  className="mt-sm px-4 py-3 sm:px-3 sm:py-2 text-sm sm:text-xs min-h-[40px] bg-green-600 text-white rounded hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-600 transition-colors"
-                  onClick={() => setActiveComponent("integrity")}
-                  data-testid={SECURITY_LEVEL_WIDGET_IDS.button('integrity-details')}
-                >
-                  View details
-                </button>
-
-                {lastChangedComponent === "integrity" && (
-                  <div
-                    className="mt-sm text-xs text-green-600 dark:text-green-400 animate-pulse"
-                    data-testid={SECURITY_LEVEL_WIDGET_IDS.label('integrity-changed')}
-                  >
-                    ✓ Security level updated
-                  </div>
-                )}
-              </div>
-
-              <div
-                className={cn(WidgetClasses.card, "p-sm security-level-control-card")}
-                data-testid={SECURITY_LEVEL_WIDGET_IDS.section('availability')}
-              >
-                <div className="flex justify-between items-center mb-sm">
-                  <label
-                    htmlFor="availability-select"
-                    className="text-sm font-medium flex items-center"
-                  >
-                    <span className="text-blue-500 dark:text-blue-400 mr-sm">
-                      {CIA_COMPONENT_ICONS.availability}
-                    </span>
-                    Availability
-                  </label>
-                  <SecurityLevelBadge
-                    category=""
-                    level={availabilityLevel}
-                    colorClass="bg-blue-100 dark:bg-blue-900/20"
-                    textClass="text-blue-800 dark:text-blue-300"
-                    testId="security-level-widget-availability-badge"
-                  />
-                </div>
-
-                <select
-                  id="availability-select"
-                  className="w-full p-sm border rounded-md bg-white dark:bg-gray-700 dark:border-gray-600 transition-all duration-300 hover:border-blue-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-                  value={availabilityLevel}
-                  onChange={handleAvailabilityChange}
-                  data-testid={CIA_TEST_IDS.AVAILABILITY_SELECT}
-                >
-                  {securityLevelOptions.map((level) => (
-                    <option key={`availability-${level}`} value={level}>
-                      {level}
-                    </option>
-                  ))}
-                </select>
-
-                <div
-                  className="mt-sm text-xs text-gray-600 dark:text-gray-400"
-                  data-testid={SECURITY_LEVEL_WIDGET_IDS.label('availability-summary')}
-                >
-                  {availabilityLevel}:{" "}
-                  {getComponentSummary("availability", availabilityLevel)}
-                </div>
-
-                <button
-                  className="mt-sm px-4 py-3 sm:px-3 sm:py-2 text-sm sm:text-xs min-h-[40px] bg-blue-600 text-white rounded hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 transition-colors"
-                  onClick={() => setActiveComponent("availability")}
-                  data-testid={SECURITY_LEVEL_WIDGET_IDS.button('availability-details')}
-                >
-                  View details
-                </button>
-
-                {lastChangedComponent === "availability" && (
-                  <div
-                    className="mt-sm text-xs text-green-600 dark:text-green-400 animate-pulse"
-                    data-testid={SECURITY_LEVEL_WIDGET_IDS.label('availability-changed')}
-                  >
-                    ✓ Security level updated
-                  </div>
-                )}
-              </div>
-            </div>
+          <div className="security-level-config-layout space-y-sm">
+            {CIA_COMPONENTS.map((component) => (
+              <SecurityLevelControl
+                key={component}
+                component={component}
+                level={levels[component]}
+                summary={LEVEL_SUMMARIES[component][levels[component]] ?? ""}
+                isActive={activeComponent === component}
+                isUpdated={updatedComponent === component}
+                onChange={handleLevelChange}
+                onViewDetails={setActiveComponent}
+              />
+            ))}
           </div>
 
-          <div className="security-level-detail-panel">
-            <h3 className="text-base sm:text-lg font-medium mb-sm text-gray-800 dark:text-gray-200">
-              {activeComponent.charAt(0).toUpperCase() +
-                activeComponent.slice(1)}{" "}
-              Details
-            </h3>
+          {isLoading && <LoadingSkeleton lines={3} />}
 
-            <div
-              className={cn(WidgetClasses.card, "p-sm h-full security-level-details-card")}
-              data-testid={`${activeComponent}-details-content`}
-            >
-              {activeDetails ? (
-                <div className="space-y-sm security-level-details-content">
-                  <h4
-                    className={`font-medium ${getComponentColor(
-                      activeComponent
-                    )}`}
-                  >
-                    {activeComponent === "availability"
-                      ? availabilityLevel
-                      : activeComponent === "integrity"
-                      ? integrityLevel
-                      : confidentialityLevel}{" "}
-                    Level
-                  </h4>
+          <ComponentDetailsPanel
+            component={activeComponent}
+            level={activeLevel}
+            details={details ?? {}}
+          />
 
-                  <div className="space-y-sm">
-                    <div>
-                      <h5 className="text-sm font-medium mb-xs">Description</h5>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        {activeDetails.description ||
-                          "No description available"}
-                      </p>
-                    </div>
-
-                    <div>
-                      <h5 className="text-sm font-medium mb-xs">
-                        Technical Implementation
-                      </h5>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        {activeDetails.technical ||
-                          "No technical details available"}
-                      </p>
-                    </div>
-
-                    <div>
-                      <h5 className="text-sm font-medium mb-xs">
-                        Business Impact
-                      </h5>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        {activeDetails.businessImpact ||
-                          "No business impact details available"}
-                      </p>
-                    </div>
-
-                    {activeComponent === "availability" && (
-                      <div className="mt-sm grid grid-cols-2 gap-sm security-level-detail-metrics">
-                        <div className="bg-blue-50 dark:bg-blue-900/20 p-sm rounded">
-                          <div className="text-xs font-medium mb-xs text-blue-700 dark:text-blue-300">
-                            Uptime
-                          </div>
-                          <div className="text-sm">
-                            {activeDetails.uptime || "N/A"}
-                          </div>
-                        </div>
-                        <div className="bg-blue-50 dark:bg-blue-900/20 p-sm rounded">
-                          <div className="text-xs font-medium mb-xs text-blue-700 dark:text-blue-300">
-                            Recovery Time
-                          </div>
-                          <div className="text-sm">
-                            {activeDetails.rto || "N/A"}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {activeComponent === "integrity" &&
-                      activeDetails.validationMethod && (
-                        <div className="mt-sm bg-green-50 dark:bg-green-900/20 p-sm rounded">
-                          <div className="text-xs font-medium mb-xs text-green-700 dark:text-green-300">
-                            Validation Method
-                          </div>
-                          <div className="text-sm">
-                            {activeDetails.validationMethod}
-                          </div>
-                        </div>
-                      )}
-
-                    {activeComponent === "confidentiality" &&
-                      activeDetails.protectionMethod && (
-                        <div className="mt-sm bg-purple-50 dark:bg-purple-900/20 p-sm rounded">
-                          <div className="text-xs font-medium mb-xs text-purple-700 dark:text-purple-300">
-                            Protection Method
-                          </div>
-                          <div className="text-sm">
-                            {activeDetails.protectionMethod}
-                          </div>
-                        </div>
-                      )}
-                  </div>
+          <Disclosure title="What do the levels mean?">
+            <dl className="space-y-sm">
+              {LEVEL_GUIDE.map(([level, description]) => (
+                <div key={level} className="flex items-center gap-sm">
+                  <dt className="w-20 shrink-0">
+                    <SecurityLevelIndicator level={level} size="sm" />
+                  </dt>
+                  <dd className={WidgetClasses.body}>{description}</dd>
                 </div>
-              ) : (
-                <div className="text-center text-gray-500 dark:text-gray-400 py-8">
-                  <p>No details available for this security level.</p>
-                </div>
-              )}
-            </div>
-          </div>
+              ))}
+            </dl>
+          </Disclosure>
         </div>
-
-        <div className="mt-sm bg-gray-100 dark:bg-gray-800 p-sm rounded-lg security-level-overview">
-          <h3 className="text-md font-medium mb-sm text-gray-800 dark:text-gray-200">Security Level Overview</h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-sm">
-            Higher security levels provide stronger protection but typically
-            require more resources to implement and maintain. Consider your
-            organization's needs and constraints when selecting security levels.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-sm text-xs security-level-overview-grid">
-            <div className="p-sm bg-red-50 dark:bg-red-900/20 rounded">
-              <div className="font-medium text-red-700 dark:text-red-300">
-                None
-              </div>
-              <div className="text-red-600 dark:text-red-400">
-                Minimal to no security controls
-              </div>
-            </div>
-            <div className="p-sm bg-yellow-50 dark:bg-yellow-900/20 rounded">
-              <div className="font-medium text-yellow-700 dark:text-yellow-300">
-                Low
-              </div>
-              <div className="text-yellow-600 dark:text-yellow-400">
-                Basic security controls
-              </div>
-            </div>
-            <div className="p-sm bg-blue-50 dark:bg-blue-900/20 rounded">
-              <div className="font-medium text-blue-700 dark:text-blue-300">
-                Moderate
-              </div>
-              <div className="text-blue-600 dark:text-blue-400">
-                Standard security controls
-              </div>
-            </div>
-            <div className="p-sm bg-green-50 dark:bg-green-900/20 rounded">
-              <div className="font-medium text-green-700 dark:text-green-300">
-                High
-              </div>
-              <div className="text-green-600 dark:text-green-400">
-                Advanced security controls
-              </div>
-            </div>
-            <div className="p-sm bg-purple-50 dark:bg-purple-900/20 rounded">
-              <div className="font-medium text-purple-700 dark:text-purple-300">
-                Very High
-              </div>
-              <div className="text-purple-600 dark:text-purple-400">
-                Maximum security controls
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </WidgetContainer>
+      </WidgetContainer>
     </WidgetErrorBoundary>
   );
 };

@@ -44,11 +44,12 @@ const RiskLevelBadge: React.FC<RiskLevelBadgeProps> = ({
 
   const formattedRisk = risk.includes("Risk") ? risk : `${risk} Risk`;
 
-  const status = getStatusBadgeForRiskLevel(risk) as StatusType;
+  const status = getStatusBadgeForRiskLevel(formattedRisk) as StatusType;
 
   return (
     <StatusBadge status={status} className={className} testId={testId}>
-      {showIcon && getRiskIcon(risk)} {formattedRisk}
+      {showIcon && <span aria-hidden="true">{getRiskIcon(risk)} </span>}
+      {formattedRisk}
     </StatusBadge>
   );
 };

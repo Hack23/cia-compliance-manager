@@ -1,21 +1,19 @@
 import { useMemo } from "react";
 import { SecurityLevel } from "../types/cia";
-import {
-  CIAContentService,
-  ComplianceService,
-} from "../types/cia-services";
+import type { ComplianceService } from "../types/cia-services";
 import { ComplianceStatusType } from "../types/compliance";
 import { calculateROIEstimate } from "../utils/businessValueUtils";
 import { calculateTotalSecurityCost } from "../utils/costCalculationUtils";
 import {
+  calculateRiskScore,
+  getImplementationComplexity,
+  getOverallRiskLevel,
+} from "../utils/riskUtils";
+import {
   calculateOverallSecurityLevel,
   getSecurityLevelDescription,
-  getSecurityLevelValue,
 } from "../utils/securityLevelUtils";
-import {
-  getStatusVariant,
-  getRiskColorClass,
-} from "../utils/statusUtils";
+import { getStatusVariant } from "../utils/statusUtils";
 import { hasMethod, isNullish } from "../utils/typeGuards";
 
 /**
@@ -51,23 +49,21 @@ export function useSecuritySummaryData(
     [overallSecurityLevel]
   );
 
-  const securityScore = useMemo(() => {
-    const availabilityValue = getSecurityLevelValue(availabilityLevel);
-    const integrityValue = getSecurityLevelValue(integrityLevel);
-    const confidentialityValue = getSecurityLevelValue(confidentialityLevel);
+  const securityScore = calculateRiskScore(
+    availabilityLevel,
+    integrityLevel,
+    confidentialityLevel
+  );
 
-    const totalValue =
-      availabilityValue + integrityValue + confidentialityValue;
-    const maxPossibleValue = 12; // 3 components x maximum value of 4
-    return Math.round((totalValue / maxPossibleValue) * 100);
-  }, [availabilityLevel, integrityLevel, confidentialityLevel]);
-
-  const riskLevel = useMemo(() => {
-    if (securityScore >= 80) return "Low Risk";
-    if (securityScore >= 60) return "Medium Risk";
-    if (securityScore >= 40) return "High Risk";
-    return "Critical Risk";
-  }, [securityScore]);
+  const riskLevel = useMemo(
+    () =>
+      getOverallRiskLevel(
+        availabilityLevel,
+        integrityLevel,
+        confidentialityLevel
+      ),
+    [availabilityLevel, integrityLevel, confidentialityLevel]
+  );
 
   const securityClassification = useMemo((): string => {
     if (!isNullish(ciaContentService)) {
@@ -98,37 +94,6 @@ export function useSecuritySummaryData(
     }
   }, [ciaContentService, overallSecurityLevel]);
 
-  const dataClassification = useMemo((): string => {
-    if (
-      !isNullish(ciaContentService) &&
-      hasMethod(ciaContentService, "getInformationSensitivity")
-    ) {
-      try {
-        const sensitivity = (ciaContentService as CIAContentService).getInformationSensitivity?.(
-          confidentialityLevel
-        );
-        if (!isNullish(sensitivity)) return sensitivity as string;
-      } catch (err) {
-        console.error("Error fetching information sensitivity:", err);
-      }
-    }
-
-    switch (confidentialityLevel) {
-      case "None":
-        return "Public Data";
-      case "Low":
-        return "Internal Data";
-      case "Moderate":
-        return "Confidential Data";
-      case "High":
-        return "Restricted Data";
-      case "Very High":
-        return "Classified Data";
-      default:
-        return "Unclassified Data";
-    }
-  }, [ciaContentService, confidentialityLevel]);
-
   const implementationComplexity = useMemo((): string => {
     if (
       !isNullish(ciaContentService) &&
@@ -146,25 +111,11 @@ export function useSecuritySummaryData(
       }
     }
 
-    const levelValues: Record<SecurityLevel, number> = {
-      None: 0,
-      Low: 1,
-      Moderate: 2,
-      High: 3,
-      "Very High": 4,
-    };
-
-    const availabilityValue = levelValues[availabilityLevel] || 0;
-    const integrityValue = levelValues[integrityLevel] || 0;
-    const confidentialityValue = levelValues[confidentialityLevel] || 0;
-
-    const totalValue =
-      availabilityValue + integrityValue + confidentialityValue;
-
-    if (totalValue <= 3) return "Low";
-    if (totalValue <= 6) return "Moderate";
-    if (totalValue <= 9) return "High";
-    return "Very High";
+    return getImplementationComplexity(
+      availabilityLevel,
+      integrityLevel,
+      confidentialityLevel
+    );
   }, [
     ciaContentService,
     availabilityLevel,
@@ -210,21 +161,6 @@ export function useSecuritySummaryData(
     if (securityScore >= 40) return "Standard";
     return "Basic";
   }, [securityScore]);
-
-  const businessMaturityDescription = useMemo(() => {
-    switch (businessMaturityLevel) {
-      case "Strategic":
-        return "Enables competitive advantage and innovation";
-      case "Advanced":
-        return "Supports business growth and trusted partnerships";
-      case "Standard":
-        return "Maintains core business operations securely";
-      case "Basic":
-        return "Enables fundamental business activities";
-      default:
-        return "Unknown business maturity level";
-    }
-  }, [businessMaturityLevel]);
 
   const costDetails = useMemo(() => {
     return calculateTotalSecurityCost(
@@ -302,16 +238,13 @@ export function useSecuritySummaryData(
     securityScore,
     riskLevel,
     securityClassification,
-    dataClassification,
     implementationComplexity,
     complianceStatus,
     businessMaturityLevel,
-    businessMaturityDescription,
     costDetails,
     implementationTime,
     requiredResources,
     roiEstimate,
     getStatusVariant,
-    getRiskColorClass,
   };
 }

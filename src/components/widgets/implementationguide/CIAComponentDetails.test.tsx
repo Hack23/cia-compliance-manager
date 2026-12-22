@@ -21,16 +21,10 @@ describe("CIAComponentDetails", () => {
     businessImpact: "Business impact",
   };
 
-  const mockCiaContentService = {
-    getComponentDetails: vi.fn().mockReturnValue(mockDetails),
-    getTechnicalRequirements: vi.fn().mockReturnValue(["Requirement 1", "Requirement 2"]),
-  };
-
   const defaultProps: CIAComponentDetailsProps = {
     component: "confidentiality" as CIAComponent,
     level: "Moderate" as SecurityLevel,
     details: mockDetails,
-    ciaContentService: mockCiaContentService,
     testId: "cia-component",
     getTechnicalDescription: vi.fn(() => "Technical description for Moderate confidentiality"),
     getTechnicalRequirements: vi.fn(() => [

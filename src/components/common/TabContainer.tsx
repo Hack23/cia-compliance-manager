@@ -83,15 +83,15 @@ export const TabContainer: React.FC<TabContainerProps> = ({
 
   return (
     <div className={className} data-testid={testId}>
+      <span className="sr-only" id={`${testId}-keyboard-instructions`}>
+        Use arrow keys to navigate between tabs. Press Enter or Space to activate a tab.
+      </span>
       <div
         role={ARIA_ROLES.TABLIST}
-        className="flex space-x-sm border-b border-gray-200 dark:border-gray-700 mb-sm"
+        className="flex flex-wrap gap-x-xs border-b border-gray-200 dark:border-gray-700 mb-md"
         data-testid={`${testId}-list`}
         aria-label="Tab navigation"
       >
-        <span className="sr-only" id={`${testId}-keyboard-instructions`}>
-          Use arrow keys to navigate between tabs. Press Enter or Space to activate a tab.
-        </span>
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           
@@ -112,26 +112,25 @@ export const TabContainer: React.FC<TabContainerProps> = ({
               data-testid={tab.testId || `${testId}-tab-${tab.id}`}
               aria-describedby={`${testId}-keyboard-instructions`}
               className={`
-                px-md py-sm font-medium text-sm rounded-t-lg
-                transition-colors
-                focus:outline-none focus:ring-2 focus:ring-info focus:ring-offset-2
+                -mb-px min-h-11 px-sm py-sm font-medium text-sm border-b-2
+                transition-colors focus-visible:-outline-offset-2
                 ${isActive 
-                  ? 'bg-white dark:bg-gray-800 text-info-dark dark:text-info-light border-b-2 border-info-dark dark:border-info-light' 
-                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'
+                  ? 'text-info-dark dark:text-info-light border-info-dark dark:border-info-light'
+                  : 'text-gray-600 dark:text-gray-400 border-transparent hover:text-gray-900 dark:hover:text-gray-100 hover:border-gray-300 dark:hover:border-gray-600'
                 }
                 ${tab.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
               `.trim()}
               style={{ transitionDuration: TRANSITIONS.fast }}
             >
-              <div className="flex items-center gap-sm">
+              <span className="flex items-center gap-xs">
                 {tab.icon}
                 <span>{tab.label}</span>
                 {tab.badge && (
-                  <span className="ml-sm px-sm py-0.5 text-xs bg-info-light/10 dark:bg-info-dark/20 text-info-dark dark:text-info-light rounded-full">
+                  <span className="px-sm py-0.5 text-xs bg-info-light/10 dark:bg-info-dark/20 text-info-dark dark:text-info-light rounded-full">
                     {tab.badge}
                   </span>
                 )}
-              </div>
+              </span>
             </button>
           );
         })}
@@ -145,8 +144,6 @@ export const TabContainer: React.FC<TabContainerProps> = ({
           aria-labelledby={`${testId}-tab-${tab.id}`}
           hidden={activeTab !== tab.id}
           data-testid={`${testId}-panel-${tab.id}`}
-          className="focus:outline-none"
-          tabIndex={activeTab === tab.id ? 0 : -1}
         >
           {activeTab === tab.id && tab.content}
         </div>

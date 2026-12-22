@@ -27,13 +27,18 @@ export { default as SecurityVisualizationWidget } from "./widgets/implementation
 export { default as TechnicalDetailsWidget } from "./widgets/implementationguide/TechnicalDetailsWidget";
 
 export { default as BusinessImpactSection } from "./common/BusinessImpactSection";
+export { default as CIAComponentCard } from "./common/CIAComponentCard";
+export { default as Disclosure } from "./common/Disclosure";
 export { default as ErrorMessage } from "./common/ErrorMessage";
 export { KeyValuePair } from "./common/KeyValuePair";
 export { default as LoadingSkeleton } from "./common/LoadingSkeleton";
 export { default as LoadingSpinner } from "./common/LoadingSpinner";
 export { default as MetricCard } from "./common/MetricCard";
+export { default as Pagination } from "./common/Pagination";
+export { default as ProgressBar } from "./common/ProgressBar";
 export { default as RiskLevelBadge } from "./common/RiskLevelBadge";
 export { default as SecurityLevelBadge } from "./common/SecurityLevelBadge";
+export { default as SecurityLevelControl } from "./common/SecurityLevelControl";
 export { default as StatusBadge } from "./common/StatusBadge";
 export { default as WidgetErrorBoundary } from "./common/WidgetErrorBoundary";
 export { default as WidgetSection } from "./common/WidgetSection";

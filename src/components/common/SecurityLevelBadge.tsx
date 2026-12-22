@@ -89,7 +89,7 @@ const SecurityLevelBadge: React.FC<SecurityLevelBadgeProps> = ({
 
   return (
     <span
-      className={`px-2 py-1 rounded-md text-xs font-medium ${badgeColorClass} ${badgeTextClass} ${className}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap px-2 py-1 rounded-md text-xs font-medium ${badgeColorClass} ${badgeTextClass} ${className}`}
       data-testid={testId}
     >
       {category && `${category}: `}{level}

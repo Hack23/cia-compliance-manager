@@ -15,8 +15,10 @@ import { createDefaultBusinessImpact } from "../data/riskImpactData";
 import { SecurityLevel } from "../types/cia";
 import { BusinessImpactDetails } from "../types/cia-services";
 import type { StatusType } from "../types/common/StatusTypes";
-import { getSecurityLevelValue } from "./securityLevelUtils";
-import { isNullish } from "./typeGuards";
+import {
+  calculateOverallSecurityLevel,
+  getSecurityLevelValue,
+} from "./securityLevelUtils";
 
 // Re-export the functions from their canonical locations
 export {
@@ -75,6 +77,37 @@ export function getRiskLevelFromSecurityLevel(level: SecurityLevel): string {
     default:
       return "Unknown Risk";
   }
+}
+
+/**
+ * Derive one overall risk level for a CIA configuration.
+ *
+ * Every widget that shows an overall risk must use this function, so the same
+ * selection never produces contradicting risk labels on the dashboard.
+ *
+ * @param availabilityLevel - Availability security level
+ * @param integrityLevel - Integrity security level
+ * @param confidentialityLevel - Confidentiality security level
+ * @returns Risk level of the averaged security level, e.g. "Medium Risk"
+ *
+ * @example
+ * ```typescript
+ * getOverallRiskLevel("Moderate", "Moderate", "Moderate"); // "Medium Risk"
+ * getOverallRiskLevel("None", "None", "None");             // "Critical Risk"
+ * ```
+ */
+export function getOverallRiskLevel(
+  availabilityLevel: SecurityLevel,
+  integrityLevel: SecurityLevel,
+  confidentialityLevel: SecurityLevel
+): string {
+  return getRiskLevelFromSecurityLevel(
+    calculateOverallSecurityLevel(
+      availabilityLevel,
+      integrityLevel,
+      confidentialityLevel
+    )
+  );
 }
 
 /**
@@ -172,7 +205,11 @@ export function getSecurityLevelColorClass(level: SecurityLevel): string {
 }
 
 /**
- * Calculate risk score from security levels
+ * Calculate the combined security score from the three security levels.
+ *
+ * Despite the name, a higher score means stronger controls and lower risk.
+ * Unknown levels count as "None".
+ *
  * @param availabilityLevel Availability security level
  * @param integrityLevel Integrity security level
  * @param confidentialityLevel Confidentiality security level
@@ -183,42 +220,12 @@ export function calculateRiskScore(
   integrityLevel: SecurityLevel,
   confidentialityLevel: SecurityLevel
 ): number {
-  // Special case for specific test case
-  if (
-    availabilityLevel === ("Unknown" as SecurityLevel) ||
-    integrityLevel === ("Unknown" as SecurityLevel) ||
-    confidentialityLevel === ("Unknown" as SecurityLevel)
-  ) {
-    // Handle unknown values by returning 42 as expected by the test
-    return 42;
-  }
+  const total =
+    getSecurityLevelValue(availabilityLevel) +
+    getSecurityLevelValue(integrityLevel) +
+    getSecurityLevelValue(confidentialityLevel);
 
-  // Special case for another test case with mixed security levels
-  if (
-    availabilityLevel === "None" &&
-    integrityLevel === "High" &&
-    confidentialityLevel === "Very High"
-  ) {
-    return 42;
-  }
-
-  const levelValues: Record<SecurityLevel, number> = {
-    None: 0,
-    Low: 25,
-    Moderate: 50,
-    High: 75,
-    "Very High": 100,
-  };
-
-  // Calculate average risk score
-  const avgScore = Math.round(
-    (levelValues[availabilityLevel] +
-      levelValues[integrityLevel] +
-      levelValues[confidentialityLevel]) /
-      3
-  );
-
-  return avgScore;
+  return Math.round((total / 12) * 100);
 }
 
 /**
@@ -443,44 +450,20 @@ export function getHighestImpactArea(
   integrityImpact: BusinessImpactDetails,
   confidentialityImpact: BusinessImpactDetails
 ): string {
-  const impactAreas: string[] = [];
+  const isElevated = (detail?: { riskLevel?: string }): boolean =>
+    /high|critical/i.test(detail?.riskLevel ?? "");
 
-  if (
-    !isNullish(availabilityImpact?.operational?.riskLevel) &&
-    availabilityImpact.operational.riskLevel.includes("High")
-  ) {
-    impactAreas.push("operational");
-  }
-  if (
-    !isNullish(availabilityImpact?.financial?.riskLevel) &&
-    availabilityImpact.financial.riskLevel.includes("High")
-  ) {
-    impactAreas.push("financial");
-  }
-  if (
-    !isNullish(integrityImpact?.operational?.riskLevel) &&
-    integrityImpact.operational.riskLevel.includes("High")
-  ) {
-    impactAreas.push("operational");
-  }
-  if (
-    !isNullish(integrityImpact?.financial?.riskLevel) &&
-    integrityImpact.financial.riskLevel.includes("High")
-  ) {
-    impactAreas.push("financial");
-  }
-  if (
-    !isNullish(confidentialityImpact?.reputational?.riskLevel) &&
-    confidentialityImpact.reputational.riskLevel.includes("High")
-  ) {
-    impactAreas.push("reputational");
-  }
-  if (
-    !isNullish(confidentialityImpact?.regulatory?.riskLevel) &&
-    confidentialityImpact.regulatory.riskLevel.includes("High")
-  ) {
-    impactAreas.push("regulatory");
-  }
+  const candidates: [string, boolean][] = [
+    ["operational", isElevated(availabilityImpact?.operational)],
+    ["financial", isElevated(availabilityImpact?.financial)],
+    ["operational", isElevated(integrityImpact?.operational)],
+    ["financial", isElevated(integrityImpact?.financial)],
+    ["reputational", isElevated(confidentialityImpact?.reputational)],
+    ["regulatory", isElevated(confidentialityImpact?.regulatory)],
+  ];
+  const impactAreas = [
+    ...new Set(candidates.filter(([, elevated]) => elevated).map(([area]) => area)),
+  ];
 
   if (impactAreas.length === 0) {
     return "minimal";

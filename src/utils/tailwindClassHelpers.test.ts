@@ -66,7 +66,7 @@ describe('tailwindClassHelpers', () => {
       expect(WidgetClasses.grid2Cols).toContain('md:grid-cols-2');
       
       expect(WidgetClasses.grid3Cols).toContain('grid');
-      expect(WidgetClasses.grid3Cols).toContain('lg:grid-cols-3');
+      expect(WidgetClasses.grid3Cols).toContain('@sm:grid-cols-3');
     });
 
     it('should have button patterns with focus states', () => {

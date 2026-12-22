@@ -1,303 +1,75 @@
-/* Layout-related styles */
+/* Page shell and dashboard grid. Imported into the `components` layer. */
 
-/* Container basic styling */
-.container {
-  width: 100%;
-  margin-right: auto;
-  margin-left: auto;
-  padding-right: 0.75rem; /* Reduced from 1rem */
-  padding-left: 0.75rem; /* Reduced from 1rem */
-}
-
-/* Dashboard grid layout is defined in utilities.css (.dashboard-grid-container) */
-
-/* Fix individual widgets inside their containers */
-.bg-white.dark\:bg-gray-800.shadow-md.rounded-lg.overflow-hidden {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
+.skip-link {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  inset-block-start: 0.5rem;
+  z-index: 50;
+  padding: 0.5rem 1rem;
   border-radius: 0.5rem;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  background-color: var(--accent-color);
+  color: var(--surface);
+  font-weight: 600;
+  transform: translateY(-200%);
 }
 
-/* Widget body grows with content; the page handles long-dashboard scrolling. */
-[data-testid^="widget-container"] > div:nth-child(2) {
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  overflow-y: visible;
-  overflow-x: hidden;
-  padding: 0.75rem; /* Default widget body padding; reduced on small screens via @media (max-width: 768px) */
+.skip-link:focus {
+  transform: none;
 }
 
-/* App header styling - more compact */
-.mb-6.p-4.bg-white.dark\:bg-gray-800.rounded-lg.shadow-md.flex.justify-between.items-center {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.75rem; /* Reduced from 1rem */
-  margin-bottom: 1rem; /* Reduced from 1.5rem */
-  border-radius: 0.5rem;
-}
-
-/* IMPORTANT: DO NOT add any styling that would override grid-cols-* classes */
-
-/* Responsive adjustments - enhance but don't override Tailwind's responsive classes */
-
-/* Fix widget container height issues */
-.widget-container {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  height: auto;
-  min-height: 250px; /* Consolidated: single consistent value */
-  max-height: none;
-}
-
-/* Widget body grows with content; the page handles long-dashboard scrolling. */
-.widget-body {
-  flex: 1;
-  overflow-y: visible;
-  overflow-x: hidden;
-  padding: 0.75rem; /* Default widget body padding; reduced on small screens via @media (max-width: 768px) */
-}
-
-/* Fix scroll behavior - thinner and more subtle */
-.widget-body::-webkit-scrollbar {
-  width: 4px; /* Reduced from 8px */
-  background-color: transparent;
-}
-
-.widget-body::-webkit-scrollbar-thumb {
-  background-color: rgba(100, 116, 139, 0.4); /* More transparent */
-  border-radius: 2px; /* Reduced from 4px */
-}
-
-/* Fix widget header spacing */
-.widget-header {
-  padding: 0.5rem 0.75rem; /* Reduced from 0.75rem 1rem */
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-shrink: 0;
-}
-
-/* Responsive chart sizing - proportional constraints instead of forced heights */
-/* max-height caps the chart size; aspect-ratio sets proportions within that cap */
-/* Targets the actual canvas inside .radar-chart-container (RadarChart.tsx) */
-.radar-chart-container canvas {
-  width: 100%;
-  max-height: min(250px, 40vh);
-  aspect-ratio: 16 / 9;
-}
-
-/* Consistent widget padding - reduced */
-.widget-content {
-  padding: 0.75rem; /* Reduced from 1rem */
-}
-
-/* Fix content overflow in lists - more compact */
-.widget-container ul,
-.widget-container ol {
-  padding-left: 1.25rem; /* Reduced from 1.5rem */
-  margin-bottom: 0.75rem; /* Reduced from 1rem */
-}
-
-.widget-container li {
-  margin-bottom: 0.35rem; /* Reduced from 0.5rem */
-  overflow-wrap: break-word;
-  word-break: break-word;
-}
-
-/* Fix images and icons sizing */
-.widget-container img,
-.widget-container svg {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Fix theme toggle spacing */
-.theme-toggle {
-  margin-left: 0.75rem; /* Reduced from 1rem */
-}
-
-/* Dark mode improvements */
-.dark .widget-container {
-  background-color: rgba(30, 41, 59, 0.95);
-  border-color: rgba(71, 85, 105, 0.5);
-}
-
-.dark .widget-body::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.3);
-}
-
-/* Responsive design improvements */
-@media (max-width: 768px) {
-  .widget-container {
-    max-height: none;
-  }
-
-  .radar-chart-container canvas {
-    max-height: min(180px, 35vh);
-  }
-
-  /* Further compact elements on small screens */
-  .widget-header {
-    padding: 0.4rem 0.6rem;
-    min-height: 40px;
-  }
-
-  .widget-body {
-    padding: 0.4rem 0.6rem;
-  }
-
-  p,
-  li,
-  .widget-content {
-    font-size: 0.85rem; /* Smaller font on mobile */
-    line-height: 1.3; /* Tighter line height */
-  }
-}
-
-/* Final widget sizing guard: by default dashboard cards grow with content, not nested scroll panes. */
-.grid-widget-container,
-.widget-container,
-[data-testid^="widget-container"] {
-  height: auto;
-  align-self: start;
-  overflow: visible;
-}
-
-.widget-container > .widget-body,
-[data-testid^="widget-container"] > .widget-body,
-[data-testid^="widget-container"] > div:nth-child(2) {
-  flex: 0 0 auto;
-  height: auto;
-  overflow-y: visible;
-  overflow-x: hidden;
-}
-
-/* Width guard: widgets should fill their dashboard grid cell while keeping auto height. */
-.grid-widget-container,
-.widget-container,
-[data-testid^="widget-container"] {
-  width: 100%;
-  min-width: 0;
-}
-
-/* Avoid CSS overflow axis coercion: hidden x + visible y computes to auto y in browsers. */
-.widget-container > .widget-body,
-[data-testid^="widget-container"] > .widget-body,
-[data-testid^="widget-container"] > div:nth-child(2) {
-  overflow: visible;
+.app-header {
+  border-block-end: 1px solid var(--border-color);
+  background-color: var(--surface);
 }
 
 /*
- * Desktop / laptop row-by-row viewport dashboard:
- * utilities.css defines the 3-column grid and full-height rows at this breakpoint.
- * Because layout.css is imported later, the matching widget sizing overrides
- * live here so each focused grid row fills the viewport while each widget
- * body scrolls internally.
+ * 12 widgets: 1, 2, or 3 columns, so rows are always complete.
+ * Rows size to their tallest widget. On tall desktop viewports a widget is
+ * capped at one screen and scrolls internally (see .widget-body), so short rows
+ * do not get padded out with empty space and long ones stay in view.
  */
-@media (min-width: 1024px) and (min-height: 700px) {
-  .grid-widget-container {
-    align-self: stretch;
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .grid-widget-container .widget-container,
-  .grid-widget-container [data-testid^="widget-container"] {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .grid-widget-container .widget-container > .widget-body,
-  .grid-widget-container [data-testid^="widget-container"] > .widget-body,
-  .grid-widget-container [data-testid^="widget-container"] > div:nth-child(2) {
-    flex: 1 1 auto;
-    height: 0;
-    min-height: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-}
-
-/* Radar chart sizing is centralized here so theme files do not override it. */
-.widget-body .radar-values {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-/* Wrapper sets the chart bounding box. The container below clips overflow so
-   Chart.js resize ticks cannot bleed into the next section (e.g. Component
-   Details). Width cap keeps the chart legible inside narrow dashboard cells. */
-.radar-chart-wrapper {
-  width: 100%;
-  max-width: 460px;
-  margin-inline: auto;
-}
-
-.widget-body .radar-chart-container {
-  height: auto;
-  max-height: none;
-  overflow: hidden;
-  position: relative;
-  /* Reserve a small gutter so the chart's bottom axis label ("Confidentiality"/"Availability")
-     does not collide with the next section heading. */
-  padding-bottom: 0.5rem;
-}
-
-.widget-body .radar-chart-container canvas {
-  width: 100%;
-  /* 16:9 sets preferred proportions; max-height intentionally caps tall charts in narrow widgets even if that compresses the ratio. */
-  max-height: min(250px, 40vh);
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  display: block;
-}
-
-/* Security Summary uses the radar chart inside a compact dashboard card, so
-   bound both the value row and canvas to prevent Chart.js overflow from
-   visually colliding with the component cards below in dark and light mode. */
-.security-summary-radar-frame {
-  inline-size: 100%;
-  max-inline-size: 22rem;
-  margin-inline: auto;
-}
-
-.security-summary-radar-frame .radar-chart-container {
-  height: auto;
-  max-height: none;
-  overflow: hidden;
-  padding-bottom: 0.25rem;
-}
-
-.security-summary-radar-frame .radar-values {
+.dashboard-grid-container {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.25rem;
-  margin-bottom: 0.25rem;
-  font-size: var(--security-summary-radar-value-font-size);
-  line-height: 1.2;
-  text-align: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+  max-width: 120rem;
+  margin-inline: auto;
+  padding: 1rem;
 }
 
-.security-summary-radar-frame .radar-values > div {
+.grid-widget-container {
+  display: flex;
   min-width: 0;
-  overflow-wrap: anywhere;
+  flex-direction: column;
+  scroll-margin-block-start: 4.5rem;
 }
 
-.security-summary-radar-frame .radar-chart-container canvas {
-  max-height: var(--security-summary-radar-canvas-max-height);
-  /* The app targets evergreen browsers; aspect-ratio matches existing chart
-     sizing rules above while max-height remains the hard overflow guard. */
-  aspect-ratio: 4 / 3;
+.grid-widget-container > * {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 768px) {
+  /* The header wraps on phones, where it would cover too much if it stuck. */
+  .app-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 30;
+  }
+
+  .dashboard-grid-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .dashboard-grid-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) and (min-height: 700px) {
+  .grid-widget-container {
+    max-height: calc(100dvh - var(--dashboard-chrome));
+  }
 }

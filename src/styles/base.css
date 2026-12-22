@@ -1,0 +1,53 @@
+/* Element defaults. Imported into the `base` layer: utilities always win. */
+
+/* Tailwind v4 defaults borders to currentColor, which renders a bare `border`
+   class as a near-black outline. Use the themed border color instead. */
+*,
+::before,
+::after {
+  border-color: var(--border-color);
+}
+
+body {
+  background-color: var(--page-background);
+  color: var(--text-color);
+  font-family: var(--font-main);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+dd {
+  overflow-wrap: anywhere;
+}
+
+button:not(:disabled),
+select:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+/* One consistent keyboard focus indicator for every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

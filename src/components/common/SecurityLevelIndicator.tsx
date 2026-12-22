@@ -67,7 +67,7 @@ const SecurityLevelIndicator: React.FC<SecurityLevelIndicatorProps> = ({
 
   return (
     <span
-      className={`font-medium rounded-md ${getColor()} ${getSizeClasses()} ${className}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap font-medium rounded-md ${getColor()} ${getSizeClasses()} ${className}`}
       data-testid={testId}
     >
       {level}
