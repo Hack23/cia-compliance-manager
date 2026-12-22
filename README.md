@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://ciacompliancemanager.com"><img src="https://img.shields.io/badge/🌐_Live_App-ciacompliancemanager.com-0066CC?style=for-the-badge" alt="Live App"/></a>
-  <a href="https://ciacompliancemanager.com/docs/api/"><img src="https://img.shields.io/badge/📔_API_Reference-TypeDoc-2E7D32?style=for-the-badge" alt="API Reference"/></a>
+  <a href="https://ciacompliancemanager.com/api/"><img src="https://img.shields.io/badge/📔_API_Reference-TypeDoc-2E7D32?style=for-the-badge" alt="API Reference"/></a>
   <a href="https://www.npmjs.com/package/cia-compliance-manager"><img src="https://img.shields.io/badge/📦_npm_Package-v1.1.103-CB3837?style=for-the-badge&logo=npm" alt="npm Package"/></a>
 </p>
 
@@ -71,9 +71,9 @@
 **📚 Documentation & Reports:**
 
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Hack23/cia-compliance-manager)
-[![TypeDoc API](https://img.shields.io/badge/API-Documentation-blue?logo=javascript)](https://ciacompliancemanager.com/docs/api/)
-[![Coverage Report](https://img.shields.io/badge/Coverage-Report-green?logo=vitest)](https://ciacompliancemanager.com/docs/coverage/index.html)
-[![E2E Report](https://img.shields.io/badge/E2E-Report-purple?logo=cypress)](https://ciacompliancemanager.com/docs/cypress/mochawesome/index.html)
+[![TypeDoc API](https://img.shields.io/badge/API-Documentation-blue?logo=javascript)](https://ciacompliancemanager.com/api/)
+[![Coverage Report](https://img.shields.io/badge/Coverage-Report-green?logo=vitest)](https://ciacompliancemanager.com/coverage/index.html)
+[![E2E Report](https://img.shields.io/badge/E2E-Report-purple?logo=cypress)](https://ciacompliancemanager.com/cypress/mochawesome/index.html)
 
 ---
 
@@ -111,11 +111,11 @@ CIA Compliance Manager is both a live assessment platform **and** a reusable npm
   </tr>
   <tr>
     <td width="140" align="center" valign="top">
-      <a href="https://ciacompliancemanager.com/docs/api/"><img src="https://img.shields.io/badge/📔-API_Reference-2E7D32?style=for-the-badge" alt="API Reference"/></a>
+      <a href="https://ciacompliancemanager.com/api/"><img src="https://img.shields.io/badge/📔-API_Reference-2E7D32?style=for-the-badge" alt="API Reference"/></a>
     </td>
     <td>
-      <strong><a href="https://ciacompliancemanager.com/docs/api/">📔 TypeDoc API Reference</a></strong><br>
-      Complete API documentation for every exported symbol in the <code>cia-compliance-manager</code> package. Includes React components, TypeScript interfaces, service functions, custom hooks, utility helpers, and data constants. Companion <a href="https://ciacompliancemanager.com/docs/coverage/index.html">📓 Test Coverage</a> and <a href="https://ciacompliancemanager.com/docs/cypress/mochawesome/index.html">🎭 Cypress E2E Reports</a> available from the same documentation hub.
+      <strong><a href="https://ciacompliancemanager.com/api/">📔 TypeDoc API Reference</a></strong><br>
+      Complete API documentation for every exported symbol in the <code>cia-compliance-manager</code> package. Includes React components, TypeScript interfaces, service functions, custom hooks, utility helpers, and data constants. Companion <a href="https://ciacompliancemanager.com/coverage/index.html">📓 Test Coverage</a> and <a href="https://ciacompliancemanager.com/cypress/mochawesome/index.html">🎭 Cypress E2E Reports</a> available from the same documentation hub.
     </td>
   </tr>
 </table>
@@ -632,9 +632,9 @@ This project demonstrates compliance controls for multiple frameworks simultaneo
 - **[🌐 Live Application](https://ciacompliancemanager.com)** — Interactive assessment platform
 - **[📦 npm Package](https://www.npmjs.com/package/cia-compliance-manager)** — Reusable React library (v1.1.103)
 - **[🗺️ Site Map](https://ciacompliancemanager.com/sitemap.html)** — All platform pages and docs
-- **[📔 API Reference](https://ciacompliancemanager.com/docs/api/)** — TypeDoc-generated symbol documentation
-- **[📓 Test Coverage](https://ciacompliancemanager.com/docs/coverage/index.html)** — Interactive Vitest coverage report
-- **[🎭 E2E Report](https://ciacompliancemanager.com/docs/cypress/mochawesome/index.html)** — Cypress test results
+- **[📔 API Reference](https://ciacompliancemanager.com/api/)** — TypeDoc-generated symbol documentation
+- **[📓 Test Coverage](https://ciacompliancemanager.com/coverage/index.html)** — Interactive Vitest coverage report
+- **[🎭 E2E Report](https://ciacompliancemanager.com/cypress/mochawesome/index.html)** — Cypress test results
 - **[🤖 Ask DeepWiki](https://deepwiki.com/Hack23/cia-compliance-manager)** — AI-powered codebase Q&A
 
 ### 🏛️ Architecture Documentation
