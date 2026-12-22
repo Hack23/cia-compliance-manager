@@ -206,7 +206,7 @@
     "eslint": "10.17.0",
     "globals": "17.15.0",
     "jsdom": "31.3.0",
-    "knip": "6.56.0",
+    "knip": "6.57.0",
     "license-compliance": "4.0.0",
     "mocha-junit-reporter": "2.2.1",
     "mochawesome": "8.1.1",
