@@ -308,10 +308,7 @@ describe('Security Summary Widget - Enhanced', () => {
   describe('Accessibility', () => {
     it('should have proper ARIA labels', () => {
       // Check for proper ARIA attributes on widget elements
-      cy.get(securitySummaryWidget.root).within(() => {
-        // Widget should have accessible structure
-        cy.get('[role="region"]').should('exist');
-      });
+      cy.verifyLabelledRegion(securitySummaryWidget.root);
     });
 
     it('should pass basic accessibility checks', () => {
