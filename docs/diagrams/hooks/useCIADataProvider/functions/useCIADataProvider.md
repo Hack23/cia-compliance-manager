@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.172**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.173**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **useCIADataProvider**(): `object`
 
-Defined in: [hooks/useCIADataProvider.ts:9](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/hooks/useCIADataProvider.ts#L9)
+Defined in: [hooks/useCIADataProvider.ts:9](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/hooks/useCIADataProvider.ts#L9)
 
 Hook that provides access to the CIA data provider
 

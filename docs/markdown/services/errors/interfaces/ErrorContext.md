@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.172**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.173**](../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: ErrorContext
 
-Defined in: [services/errors.ts:48](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/services/errors.ts#L48)
+Defined in: [services/errors.ts:48](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/services/errors.ts#L48)
 
 Context information for errors
 
@@ -22,7 +22,7 @@ Additional context information
 
 > `optional` **service?**: `string`
 
-Defined in: [services/errors.ts:50](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/services/errors.ts#L50)
+Defined in: [services/errors.ts:50](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/services/errors.ts#L50)
 
 Service that generated the error
 
@@ -32,7 +32,7 @@ Service that generated the error
 
 > `optional` **method?**: `string`
 
-Defined in: [services/errors.ts:52](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/services/errors.ts#L52)
+Defined in: [services/errors.ts:52](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/services/errors.ts#L52)
 
 Method that generated the error
 
@@ -42,7 +42,7 @@ Method that generated the error
 
 > `optional` **component?**: `string`
 
-Defined in: [services/errors.ts:54](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/services/errors.ts#L54)
+Defined in: [services/errors.ts:54](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/services/errors.ts#L54)
 
 Component being processed
 
@@ -52,6 +52,6 @@ Component being processed
 
 > `optional` **level?**: `string`
 
-Defined in: [services/errors.ts:56](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/services/errors.ts#L56)
+Defined in: [services/errors.ts:56](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/services/errors.ts#L56)
 
 Security level being processed

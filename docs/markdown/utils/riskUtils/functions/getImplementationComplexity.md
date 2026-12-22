@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.172**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.173**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getImplementationComplexity**(`availabilityLevel`, `integrityLevel`, `confidentialityLevel`): `string`
 
-Defined in: [utils/riskUtils.ts:417](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/utils/riskUtils.ts#L417)
+Defined in: [utils/riskUtils.ts:417](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/utils/riskUtils.ts#L417)
 
 Determines the implementation complexity based on security levels
 

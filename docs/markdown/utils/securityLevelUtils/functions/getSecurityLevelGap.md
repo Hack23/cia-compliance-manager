@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.172**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.173**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getSecurityLevelGap**(`currentLevel`, `requiredLevel`): `number`
 
-Defined in: [utils/securityLevelUtils.ts:342](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/utils/securityLevelUtils.ts#L342)
+Defined in: [utils/securityLevelUtils.ts:342](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/utils/securityLevelUtils.ts#L342)
 
 Get the gap between current and required security levels
 

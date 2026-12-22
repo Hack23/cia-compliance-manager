@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.172**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.173**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **isServiceError**(`error`): `error is ServiceError`
 
-Defined in: [services/errors.ts:235](https://github.com/Hack23/cia-compliance-manager/blob/50e1f129e4c46ef730c01b5e86e18b8448447873/src/services/errors.ts#L235)
+Defined in: [services/errors.ts:235](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/services/errors.ts#L235)
 
 Type guard to check if an error is a ServiceError
 
