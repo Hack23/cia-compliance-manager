@@ -1,4 +1,3 @@
-import "./App.css"; // Keep the import to avoid build errors
 import CIAClassificationApp from "./application/CIAClassificationApp";
 import { KeyboardShortcutProvider } from "./contexts/KeyboardShortcutContext";
 import { ErrorProvider } from "./contexts/ErrorContext";

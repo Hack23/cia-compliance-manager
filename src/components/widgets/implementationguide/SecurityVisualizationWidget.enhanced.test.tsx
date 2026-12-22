@@ -80,6 +80,6 @@ describe("SecurityVisualizationWidget Enhanced Tests", () => {
       "widget-security-visualization-label-risk-level",
     );
     expect(riskLevel).toBeInTheDocument();
-    expect(riskLevel.textContent).toBe("Low Risk");
+    expect(riskLevel.textContent).toBe("Medium Risk");
   });
 });

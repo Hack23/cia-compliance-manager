@@ -40,6 +40,18 @@ describe("ComplianceServiceAdapter - Additional Coverage", () => {
     });
   });
 
+  describe("getComplianceStatusText", () => {
+    it("considers all three levels, not only availability", () => {
+      expect(adapter.getComplianceStatusText("High", "High", "High")).toBe(
+        "Compliant with all major frameworks",
+      );
+      expect(adapter.getComplianceStatusText("Very High", "Low", "None")).toBe(
+        "Partially compliant with some frameworks",
+      );
+      expect(adapter.getComplianceStatusText("None")).toBe("Non-Compliant");
+    });
+  });
+
   describe("isFrameworkApplicable", () => {
     it("returns true for general frameworks regardless of industry/region", () => {
       expect(adapter.isFrameworkApplicable("ISO 27001")).toBe(true);

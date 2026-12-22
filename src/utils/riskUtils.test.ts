@@ -11,6 +11,7 @@ import {
   getHighestImpactArea,
   getImplementationComplexity,
   getRiskBadgeVariant,
+  getOverallRiskLevel,
   getRiskLevelFromImpactLevel,
   getRiskLevelFromSecurityLevel,
   getRiskScoreFromSecurityLevel,
@@ -74,7 +75,7 @@ describe("riskUtils", () => {
 
     it("should handle mixed security levels", () => {
       expect(calculateRiskScore("High", "Low", "Moderate")).toBe(50);
-      expect(calculateRiskScore("None", "High", "Very High")).toBe(42);
+      expect(calculateRiskScore("None", "High", "Very High")).toBe(58);
     });
 
     it("should handle unexpected values", () => {
@@ -138,6 +139,18 @@ describe("riskUtils", () => {
 
     it("should handle mixed case input", () => {
       expect(formatRiskLevel("CrItIcAl RiSk")).toBe("Critical Risk");
+    });
+  });
+
+  describe("getOverallRiskLevel", () => {
+    it.each([
+      ["None", "Critical Risk"],
+      ["Low", "High Risk"],
+      ["Moderate", "Medium Risk"],
+      ["High", "Low Risk"],
+      ["Very High", "Minimal Risk"],
+    ] as const)("rates three %s levels as %s", (level, risk) => {
+      expect(getOverallRiskLevel(level, level, level)).toBe(risk);
     });
   });
 
@@ -455,8 +468,8 @@ describe("riskUtils", () => {
         integImpact,
         confImpact
       );
-      // Implementation doesn't deduplicate, so 3 items (operational, financial, operational) = "multiple"
-      expect(result).toBe("multiple");
+      // Operational is high for two components but must only be named once
+      expect(result).toBe("operational and financial");
     });
 
     it("should return multiple for more than 2 high impact areas", () => {
@@ -472,7 +485,7 @@ describe("riskUtils", () => {
       };
       const confImpact = {
         summary: "confImpact",
-        reputational: { riskLevel: "Low Risk", description: "Low reputational risk" },
+        reputational: { riskLevel: "High Risk", description: "Low reputational risk" },
         regulatory: { riskLevel: "Low Risk", description: "Low regulatory risk" },
       };
 

@@ -1,12 +1,12 @@
 # Design System Documentation
 
-**Version:** 1.0.0  
-**Last Updated:** 2025-12-25  
+**Version:** 2.0.0  
+**Last Updated:** 2026-12-22  
 **Status:** Active
 
 ## Overview
 
-The CIA Compliance Manager design system provides a comprehensive set of design tokens, components, and guidelines to ensure visual consistency and maintainability across all 11 widgets and application interfaces.
+The CIA Compliance Manager design system provides a comprehensive set of design tokens, components, and guidelines to ensure visual consistency and maintainability across all 12 widgets and application interfaces.
 
 ### Goals
 
@@ -30,11 +30,19 @@ Design System
 │   └── Extended theme with design tokens
 ├── CSS Variables (src/styles/variables.css)
 │   └── Runtime theming support
+├── Stylesheets (src/index.css imports src/styles/*.css into cascade layers)
+│   ├── base.css: element defaults
+│   ├── layout.css: page shell and dashboard grid
+│   └── components.css: widget chrome
 └── Common Components (src/components/common/)
     ├── WidgetContainer
-    ├── SecurityLevelBadge
-    └── Reusable UI elements
+    ├── CIAComponentCard, SecurityLevelControl
+    ├── Disclosure, TabContainer, Pagination
+    ├── KeyValuePair, MetricCard, ProgressBar
+    └── StatusBadge, RiskLevelBadge, SecurityLevelIndicator
 ```
+
+Tailwind v4 does not read `tailwind.config.ts` on its own. `src/index.css` loads it with `@config`, and every `@import` must come before that line or browsers drop the imported file. Keep custom CSS inside a cascade layer; unlayered rules override every utility.
 
 ## Design Tokens
 
@@ -42,26 +50,26 @@ Design tokens are the atomic elements of our design system, stored in `src/const
 
 ### Spacing Scale
 
-Following an 8px grid system for consistent alignment:
+Following a 4px grid for consistent alignment:
 
 | Token | Value | Usage |
 |-------|-------|-------|
 | `xs` | 4px | Tight spacing, small gaps |
 | `sm` | 8px | Compact elements, list items |
-| `md` | 16px | Default spacing, card padding |
-| `lg` | 24px | Section separation |
-| `xl` | 32px | Major sections |
-| `xxl` | 48px | Page-level spacing |
+| `md` | 12px | Card padding |
+| `lg` | 16px | Widget padding, section separation |
+| `xl` | 24px | Major sections |
+| `xxl` | 40px | Page-level spacing |
 
 **Example Usage:**
 ```typescript
 import { SPACING, getSpacing } from '@/constants/designTokens';
 
 // Direct usage
-const padding = SPACING.md; // "16px"
+const padding = SPACING.md; // "12px"
 
 // Helper function
-const margin = getSpacing('lg'); // "24px"
+const margin = getSpacing('lg'); // "16px"
 ```
 
 **TailwindCSS Classes:**
@@ -116,49 +124,26 @@ const titleStyle = {
 
 ### Semantic Colors
 
-Colors are organized by semantic meaning, not appearance:
+Colors are organized by semantic meaning. Each shade has one job:
 
-#### Primary
-- **Light**: `#2b8aff`
-- **Main**: `#0066cc` ✅ Brand color
-- **Dark**: `#004d99`
+- `main`: fills behind white text (`warning` takes dark text)
+- `dark`: text on light backgrounds
+- `light`: text on dark backgrounds
 
-**Usage**: Primary actions, brand emphasis, links
+| Color | Light | Main | Dark | Usage |
+|-------|-------|------|------|-------|
+| `primary` | `#93c5fd` | `#2563eb` | `#1d4ed8` | Actions, links, selection |
+| `success` | `#4ade80` | `#15803d` | `#166534` | Completed, on track |
+| `warning` | `#fcd34d` | `#f59e0b` | `#92400e` | Needs attention |
+| `error` | `#f87171` | `#dc2626` | `#b91c1c` | Failures, critical issues |
+| `info` | `#60a5fa` | `#2563eb` | `#1d4ed8` | Neutral information |
+| `neutral` | `#cbd5e1` | `#64748b` | `#475569` | Secondary elements |
 
-#### Success
-- **Light**: `#4caf50`
-- **Main**: `#27ae60` ✅ Success states
-- **Dark**: `#1e8449`
+`designTokens.test.ts` checks these pairs against WCAG AA, so a token change that breaks contrast fails the build.
 
-**Usage**: Success messages, completed states, positive actions
+### CIA Component Colors
 
-#### Warning
-- **Light**: `#feca57`
-- **Main**: `#f1c40f` ⚠️ Warning states
-- **Dark**: `#f39c12`
-
-**Usage**: Warnings, caution, pending states
-
-#### Error
-- **Light**: `#ff6b6b`
-- **Main**: `#e74c3c` ❌ Error states
-- **Dark**: `#c0392b`
-
-**Usage**: Errors, destructive actions, critical issues
-
-#### Info
-- **Light**: `#54a0ff`
-- **Main**: `#3498db` ℹ️ Info states
-- **Dark**: `#2980b9`
-
-**Usage**: Informational messages, neutral emphasis
-
-#### Neutral
-- **Light**: `#b8b8cc`
-- **Main**: `#95a5a6`
-- **Dark**: `#7f8c8d`
-
-**Usage**: Disabled states, secondary elements
+Each component keeps one color in every widget: confidentiality is purple, integrity green, and availability blue. Do not use purple for anything else. Get the classes from `getCIAColors()` in `src/utils/ciaColorUtils.ts`, or use `CIAComponentCard`, and list components in `CIA_COMPONENTS` order.
 
 **Example Usage:**
 ```typescript
@@ -176,10 +161,8 @@ const successColor = getSemanticColor('success', 'main');
 <button className="bg-primary text-white hover:bg-primary-dark">
   Primary Action
 </button>
-<div className="text-success bg-success-light/10">
-  Success message
-</div>
-<span className="text-error">Error text</span>
+<span className="text-success-dark dark:text-success-light">Success text</span>
+<span className="text-error-dark dark:text-error-light">Error text</span>
 ```
 
 ### Border Radius
@@ -189,9 +172,9 @@ Consistent rounded corners for visual harmony:
 | Token | Value | Usage |
 |-------|-------|-------|
 | `none` | 0 | Sharp edges |
-| `sm` | 4px | Buttons, badges |
-| `md` | 8px | Cards, inputs (default) |
-| `lg` | 12px | Prominent elements |
+| `sm` | 4px | Tags |
+| `md` | 8px | Cards inside widgets, inputs, buttons |
+| `lg` | 12px | Widgets |
 | `xl` | 16px | Large containers |
 | `full` | 9999px | Pills, avatars |
 
@@ -209,8 +192,8 @@ Shadow depths create visual hierarchy:
 | Token | Value | Usage |
 |-------|-------|-------|
 | `none` | none | Flat elements |
-| `sm` | 0 1px 2px | Subtle elevation |
-| `md` | 0 2px 8px | Cards (default) |
+| `sm` | 0 1px 2px | Widgets (default) |
+| `md` | 0 2px 8px | Hovered cards |
 | `lg` | 0 4px 16px | Elevated cards |
 | `xl` | 0 8px 24px | Modals |
 | `xxl` | 0 12px 32px | Maximum elevation |
@@ -248,151 +231,54 @@ Consistent animation durations:
 
 ### Standard Widget Structure
 
-All widgets should follow this consistent structure:
+`WidgetContainer` supplies the border, padding, `h2` title, scrolling body, loading state, and error state. Do not add those in the widget.
 
 ```tsx
-<WidgetContainer
-  title="Widget Title"
-  icon={WIDGET_ICONS.EXAMPLE}
-  className="p-lg rounded-md shadow-md"
->
-  {/* Header Section */}
-  <div className="mb-md">
-    <h2 className="text-heading font-semibold mb-sm">Section Title</h2>
-    <p className="text-body text-neutral">Description</p>
-  </div>
-
-  {/* Content Section */}
-  <div className="space-y-md">
-    {/* Content items with consistent spacing */}
-  </div>
-
-  {/* Footer Section (optional) */}
-  <div className="mt-lg pt-md border-t border-neutral-light">
-    {/* Footer content */}
-  </div>
-</WidgetContainer>
+<WidgetErrorBoundary widgetName="Cost Estimation">
+  <WidgetContainer title={WIDGET_TITLES.COST_ESTIMATION} icon="💰" testId={testId}>
+    <div className="space-y-lg">
+      <section aria-labelledby="cost-summary-heading">
+        <h3 id="cost-summary-heading" className={WidgetClasses.subheading}>
+          Cost Summary
+        </h3>
+        <div className={WidgetClasses.grid2Cols}>
+          <KeyValuePair label="CAPEX (upfront)" value="$45,000" />
+          <KeyValuePair label="OPEX (ongoing)" value="$15,000" />
+        </div>
+      </section>
+    </div>
+  </WidgetContainer>
+</WidgetErrorBoundary>
 ```
 
-### Widget Container
+### Shared Components
 
-Standard container with consistent padding and styling:
+| Need | Component |
+|------|-----------|
+| Content about one CIA component | `CIAComponentCard` |
+| Level selector | `SecurityLevelControl` |
+| Labelled value | `KeyValuePair`, `MetricCard` |
+| Score, level, or complexity bar | `ProgressBar` |
+| Expandable section | `Disclosure` |
+| Tabs | `TabContainer` |
+| Paged list | `Pagination` |
+| Status, risk, or level label | `StatusBadge`, `RiskLevelBadge`, `SecurityLevelIndicator` |
 
-```tsx
-import WidgetContainer from '@/components/common/WidgetContainer';
-import { WIDGET_DESIGN } from '@/constants/designTokens';
+### One Source per Value
 
-<WidgetContainer
-  title="Widget Title"
-  icon="🎯"
-  testId="my-widget"
-  className="bg-white dark:bg-gray-800"
->
-  {/* Widget content */}
-</WidgetContainer>
-```
-
-**Default Styles Applied:**
-- Padding: `24px` (lg)
-- Border Radius: `8px` (md)
-- Shadow: `0 2px 8px rgba(0,0,0,0.1)` (md)
-- Background: White / Dark gray (theme-aware)
-
-### Header Styles
-
-Consistent header styling across all widgets:
-
-```tsx
-<div className="flex items-center justify-between mb-md">
-  <div className="flex items-center gap-sm">
-    <span className="text-heading">{icon}</span>
-    <h2 className="text-heading font-semibold">{title}</h2>
-  </div>
-  {/* Optional actions */}
-</div>
-```
-
-### Content Sections
-
-Use consistent spacing between sections:
-
-```tsx
-<div className="space-y-md">
-  <Section1 />
-  <Section2 />
-  <Section3 />
-</div>
-```
-
-### Badges and Status Indicators
-
-Use semantic colors for status indicators:
-
-```tsx
-import SecurityLevelBadge from '@/components/common/SecurityLevelBadge';
-
-// Security level badge
-<SecurityLevelBadge level="High" />
-
-// Status badges
-<span className="px-sm py-xs rounded-sm bg-success text-white text-caption">
-  Active
-</span>
-<span className="px-sm py-xs rounded-sm bg-warning text-black text-caption">
-  Pending
-</span>
-<span className="px-sm py-xs rounded-sm bg-error text-white text-caption">
-  Failed
-</span>
-```
-
-### Interactive Elements
-
-Consistent hover and focus states:
-
-```tsx
-<button className="
-  px-md py-sm
-  bg-primary text-white
-  rounded-sm
-  shadow-sm hover:shadow-md
-  transition-all duration-normal
-  focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2
-  active:scale-95
-">
-  Action Button
-</button>
-```
+Widgets must agree with each other. Use `getOverallRiskLevel()`, `calculateRiskScore()`, and `getImplementationComplexity()` from `src/utils/riskUtils.ts` instead of calculating these values in a widget.
 
 ## Responsive Design
 
-### Breakpoints
+The dashboard has 1 column, 2 from 768px, and 3 from 1200px. On desktop, a widget is at most one screen tall and scrolls inside.
 
-Following TailwindCSS default breakpoints:
-
-| Breakpoint | Min Width | Usage |
-|-----------|-----------|-------|
-| `sm` | 640px | Tablet portrait |
-| `md` | 768px | Tablet landscape |
-| `lg` | 1024px | Laptop |
-| `xl` | 1280px | Desktop |
-| `2xl` | 1536px | Large desktop |
-
-### Responsive Patterns
+A widget's width does not follow the viewport's, so use container variants inside widgets. `.widget-body` is the container.
 
 ```tsx
-<div className="
-  grid
-  grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
-  gap-md lg:gap-lg
-">
-  {/* Responsive grid */}
-</div>
-
-<h1 className="text-heading lg:text-title">
-  Responsive Typography
-</h1>
+<div className="grid grid-cols-1 gap-sm @md:grid-cols-2">
 ```
+
+Viewport variants such as `md:` are only for the page shell.
 
 ## Accessibility
 
@@ -403,16 +289,11 @@ All color combinations meet WCAG 2.1 AA standards:
 - **Normal text**: Minimum contrast ratio of 4.5:1
 - **Large text**: Minimum contrast ratio of 3:1
 - **UI components**: Minimum contrast ratio of 3:1
+- **Touch targets**: At least 44px high and wide (`min-h-11 min-w-11`)
 
 ### Focus States
 
-All interactive elements must have visible focus indicators:
-
-```tsx
-<button className="focus:outline-none focus:ring-2 focus:ring-primary">
-  Accessible Button
-</button>
-```
+`base.css` gives every focusable element a visible outline. Do not remove it with `focus:outline-none`.
 
 ### Semantic HTML
 
@@ -556,6 +437,12 @@ import { WIDGET_DESIGN } from '@/constants/designTokens';
 
 ## Changelog
 
+### Version 2.0.0 (2026-12-22)
+- Tailwind now loads the design tokens; the token classes had no effect before
+- Denser spacing scale and AA-contrast semantic colors
+- Added `CIAComponentCard`, `SecurityLevelControl`, `Disclosure`, `ProgressBar`, and `Pagination`
+- Widgets use container variants instead of viewport breakpoints
+
 ### Version 1.0.0 (2025-12-25)
 - Initial design system implementation
 - Created centralized design tokens
@@ -566,5 +453,4 @@ import { WIDGET_DESIGN } from '@/constants/designTokens';
 ---
 
 **Maintained by:** TypeScript React Agent  
-**Last Review:** 2025-12-25  
-**Next Review:** 2026-01-25
+**Last Review:** 2026-12-22

@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useId } from 'react';
 
 interface WidgetSectionProps {
   /** Section title */
@@ -62,18 +62,19 @@ export const WidgetSection: React.FC<WidgetSectionProps> = ({
     error: 'border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20',
   };
 
-  const headingId = ariaLabelledBy || `${testId}-heading`;
+  const generatedId = useId();
+  const headingId = ariaLabelledBy || generatedId;
 
   return (
     <section
-      className={`p-sm border rounded-md ${variantClasses[variant]} ${className}`}
+      className={`p-md border rounded-md ${variantClasses[variant]} ${className}`}
       data-testid={testId}
       aria-labelledby={headingId}
     >
-      <div className="flex items-center gap-sm mb-sm">
+      <div className="flex items-center gap-xs mb-sm">
         {icon && <span className="text-body" aria-hidden="true">{icon}</span>}
         <h3
-          className="text-body-lg font-semibold text-gray-800 dark:text-gray-200"
+          className="text-body font-semibold text-gray-800 dark:text-gray-200"
           id={headingId}
         >
           {title}

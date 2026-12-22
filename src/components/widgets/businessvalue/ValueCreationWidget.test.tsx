@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event';
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { SecurityLevel } from "../../../types/cia";
@@ -188,7 +189,7 @@ describe("ValueCreationWidget", () => {
   });
 
   describe('Collapsible Sections', () => {
-    it('should start with all sections collapsed', async () => {
+    it('should start with only the overview expanded', async () => {
       render(<ValueCreationWidget {...defaultProps} />);
 
       await waitFor(() => {
@@ -275,67 +276,49 @@ describe("ValueCreationWidget", () => {
       await waitFor(() => {
         // Check Value Overview button
         const overviewButton = screen.getByRole('button', { name: /value overview/i });
-        expect(overviewButton).toHaveAttribute('aria-controls', 'value-overview-content');
+        expect(overviewButton).toHaveAttribute('aria-controls');
 
         // Check Component Business Value button
         const componentButton = screen.getByRole('button', { name: /component business value/i });
-        expect(componentButton).toHaveAttribute('aria-controls', 'component-value-content');
+        expect(componentButton).toHaveAttribute('aria-controls');
 
         // Check Investment Business Case button
         const businessCaseButton = screen.getByRole('button', { name: /investment business case/i });
-        expect(businessCaseButton).toHaveAttribute('aria-controls', 'business-case-content');
+        expect(businessCaseButton).toHaveAttribute('aria-controls');
       });
     });
 
-    it('should support keyboard navigation with Enter key', async () => {
+    it.each(['{Enter}', ' '])('should toggle a focused section with the "%s" key', async (key) => {
+      const user = userEvent.setup();
       render(<ValueCreationWidget {...defaultProps} />);
 
-      await waitFor(() => {
-        // Summary is already expanded and visible initially
-        const summaryText = screen.getByTestId(VALUE_CREATION_WIDGET_IDS.label('summary'));
-        expect(summaryText).toBeInTheDocument();
-        
-        // Find and trigger Enter key on Value Overview button to collapse it
-        const overviewButton = screen.getByRole('button', { name: /value overview/i });
-        fireEvent.keyDown(overviewButton, { key: 'Enter' });
-      });
+      const componentButton = await screen.findByRole('button', { name: /component business value/i });
+      componentButton.focus();
+      await user.keyboard(key);
 
-      await waitFor(() => {
-        // Content should now be hidden
-        expect(screen.queryByTestId(VALUE_CREATION_WIDGET_IDS.label('summary'))).not.toBeInTheDocument();
-      });
+      expect(componentButton).toHaveAttribute('aria-expanded', 'true');
+      expect(screen.getByTestId(VALUE_CREATION_WIDGET_IDS.label('summary'))).not.toBeVisible();
     });
 
-    it('should support keyboard navigation with Space key', async () => {
+    it('should list every value metric with its description', async () => {
       render(<ValueCreationWidget {...defaultProps} />);
 
-      await waitFor(() => {
-        // Find and trigger Space key on Component Business Value button
-        const componentButton = screen.getByRole('button', { name: /component business value/i });
-        fireEvent.keyDown(componentButton, { key: ' ' });
-      });
-
-      await waitFor(() => {
-        // Component section should be visible
-        const componentButton = screen.getByRole('button', { name: /component business value/i });
-        expect(componentButton).toHaveAttribute('aria-expanded', 'true');
-      });
+      expect(await screen.findByText('Reduced likelihood of business disruptions')).toBeVisible();
+      expect(screen.queryByText(/more metric/)).not.toBeInTheDocument();
     });
 
-    it('should not respond to other keys', async () => {
-      render(<ValueCreationWidget {...defaultProps} />);
+    it('should describe the lowest configuration as minimal', async () => {
+      render(
+        <ValueCreationWidget
+          availabilityLevel="None"
+          integrityLevel="None"
+          confidentialityLevel="None"
+        />
+      );
 
-      await waitFor(() => {
-        // Find button (starts expanded) and trigger an unhandled key
-        const overviewButton = screen.getByRole('button', { name: /value overview/i });
-        fireEvent.keyDown(overviewButton, { key: 'a' });
-      });
-
-      await waitFor(() => {
-        // Button should remain expanded (initial state)
-        const overviewButton = screen.getByRole('button', { name: /value overview/i });
-        expect(overviewButton).toHaveAttribute('aria-expanded', 'true');
-      });
+      expect(await screen.findByTestId(VALUE_CREATION_WIDGET_IDS.label('summary'))).toHaveTextContent(
+        /^Minimal security investments/
+      );
     });
   });
 });

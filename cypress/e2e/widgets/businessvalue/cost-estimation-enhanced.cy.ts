@@ -208,9 +208,7 @@ describe('Cost Estimation Widget - Enhanced', () => {
   describe('Accessibility', () => {
     it('should have proper ARIA labels', () => {
       // Widget container should have role region
-      cy.get(costEstimationWidget.root).within(() => {
-        cy.get('[role="region"]').should('exist');
-      });
+      cy.verifyLabelledRegion(costEstimationWidget.root);
     });
 
     it('should have accessible cost value labels', () => {

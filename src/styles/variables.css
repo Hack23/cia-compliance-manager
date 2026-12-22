@@ -1,177 +1,41 @@
-/* CSS Variables for the application */
-
-/* Light Mode - Professional Tech Theme */
+/*
+ * Runtime theme variables.
+ *
+ * Only surfaces, text, borders, and the interactive accent are themed here;
+ * everything else uses Tailwind utilities backed by src/constants/designTokens.ts.
+ */
 :root {
-  /* Core Colors */
-  --primary-color: #0066cc;
-  --primary-light: #2b8aff;
-  --primary-dark: #004d99;
-  --accent-color: #00ccaa;
-  --background-color: #f8f9fc;
-  --card-background: #ffffff;
-  --text-color: #222233;
-  --text-secondary: #444455;
-  --border-color: rgba(0, 102, 204, 0.2);
-  --shadow-color: rgba(0, 0, 0, 0.1);
-  --highlight-color: #00ccaa;
-  --header-bg: #f0f4f9;
+  color-scheme: light;
 
-  /* Fonts */
-  --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
-  --font-accent: "Orbitron", system-ui, -apple-system, sans-serif;
-  --font-mono: "Share Tech Mono", monospace;
+  --page-background: #f1f5f9;
+  --surface: #ffffff;
+  --surface-header: #f8fafc;
+  --text-color: #1f2937;
+  --text-secondary: #4b5563;
+  --border-color: #e5e7eb;
+  --accent-color: #1d4ed8;
+  --focus-ring: #2563eb;
+  --scrollbar-thumb: #94a3b8;
+  --scroll-shadow: rgb(15 23 42 / 0.12);
 
-  /* Sizing & Spacing */
-  --border-radius: 0.5rem;
-  --border-radius-sm: 0.25rem;
-  --border-radius-lg: 0.75rem;
-  --spacing-xs: 0.25rem;
-  --spacing-sm: 0.5rem;
-  --spacing-md: 1rem;
-  --spacing-lg: 1.5rem;
-  --spacing-xl: 2rem;
+  --font-main: "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  /* Transitions */
-  --transition-speed: 0.2s;
-  --transition-function: cubic-bezier(0.4, 0, 0.2, 1);
-
-  /* Base colors */
-  --color-white: #ffffff;
-  --color-black: #000000;
-
-  /* Security level colors - Light mode */
-  --color-none: #e74c3c;
-  --color-low: #e67e22;
-  --color-moderate: #f1c40f;
-  --color-high: #27ae60;
-  --color-very-high: #3498db;
-
-  /* Security level text colors - Light mode */
-  --color-none-text: #ffffff;
-  --color-low-text: #ffffff;
-  --color-moderate-text: #000000;
-  --color-high-text: #ffffff;
-  --color-very-high-text: #ffffff;
-
-  /* Component-specific colors */
-  --color-confidentiality: #8e44ad;
-  --color-confidentiality-light: #d6b8e7;
-  --color-confidentiality-dark: #6c3483;
-
-  --color-integrity: #27ae60;
-  --color-integrity-light: #a7e9c3;
-  --color-integrity-dark: #1e8449;
-
-  --color-availability: #3498db;
-  --color-availability-light: #a9cce3;
-  --color-availability-dark: #2874a6;
-
-  /* Status colors */
-  --color-success: #27ae60;
-  --color-warning: #f1c40f;
-  --color-error: #e74c3c;
-  --color-info: #3498db;
-  --color-neutral: #95a5a6;
-
-  /* Primary color RGB for rgba usage (derived from --primary-color: #0066cc) */
-  --primary-color-rgb: 0, 102, 204;
-  
-  /*
-   * Primary interaction opacities (based on --primary-color: #0066cc)
-   *
-   * These opacity levels define a consistent visual hierarchy across components:
-   * - 0.05 (hover background): very subtle highlight for low-distraction hover
-   * - 0.08 (active background): slightly more prominent state than hover
-   * - 0.3  (border hover): clearly visible border for focused/hovered elements
-   * - 0.2  (shadow): soft shadow that adds depth without overpowering content
-   * - 0.4  (glow): strong glow effect for emphasis (e.g., focus rings/primary callouts)
-   *
-   * Note: Light theme uses lower opacity values (0.05/0.08) for subtle effects on light backgrounds.
-   * Dark theme uses higher values (0.1/0.15) for better visibility on dark backgrounds.
-   */
-  --primary-bg-hover: rgba(0, 102, 204, 0.05);
-  --primary-bg-active: rgba(0, 102, 204, 0.08);
-  --primary-border-hover: rgba(0, 102, 204, 0.3);
-  
-  /* Primary effects used by components - light mode (based on --primary-color: #0066cc) */
-  --primary-shadow: rgba(0, 102, 204, 0.2);
-  --primary-glow: rgba(0, 102, 204, 0.4);
-  
-  /* Border colors for theme consistency - semantic naming */
-  --border-subtle: rgba(0, 0, 0, 0.1);
-  --border-prominent: rgba(0, 0, 0, 0.2);
+  /* Height of the sticky header plus the grid's vertical padding. */
+  --dashboard-chrome: 5.75rem;
 }
 
-/* Dark Mode - Cybersecurity Theme */
 .dark {
-  --primary-color: #2b8aff;
-  --primary-light: #5aa8ff;
-  --primary-dark: #0066cc;
-  --accent-color: #00eac4;
-  --background-color: #161b22;
-  --card-background: #1e2430;
-  --text-color: #e6e6ff;
-  --text-secondary: #b8b8cc;
-  --border-color: rgba(43, 138, 255, 0.2);
-  --shadow-color: rgba(0, 0, 0, 0.3);
-  --highlight-color: #00eac4;
-  --header-bg: #1a1f29;
+  color-scheme: dark;
 
-  /* Security level colors - Dark mode */
-  --color-none: #ff6b6b;
-  --color-low: #ff9f43;
-  --color-moderate: #feca57;
-  --color-high: #2ecc71;
-  --color-very-high: #54a0ff;
-
-  /* Security level text colors - Dark mode */
-  --color-none-text: #ffffff;
-  --color-low-text: #ffffff;
-  --color-moderate-text: #000000;
-  --color-high-text: #ffffff;
-  --color-very-high-text: #ffffff;
-
-  /* Component-specific colors - Dark mode */
-  --color-confidentiality: #a55eea;
-  --color-confidentiality-light: #d6b8e7;
-  --color-confidentiality-dark: #8854d0;
-
-  --color-integrity: #2ecc71;
-  --color-integrity-light: #a7e9c3;
-  --color-integrity-dark: #26ae60;
-
-  --color-availability: #54a0ff;
-  --color-availability-light: #a9cce3;
-  --color-availability-dark: #3498db;
-
-  /* Status colors - Dark mode */
-  --color-success: #2ecc71;
-  --color-warning: #feca57;
-  --color-error: #ff6b6b;
-  --color-info: #54a0ff;
-  --color-neutral: #a4b0be;
-
-  /* Primary color RGB for rgba usage (derived from --primary-color: #2b8aff) */
-  --primary-color-rgb: 43, 138, 255;
-  
-  /*
-   * Primary interaction opacities - Dark theme (based on --primary-color: #2b8aff)
-   *
-   * Higher opacity values compared to light theme for better visibility on dark backgrounds:
-   * - 0.1  (hover background): subtle but visible on dark background
-   * - 0.15 (active background): more prominent than hover for clear feedback
-   * - 0.3  (border hover): maintains consistent border visibility across themes
-   * - 0.2  (shadow): soft shadow with neon glow effect
-   * - 0.4  (glow): strong cyberpunk-style glow for emphasis
-   */
-  --primary-bg-hover: rgba(43, 138, 255, 0.1);
-  --primary-bg-active: rgba(43, 138, 255, 0.15);
-  --primary-border-hover: rgba(43, 138, 255, 0.3);
-  --primary-shadow: rgba(43, 138, 255, 0.2);
-  --primary-glow: rgba(43, 138, 255, 0.4);
-  
-  /* Border colors for theme consistency (dark mode) - semantic naming */
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-prominent: rgba(255, 255, 255, 0.15);
+  --page-background: #0b1220;
+  --surface: #111827;
+  --surface-header: #172033;
+  --text-color: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --border-color: #2b3648;
+  --accent-color: #93c5fd;
+  --focus-ring: #60a5fa;
+  --scrollbar-thumb: #475569;
+  --scroll-shadow: rgb(0 0 0 / 0.5);
 }

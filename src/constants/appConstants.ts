@@ -1,9 +1,9 @@
 import { SecurityLevel } from "../types/cia";
 import { BUSINESS_IMPACT_CATEGORIES, RISK_LEVELS } from "./riskConstants";
 import { CIADetails } from "../types/cia-services";
-import { getComponentIcon, UI_DISPLAY_LIMITS } from "./uiConstants";
+import { getComponentIcon } from "./uiConstants";
 
-export { BUSINESS_IMPACT_CATEGORIES, RISK_LEVELS, UI_DISPLAY_LIMITS };
+export { BUSINESS_IMPACT_CATEGORIES, RISK_LEVELS };
 
 /** Type for security level constant keys */
 export type SecurityLevelKey =

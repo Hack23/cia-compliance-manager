@@ -1,27 +1,84 @@
-import React, { useMemo } from "react";
+import React from "react";
 import { WIDGET_ICONS, WIDGET_TITLES } from "../../../constants/appConstants";
 import { SECURITY_VISUALIZATION_WIDGET_IDS } from "../../../constants/testIds";
 import { useSecurityMetricsService } from "../../../hooks/useSecurityMetricsService";
-import { SecurityLevel } from "../../../types/cia";
-import { SecurityVisualizationWidgetProps } from "../../../types/widget-props";
-import {
-  getRiskLevelColor,
-  getSecurityScoreColorClass,
-} from "../../../utils/colorUtils";
-import {
-  calculateBusinessImpactLevel,
-  getRiskLevelFromImpactLevel,
-} from "../../../utils/riskUtils";
+import type { CIAComponent, SecurityLevel } from "../../../types/cia";
+import type { SecurityVisualizationWidgetProps } from "../../../types/widget-props";
+import { CIA_COMPONENTS, CIA_COMPONENT_LABELS } from "../../../utils/ciaColorUtils";
+import { calculateRiskScore, getOverallRiskLevel } from "../../../utils/riskUtils";
 import {
   getSecurityLevelValue,
   normalizeSecurityLevel,
 } from "../../../utils/securityLevelUtils";
-import { getWidgetAriaDescription } from "../../../utils/accessibility";
 import { WidgetClasses, cn } from "../../../utils/tailwindClassHelpers";
 import RadarChart from "../../charts/RadarChart";
+import CIAComponentCard from "../../common/CIAComponentCard";
+import ProgressBar from "../../common/ProgressBar";
+import RiskLevelBadge from "../../common/RiskLevelBadge";
 import SecurityLevelIndicator from "../../common/SecurityLevelIndicator";
 import WidgetContainer from "../../common/WidgetContainer";
 import WidgetErrorBoundary from "../../common/WidgetErrorBoundary";
+
+/** Advice for components whose level value is below `minimum`. */
+const RECOMMENDATIONS: Record<CIAComponent, { minimum: number; text: string }> = {
+  confidentiality: {
+    minimum: 2,
+    text: "Strengthen access controls and data protection to improve confidentiality.",
+  },
+  integrity: {
+    minimum: 3,
+    text: "Enhance data validation mechanisms and change management to improve integrity.",
+  },
+  availability: {
+    minimum: 2,
+    text: "Consider improving availability controls to ensure business continuity.",
+  },
+};
+
+interface RecommendationsProps {
+  levels: Record<CIAComponent, SecurityLevel>;
+}
+
+/**
+ * Next steps for weak components, or confirmation of a strong, even profile.
+ */
+const Recommendations: React.FC<RecommendationsProps> = ({ levels }) => {
+  const weakComponents = CIA_COMPONENTS.filter(
+    (component) =>
+      getSecurityLevelValue(levels[component]) < RECOMMENDATIONS[component].minimum
+  );
+  const isStrongAndBalanced =
+    new Set(Object.values(levels)).size === 1 && weakComponents.length === 0;
+
+  if (isStrongAndBalanced) {
+    return (
+      <p
+        className="rounded-md bg-green-50 p-md text-body text-green-800 dark:bg-green-900/20 dark:text-green-300"
+        data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.section("balanced-recommendation")}
+      >
+        Your security posture is well-balanced with strong controls across all
+        CIA components.
+      </p>
+    );
+  }
+  if (weakComponents.length === 0) return null;
+
+  return (
+    <section
+      aria-labelledby="visualization-recommendations-heading"
+      data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.section("recommendations")}
+    >
+      <h3 id="visualization-recommendations-heading" className={WidgetClasses.subheading}>
+        Suggested Improvements
+      </h3>
+      <ul className={cn(WidgetClasses.body, "list-disc space-y-xs pl-5")}>
+        {weakComponents.map((component) => (
+          <li key={component}>{RECOMMENDATIONS[component].text}</li>
+        ))}
+      </ul>
+    </section>
+  );
+};
 
 /**
  * SecurityVisualizationWidget displays security metrics in visual form
@@ -44,88 +101,21 @@ const SecurityVisualizationWidget: React.FC<
 }) => {
   const { error, isLoading } = useSecurityMetricsService();
 
-  const securityScore = useMemo(() => {
-    const normalizedAvailability = normalizeSecurityLevel(availabilityLevel);
-    const normalizedIntegrity = normalizeSecurityLevel(integrityLevel);
-    const normalizedConfidentiality =
-      normalizeSecurityLevel(confidentialityLevel);
-
-    const availabilityValue = getSecurityLevelValue(normalizedAvailability);
-    const integrityValue = getSecurityLevelValue(normalizedIntegrity);
-    const confidentialityValue = getSecurityLevelValue(
-      normalizedConfidentiality
-    );
-
-    const totalScore =
-      availabilityValue + integrityValue + confidentialityValue;
-    const maxPossibleScore = 12;
-
-    return Math.round((totalScore / maxPossibleScore) * 100);
-  }, [availabilityLevel, integrityLevel, confidentialityLevel]);
-
-  const riskLevel = useMemo(() => {
-    const impactLevel = calculateBusinessImpactLevel(
-      availabilityLevel,
-      integrityLevel,
-      confidentialityLevel
-    );
-
-    return getRiskLevelFromImpactLevel(impactLevel);
-  }, [availabilityLevel, integrityLevel, confidentialityLevel]);
-
-  const getSecurityRecommendations = () => {
-    const availabilityValue = getSecurityLevelValue(availabilityLevel);
-    const integrityValue = getSecurityLevelValue(integrityLevel);
-    const confidentialityValue = getSecurityLevelValue(confidentialityLevel);
-
-    if (
-      availabilityLevel === integrityLevel &&
-      integrityLevel === confidentialityLevel
-    ) {
-      if (availabilityLevel === "High" || availabilityLevel === "Very High") {
-        return (
-          <div
-            data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.section('balanced-recommendation')}
-            className={cn("p-md bg-green-50 dark:bg-green-900/20 rounded-lg mt-md")}
-          >
-            <p className={cn(WidgetClasses.body, "text-sm")}>
-              Your security posture is well-balanced with strong controls across
-              all CIA components.
-            </p>
-          </div>
-        );
-      }
-    }
-
-    return (
-      <div className={cn("space-y-xs mt-md")} data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.section('recommendations')}>
-        {availabilityValue < 2 && (
-          <div className={cn("p-sm bg-info-light/10 dark:bg-info-dark/20 rounded")}>
-            <p className={cn(WidgetClasses.body, "text-sm")}>
-              Consider improving availability controls to ensure business
-              continuity.
-            </p>
-          </div>
-        )}
-        {integrityValue < 3 && (
-          <div className={cn("p-sm bg-success-light/10 dark:bg-success-dark/20 rounded")}>
-            <p className={cn(WidgetClasses.body, "text-sm")}>
-              Enhance data validation mechanisms and change management to
-              improve integrity.
-            </p>
-          </div>
-        )}
-        {confidentialityValue < 2 && (
-          <div className={cn("p-sm bg-primary-light/10 dark:bg-primary-dark/20 rounded-md")}>
-            <p className={cn(WidgetClasses.body, "text-sm")}>
-              Strengthen access controls and data protection to improve
-              confidentiality.
-            </p>
-          </div>
-        )}
-      </div>
-    );
+  const levels: Record<CIAComponent, SecurityLevel> = {
+    confidentiality: normalizeSecurityLevel(confidentialityLevel),
+    integrity: normalizeSecurityLevel(integrityLevel),
+    availability: normalizeSecurityLevel(availabilityLevel),
   };
+  const securityScore = calculateRiskScore(
+    levels.availability,
+    levels.integrity,
+    levels.confidentiality
+  );
+  const riskLevel = getOverallRiskLevel(
+    levels.availability,
+    levels.integrity,
+    levels.confidentiality
+  );
 
   return (
     <WidgetErrorBoundary widgetName="Security Visualization">
@@ -137,210 +127,83 @@ const SecurityVisualizationWidget: React.FC<
         isLoading={isLoading}
         error={error}
       >
-      <div 
-        className={cn("p-md sm:p-lg")}
-        role="region"
-        aria-label={getWidgetAriaDescription(
-          "Security Visualization",
-          "Visual representation of security posture with CIA triad metrics, security score, and risk level"
-        )}
-      >
-        <section 
-          className={cn(WidgetClasses.section)}
-          aria-labelledby="security-posture-heading"
-        >
-          <h3 id="security-posture-heading" className={cn(WidgetClasses.subheading)}>Security Posture</h3>
-          <div 
-            className={cn("p-md bg-neutral-light/10 dark:bg-neutral-dark/20 rounded-md")}
-            role="group"
-            aria-label="Security metrics"
-          >
-            <div className={cn("flex justify-between items-center mb-md")}>
-              <div>
-                <div className={cn(WidgetClasses.body)}>
-                  Security Score
+        <div className="space-y-lg">
+          <section aria-labelledby="security-posture-heading">
+            <h3 id="security-posture-heading" className={WidgetClasses.subheading}>
+              Security Posture
+            </h3>
+            <div className={WidgetClasses.card}>
+              <div className="mb-sm flex flex-wrap items-end justify-between gap-sm">
+                <div>
+                  <p className={WidgetClasses.body}>Security Score</p>
+                  <p className="text-title font-bold">
+                    <span
+                      data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.value("security-score")}
+                    >
+                      {securityScore}
+                    </span>
+                    <span className="text-body font-normal text-gray-600 dark:text-gray-400">
+                      {" "}
+                      / 100
+                    </span>
+                  </p>
                 </div>
-                <div
-                  className="text-title font-bold"
-                  data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.value('security-score')}
-                  aria-label={`Security score: ${securityScore} out of 100`}
-                >
-                  {securityScore}
-                </div>
+                <RiskLevelBadge
+                  risk={riskLevel}
+                  testId={SECURITY_VISUALIZATION_WIDGET_IDS.label("risk-level")}
+                />
               </div>
-              <div>
-                <div className={cn(WidgetClasses.body)}>
-                  Risk Level
-                </div>
-                <div
-                  className={`text-xl font-bold ${getRiskLevelColor(
-                    riskLevel
-                  )}`}
-                  data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.label('risk-level')}
-                  role="status"
-                  aria-label={`Risk level: ${riskLevel}`}
-                >
-                  {riskLevel}
-                </div>
-              </div>
-            </div>
-
-            <div className={cn("mb-sm")} aria-label="Security score visualization">
-              <div className={cn(WidgetClasses.body, "text-caption mb-xs")}>
-                Security Level
-              </div>
-              <div className={cn("w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5")}>
-                <div
-                  className={`h-2.5 rounded-full ${getSecurityScoreColorClass(
-                    securityScore
-                  )}`}
-                  style={{ width: `${securityScore}%` }}
-                  data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.section('security-score-bar')}
-                ></div>
-              </div>
-              <div className={cn(WidgetClasses.body, "flex justify-between text-caption mt-xs")}>
-                <div>Critical</div>
-                <div>High</div>
-                <div>Medium</div>
-                <div>Low</div>
-                <div>Minimal</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div className={cn(WidgetClasses.section)}>
-          <h3 className={cn(WidgetClasses.subheading)}>Security Components</h3>
-
-          {/* Reuse the RadarChart component - sizing is centralized in layout.css
-              via .radar-chart-container / canvas rules to prevent the chart from
-              overflowing into the Component Details section below. */}
-          <div className={cn(WidgetClasses.cardWhite, "p-md border-neutral-light dark:border-neutral-dark")}>
-            <div className="radar-chart-wrapper mx-auto">
-              <RadarChart
-                availabilityLevel={availabilityLevel}
-                integrityLevel={integrityLevel}
-                confidentialityLevel={confidentialityLevel}
-                testId={`${testId}-radar-chart`}
+              <ProgressBar
+                label="Security score"
+                value={securityScore}
+                testId={SECURITY_VISUALIZATION_WIDGET_IDS.section("security-score-bar")}
               />
+              <p className={cn(WidgetClasses.body, "mt-sm text-caption")}>
+                A higher score means stronger controls and lower business risk.
+              </p>
             </div>
-          </div>
+          </section>
+
+          <RadarChart
+            availabilityLevel={availabilityLevel}
+            integrityLevel={integrityLevel}
+            confidentialityLevel={confidentialityLevel}
+            testId={`${testId}-radar-chart`}
+          />
+
+          <section aria-labelledby="component-levels-heading">
+            <h3 id="component-levels-heading" className={WidgetClasses.subheading}>
+              Component Levels
+            </h3>
+            <div className="space-y-sm">
+              {CIA_COMPONENTS.map((component) => (
+                <CIAComponentCard
+                  key={component}
+                  component={component}
+                  badge={
+                    <SecurityLevelIndicator
+                      level={levels[component]}
+                      size="sm"
+                      testId={`${component}-level-indicator`}
+                    />
+                  }
+                  testId={SECURITY_VISUALIZATION_WIDGET_IDS.section(`${component}-component`)}
+                >
+                  <ProgressBar
+                    label={`${CIA_COMPONENT_LABELS[component]} level`}
+                    value={getSecurityLevelValue(levels[component]) * 25}
+                    valueText={levels[component]}
+                    variant={component}
+                    testId={SECURITY_VISUALIZATION_WIDGET_IDS.section(`${component}-gauge`)}
+                  />
+                </CIAComponentCard>
+              ))}
+            </div>
+          </section>
+
+          <Recommendations levels={levels} />
         </div>
-
-        <div className={cn(WidgetClasses.section)}>
-          <h3 className={cn(WidgetClasses.subheading)}>Component Details</h3>
-          <div className={cn("grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-sm")}>
-            <div
-              className={cn("p-md bg-primary-light/10 dark:bg-primary-dark/20 rounded-md")}
-              data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.section('confidentiality-component')}
-            >
-              <div className={cn("flex items-center justify-between mb-sm")}>
-                <div className="text-body-lg font-medium text-primary-dark dark:text-primary-light">
-                  Confidentiality
-                </div>
-                <SecurityLevelIndicator
-                  level={confidentialityLevel}
-                  testId="confidentiality-level-indicator"
-                />
-              </div>
-              <div className={cn("w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5")}>
-                <div
-                  className={cn("bg-primary h-1.5 rounded-full")}
-                  style={{
-                    width: `${
-                      (getSecurityLevelValue(confidentialityLevel) / 4) * 100
-                    }%`,
-                  }}
-                  data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.section('confidentiality-gauge')}
-                ></div>
-              </div>
-            </div>
-
-            <div
-              className={cn("p-md bg-green-50 dark:bg-green-900/20 rounded-lg")}
-              data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.section('integrity-component')}
-            >
-              <div className={cn("flex items-center justify-between mb-sm")}>
-                <div className="text-body-lg font-medium text-green-800 dark:text-green-300">
-                  Integrity
-                </div>
-                <SecurityLevelIndicator
-                  level={integrityLevel}
-                  testId="integrity-level-indicator"
-                />
-              </div>
-              <div className={cn("w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5")}>
-                <div
-                  className={cn("bg-green-500 h-1.5 rounded-full")}
-                  style={{
-                    width: `${
-                      (getSecurityLevelValue(integrityLevel) / 4) * 100
-                    }%`,
-                  }}
-                  data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.section('integrity-gauge')}
-                ></div>
-              </div>
-            </div>
-
-            <div
-              className={cn("p-md bg-blue-50 dark:bg-blue-900/20 rounded-lg")}
-              data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.section('availability-component')}
-            >
-              <div className={cn("flex items-center justify-between mb-sm")}>
-                <div className="text-body-lg font-medium text-blue-800 dark:text-blue-300">
-                  Availability
-                </div>
-                <SecurityLevelIndicator
-                  level={availabilityLevel}
-                  testId="availability-level-indicator"
-                />
-              </div>
-              <div className={cn("w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5")}>
-                <div
-                  className={cn("bg-blue-500 h-1.5 rounded-full")}
-                  style={{
-                    width: `${
-                      (getSecurityLevelValue(availabilityLevel) / 4) * 100
-                    }%`,
-                  }}
-                  data-testid={SECURITY_VISUALIZATION_WIDGET_IDS.section('availability-gauge')}
-                ></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {getSecurityRecommendations()}
-
-        <div className={cn("p-md bg-blue-50 dark:bg-blue-900/20 rounded-lg mt-md")}>
-          <h3 className={cn("text-body-lg font-medium mb-sm")}>
-            Security Visualization Key
-          </h3>
-          <p className={cn(WidgetClasses.body, "mb-sm")}>
-            The security score represents your overall security posture based on
-            your CIA triad levels. The risk level indicates the potential
-            business risk associated with your current security posture.
-          </p>
-          <div className={cn("grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-sm text-xs")}>
-            <div className={cn("p-xs bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300 rounded text-center")}>
-              Critical Risk
-            </div>
-            <div className={cn("p-xs bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300 rounded text-center")}>
-              High Risk
-            </div>
-            <div className={cn("p-xs bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300 rounded text-center")}>
-              Medium Risk
-            </div>
-            <div className={cn("p-xs bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 rounded text-center")}>
-              Low Risk
-            </div>
-            <div className={cn("p-xs bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 rounded text-center")}>
-              Minimal Risk
-            </div>
-          </div>
-        </div>
-      </div>
-    </WidgetContainer>
+      </WidgetContainer>
     </WidgetErrorBoundary>
   );
 };

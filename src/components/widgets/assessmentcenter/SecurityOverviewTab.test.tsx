@@ -28,10 +28,8 @@ vi.mock("../../common/StatusBadge", () => ({
 describe("SecurityOverviewTab", () => {
   const defaultProps: SecurityOverviewTabProps = {
     ...mockWidgetProps,
-    dataClassification: "Confidential",
     implementationComplexity: "Medium",
     businessMaturityLevel: "Optimizing",
-    businessMaturityDescription: "Advanced security practices",
     securityScore: 75,
     complianceScore: 80,
     testId: "security-overview",

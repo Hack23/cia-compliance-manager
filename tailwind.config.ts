@@ -18,14 +18,17 @@ import {
  * 
  * All spacing, typography, colors, border radius, and shadows are defined
  * in designTokens.ts and imported here to ensure consistency across the application.
+ *
+ * Tailwind v4 does NOT discover this file automatically: it is loaded by the
+ * `@config` directive in src/index.css. Without that directive every token
+ * utility (`p-md`, `text-body`, `bg-info-light`, ...) silently generates no CSS.
+ * Content detection and the `dark` variant are configured in src/index.css.
  */
 const config: Config = {
-  content: ['./src/**/*.{js,jsx,ts,tsx}', './public/index.html'],
-  darkMode: 'class',
+  content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       // Spacing scale imported from designTokens.ts
-      // Primarily aligned to an 8px grid, with optimized values to reduce widget empty space
       spacing: {
         xs: SPACING.xs,
         sm: SPACING.sm,
@@ -54,7 +57,7 @@ const config: Config = {
         bold: FONT_WEIGHTS.bold,
       },
       // Semantic colors
-      // Imported from designTokens.ts - uses purple for primary to restore v1.0.6 appearance
+      // Imported from designTokens.ts
       colors: {
         primary: {
           light: SEMANTIC_COLORS.primary.light,
@@ -88,7 +91,7 @@ const config: Config = {
         },
       },
       // Border radius
-      // Imported from designTokens.ts - optimized to restore rounded appearance from v1.0.6
+      // Imported from designTokens.ts
       borderRadius: {
         none: BORDER_RADIUS.none,
         sm: BORDER_RADIUS.sm,
@@ -123,11 +126,6 @@ const config: Config = {
         sharp: EASING.sharp,
       },
     },
-  },
-  // Enable v3 compatibility mode
-  future: {
-    respectDefaultRingColorOpacity: false,
-    disableColorOpacityUtilitiesByDefault: false,
   },
   plugins: [],
 };

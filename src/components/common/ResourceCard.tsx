@@ -1,165 +1,139 @@
 import React from "react";
-import { SecurityResource } from "../../types/securityResources";
+import type { CIAComponent } from "../../types/cia";
+import type { SecurityResource } from "../../types/securityResources";
+import { CIA_COMPONENTS, getCIAColors } from "../../utils/ciaColorUtils";
+import { formatDataLabel } from "../../utils/formatUtils";
+import { cn } from "../../utils/tailwindClassHelpers";
 
-interface ResourceCardProps {
+/** Props for the {@link ResourceCard} component. */
+export interface ResourceCardProps {
+  /** Resource to link to */
   resource: SecurityResource;
-  onClick?: (resource: SecurityResource) => void;
+  /** Additional CSS classes */
   className?: string;
+  /** Test ID for automated testing */
   testId?: string;
 }
 
-const truncateText = (text: string | undefined, maxLength: number): string => {
-  if (!text) return "";
-  return text.length > maxLength ? `${text.substring(0, maxLength)}...` : text;
+const MAX_TAGS = 3;
+
+const COMPONENT_BORDERS: Record<CIAComponent, string> = {
+  confidentiality: "border-l-purple-500 dark:border-l-purple-400",
+  integrity: "border-l-green-500 dark:border-l-green-400",
+  availability: "border-l-blue-500 dark:border-l-blue-400",
 };
 
+const NEUTRAL_BADGE =
+  "bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200";
+
 /**
- * CIA component → accent color classes (purple = confidentiality,
- * green = integrity, blue = availability, gray = general).
- * Aligns with the CIA color coding used across the rest of the app.
+ * The CIA component a resource covers. Some data sets store it in `type`.
  */
-const getComponentAccent = (
-  component: SecurityResource["component"]
-): {
+function getResourceComponent({
+  component,
+  type,
+}: SecurityResource): CIAComponent | undefined {
+  return CIA_COMPONENTS.find((item) => item === component || item === type);
+}
+
+/**
+ * Accent classes: the component's color, or gray for general resources.
+ */
+function getAccent(component: CIAComponent | undefined): {
   border: string;
   badge: string;
-} => {
-  switch (component) {
-    case "confidentiality":
-      return {
-        border: "border-l-4 border-l-purple-500 dark:border-l-purple-400",
-        badge:
-          "bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-200",
-      };
-    case "integrity":
-      return {
-        border: "border-l-4 border-l-green-500 dark:border-l-green-400",
-        badge:
-          "bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-200",
-      };
-    case "availability":
-      return {
-        border: "border-l-4 border-l-blue-500 dark:border-l-blue-400",
-        badge:
-          "bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200",
-      };
-    default:
-      return {
-        border: "border-l-4 border-l-gray-300 dark:border-l-gray-600",
-        badge:
-          "bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200",
-      };
+} {
+  if (component) {
+    return {
+      border: COMPONENT_BORDERS[component],
+      badge: getCIAColors(component).badge,
+    };
   }
-};
+  return {
+    border: "border-l-gray-300 dark:border-l-gray-600",
+    badge: NEUTRAL_BADGE,
+  };
+}
 
 /**
- * Compact, color-coded resource card.
+ * Link to an external security resource, opened in a new tab.
  *
- * Densely packed dashboards forced us to constrain card content:
- * - Title is clamped to 2 lines (no horizontal overflow on long titles).
- * - Type badge is constrained in width and clipped with ellipsis.
- * - Description is truncated to ≤100 chars (preserved for existing test).
- * - Tags are limited to 3 visible tags with a "+N" indicator for the rest.
- * - A left accent border encodes the CIA component (purple / green / blue).
+ * A left accent encodes the CIA component. Text wraps instead of being cut
+ * short, and only the first three tags are shown.
  */
 const ResourceCard: React.FC<ResourceCardProps> = ({
   resource,
-  onClick,
   className = "",
-  testId,
+  testId = "resource-item",
 }) => {
-  const handleClick = () => {
-    if (onClick) {
-      onClick(resource);
-    } else {
-      window.open(resource.url, "_blank", "noopener,noreferrer");
-    }
-  };
-
-  const accent = getComponentAccent(resource.component);
-  const visibleTags = (resource.tags ?? []).slice(0, 3);
-  const hiddenTagCount = Math.max(0, (resource.tags?.length ?? 0) - visibleTags.length);
+  const component = getResourceComponent(resource);
+  const accent = getAccent(component);
+  const tags = resource.tags ?? [];
+  const facts = [
+    ["Component", resource.component],
+    ["Source", resource.source],
+    ["Level", resource.level],
+  ].filter(([, value]) => Boolean(value));
 
   return (
-    <div
-      className={`bg-white dark:bg-gray-800 rounded-md shadow-sm p-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark ${accent.border} ${className}`}
-      onClick={handleClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === " ") {
-          e.preventDefault();
-        } else if (e.key === "Enter") {
-          handleClick();
-        }
-      }}
-      onKeyUp={(e) => {
-        if (e.key === " " && !e.repeat) {
-          handleClick();
-        }
-      }}
-      data-testid={testId || "resource-item"}
+    <a
+      href={resource.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(
+        "block w-full min-w-0 rounded-md border border-l-4 p-md transition-shadow hover:shadow-md",
+        accent.border,
+        className
+      )}
+      data-testid={testId}
     >
-      <div className="flex justify-between items-start gap-sm mb-xs">
-        <h3
-          className="line-clamp-2 text-body font-semibold text-gray-800 dark:text-gray-100 leading-snug min-w-0 flex-1"
-          title={resource.title}
-        >
-          {resource.title}
-        </h3>
-        <span
-          className={`text-[10px] font-medium px-1.5 py-0.5 rounded shrink-0 max-w-[7rem] truncate ${accent.badge}`}
-          title={resource.type || "General"}
-        >
-          {resource.type || "General"}
+      <span className="flex items-start justify-between gap-sm">
+        <span className="min-w-0 text-body font-semibold text-gray-900 dark:text-gray-100">
+          <span>{resource.title}</span>
+          <span aria-hidden="true"> ↗</span>{" "}
+          <span className="sr-only">(opens in a new tab)</span>
         </span>
-      </div>
+        <span
+          className={cn(
+            "shrink-0 rounded-sm px-sm text-caption font-medium",
+            accent.badge
+          )}
+        >
+          {formatDataLabel(resource.type || "General")}
+        </span>
+      </span>
 
-      <p
-        className="line-clamp-2 text-xs text-gray-600 dark:text-gray-300 mb-xs leading-snug"
-      >
-        {truncateText(resource.description || "", 100)}
-      </p>
-
-      {(resource.component || resource.source || resource.level) && (
-        <div className="flex flex-wrap gap-x-sm gap-y-xs text-[10px] text-gray-500 dark:text-gray-400 mb-xs">
-          {resource.component && (
-            <span className="truncate max-w-[10rem]" title={`Component: ${resource.component}`}>
-              Component: {resource.component}
-            </span>
-          )}
-          {resource.source && (
-            <span className="truncate max-w-[10rem]" title={`Source: ${resource.source}`}>
-              Source: {resource.source}
-            </span>
-          )}
-          {resource.level && (
-            <span className="truncate max-w-[8rem]" title={`Level: ${resource.level}`}>
-              Level: {resource.level}
-            </span>
-          )}
-        </div>
+      {resource.description && (
+        <span className="mt-xs block text-body text-gray-700 dark:text-gray-300">
+          {resource.description}
+        </span>
       )}
 
-      {visibleTags.length > 0 && (
-        <div className="flex flex-wrap gap-xs">
-          {visibleTags.map((tag, index) => (
-            <span
-              key={index}
-              className="text-[10px] bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded max-w-[8rem] truncate"
-              title={tag}
-            >
-              {tag}
+      {facts.length > 0 && (
+        <span className="mt-sm flex flex-wrap gap-x-md gap-y-xs text-caption text-gray-600 dark:text-gray-400">
+          {facts.map(([label, value]) => (
+            <span key={label}>
+              {label}: {value}
             </span>
           ))}
-          {hiddenTagCount > 0 && (
-            <span className="text-[10px] text-gray-500 dark:text-gray-400 px-1 py-0.5">
-              +{hiddenTagCount}
+        </span>
+      )}
+
+      {tags.length > 0 && (
+        <span className="mt-sm flex flex-wrap gap-xs text-caption">
+          {tags.slice(0, MAX_TAGS).map((tag) => (
+            <span key={tag} className={cn("rounded-sm px-sm", NEUTRAL_BADGE)}>
+              {tag.replace(/_/g, " ")}
+            </span>
+          ))}
+          {tags.length > MAX_TAGS && (
+            <span className="text-gray-600 dark:text-gray-400">
+              +{tags.length - MAX_TAGS}
             </span>
           )}
-        </div>
+        </span>
       )}
-    </div>
+    </a>
   );
 };
 

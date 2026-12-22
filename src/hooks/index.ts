@@ -56,3 +56,4 @@ export type { UseTabsOptions, UseTabsReturn } from "../types/tabs";
 // Error Handling Hooks
 export { useWidgetError } from "./useWidgetError";
 export type { WidgetErrorState } from "./useWidgetError";
+export { useWideWidget } from "./useWideWidget";

@@ -8,29 +8,27 @@
  */
 
 /**
- * Spacing scale based on a flexible grid system with optimizations
- * Use these values for padding, margin, and gap properties
- * 
- * NOTE: These values have been optimized to reduce widget empty space
- * and provide more compact layouts while maintaining visual hierarchy.
- * 
- * ⚠️ EXCEPTION: `sm: 6px` breaks the strict 4px/8px grid system but was
- * intentionally optimized to fix 50% blank space issues in widgets.
- * This value matches the current tailwind.config.ts and preserves
- * the optimized UI appearance from v1.0.6+.
+ * Spacing scale on a 4px baseline grid.
+ *
+ * Use these values for padding, margin, and gap properties. Tailwind exposes
+ * them as `p-md`, `gap-sm`, `mb-lg`, etc. (see tailwind.config.ts).
+ *
+ * NOTE: Tailwind v4 also resolves sizing utilities against this scale, so
+ * `max-w-md` or `w-lg` would become 12px/16px. Use numeric or arbitrary
+ * values (e.g. `max-w-112`) for widths.
  */
 export const SPACING = {
   /** 4px - Extra small spacing for tight layouts */
   xs: '4px',
-  /** 6px - Small spacing for compact elements (optimized from 8px) */
-  sm: '6px',
-  /** 8px - Medium spacing (optimized from 16px for more compact layouts) */
-  md: '8px',
-  /** 16px - Large spacing for section separation (optimized from 24px) */
+  /** 8px - Small spacing for compact elements and card gaps */
+  sm: '8px',
+  /** 12px - Medium spacing, default card padding */
+  md: '12px',
+  /** 16px - Large spacing for section separation and widget padding */
   lg: '16px',
-  /** 24px - Extra large spacing for major sections (optimized from 32px) */
+  /** 24px - Extra large spacing for major sections */
   xl: '24px',
-  /** 40px - XXL spacing for page-level separation (optimized from 48px) */
+  /** 40px - XXL spacing for page-level separation */
   xxl: '40px',
 } as const;
 
@@ -77,65 +75,72 @@ export const LINE_HEIGHTS = {
 /**
  * Semantic color system
  * These colors should be used based on meaning, not appearance
+ *
+ * Usage contract (enforced by designTokens.test.ts, WCAG 2.1 AA 4.5:1):
+ * - `dark`  is readable as text on light surfaces
+ * - `light` is readable as text on dark surfaces
+ * - `main`  is a solid fill; white text is readable on every `main` except
+ *   `warning`, which takes dark text
  * 
- * NOTE: Primary color uses purple to restore v1.0.6 appearance.
- * This provides better visual distinction from info/blue colors.
+ * NOTE: Purple is reserved for the confidentiality component (see
+ * ciaColorUtils.ts), so it is not used for general actions.
  */
 export const SEMANTIC_COLORS = {
-  /** Primary brand color for main actions and emphasis (purple for brand identity) */
+  /** Primary color for main actions and emphasis */
   primary: {
-    light: '#c084fc', // purple-400
-    main: '#9333ea',  // purple-600
-    dark: '#7e22ce',  // purple-700
+    light: '#93c5fd', // blue-300
+    main: '#2563eb',  // blue-600
+    dark: '#1d4ed8',  // blue-700
   },
   /** Success states, positive actions, completed items */
   success: {
-    light: '#4caf50',
-    main: '#27ae60',
-    dark: '#1e8449',
+    light: '#4ade80',
+    main: '#15803d',
+    dark: '#166534',
   },
   /** Warning states, caution, pending items */
   warning: {
-    light: '#feca57',
-    main: '#f1c40f',
-    dark: '#f39c12',
+    light: '#fcd34d',
+    main: '#f59e0b',
+    dark: '#92400e',
   },
   /** Error states, critical issues, destructive actions */
   error: {
-    light: '#ff6b6b',
-    main: '#e74c3c',
-    dark: '#c0392b',
+    light: '#f87171',
+    main: '#dc2626',
+    dark: '#b91c1c',
   },
   /** Informational states, neutral emphasis (blue colors) */
   info: {
     light: '#60a5fa', // blue-400
-    main: '#3b82f6',  // blue-500
-    dark: '#2563eb',  // blue-600
+    main: '#2563eb',  // blue-600
+    dark: '#1d4ed8',  // blue-700
   },
   /** Neutral/secondary elements */
   neutral: {
-    light: '#b8b8cc',
-    main: '#95a5a6',
-    dark: '#7f8c8d',
+    light: '#cbd5e1',
+    main: '#64748b',
+    dark: '#475569',
   },
 } as const;
 
 /**
- * Border radius values for consistent rounded corners
- * 
- * NOTE: Values optimized to restore rounded appearance from v1.0.6
+ * Border radius values for consistent rounded corners.
+ *
+ * Nested surfaces step down one size (widget `lg` > card `md` > badge `sm`)
+ * so inner corners stay concentric with outer ones.
  */
 export const BORDER_RADIUS = {
   /** 0 - No rounding (sharp corners) */
   none: '0',
   /** 4px - Small rounding for buttons and badges */
   sm: '4px',
-  /** 12px - Medium rounding (optimized from 8px for more rounded appearance) */
-  md: '12px',
-  /** 16px - Large rounding for prominent elements (optimized from 12px) */
-  lg: '16px',
-  /** 20px - Extra large rounding (optimized from 16px) */
-  xl: '20px',
+  /** 8px - Medium rounding for cards inside widgets */
+  md: '8px',
+  /** 12px - Large rounding for widget containers and dialogs */
+  lg: '12px',
+  /** 16px - Extra large rounding */
+  xl: '16px',
   /** Full circle/pill shape */
   full: '9999px',
 } as const;
@@ -201,26 +206,24 @@ export const Z_INDEX = {
 
 /**
  * Widget-specific design tokens
- * 
- * NOTE: Values optimized for compact layout while maintaining readability
  */
 export const WIDGET_DESIGN = {
-  /** Standard padding for widget containers (optimized to 16px from 24px) */
-  padding: '16px', // SPACING.lg value
+  /** Standard padding for widget containers */
+  padding: SPACING.lg,
   /** Border radius for widget containers */
-  borderRadius: '12px', // BORDER_RADIUS.md value
+  borderRadius: BORDER_RADIUS.lg,
   /** Shadow for widget containers */
-  shadow: '0 2px 8px 0 rgba(0, 0, 0, 0.1)', // SHADOWS.md value
+  shadow: SHADOWS.sm,
   /** Gap between widget sections */
-  sectionGap: '8px', // SPACING.md value (optimized from 16px)
+  sectionGap: SPACING.lg,
   /** Header height */
   headerHeight: '48px',
   /** Header padding */
-  headerPadding: '8px', // SPACING.md value (optimized from 16px)
+  headerPadding: SPACING.md,
   /** Content padding */
-  contentPadding: '8px', // SPACING.md value (optimized from 16px)
+  contentPadding: SPACING.lg,
   /** Footer padding */
-  footerPadding: '8px', // SPACING.md value (optimized from 16px)
+  footerPadding: SPACING.md,
 } as const;
 
 /**

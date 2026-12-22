@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useId } from 'react';
+import { cn } from '../../utils/tailwindClassHelpers';
 
 export interface WidgetContainerProps {
   title: string;
@@ -14,6 +15,13 @@ export interface WidgetContainerProps {
 }
 
 /**
+ * Build a state-specific test ID, e.g. `widget-container-error-my-widget`.
+ */
+function buildTestId(prefix: string, testId?: string): string {
+  return testId ? `${prefix}-${testId}` : prefix;
+}
+
+/**
  * Container component for dashboard widgets
  * 
  * ## Business Perspective
@@ -21,6 +29,11 @@ export interface WidgetContainerProps {
  * This component provides a consistent presentation for all security dashboard
  * widgets, with standardized loading, error states, and styling. Consistency
  * in presentation helps users navigate security information more effectively. 🎨
+ *
+ * ## Accessibility
+ *
+ * Each widget is a landmark region named by its own `h2` title. The body is
+ * focusable so keyboard users can scroll it when its content overflows.
  */
 const WidgetContainer: React.FC<WidgetContainerProps> = ({
   title,
@@ -34,56 +47,77 @@ const WidgetContainer: React.FC<WidgetContainerProps> = ({
   icon,
   actions
 }) => {
+  const titleId = useId();
   const isLoadingState = isLoading || loading;
-  
-  const containerTestId = error 
-    ? `widget-container-error${testId ? `-${testId}` : ''}` 
-    : isLoadingState 
-      ? `widget-container-loading-container${testId ? `-${testId}` : ''}` 
-      : `widget-container${testId ? `-${testId}` : ''}`;
-  
-  const spinnerTestId = `widget-spinner${testId ? `-${testId}` : ''}`;
-  const errorTestId = `test-widget-error${testId ? `-${testId}` : ''}`;
+  const errorMessage = error instanceof Error ? error.message : error;
 
-  let errorMessage: string | null = null;
-  if (error !== null) {
-    errorMessage = error instanceof Error ? error.message : String(error);
+  let containerTestId = buildTestId('widget-container', testId);
+  if (error) {
+    containerTestId = buildTestId('widget-container-error', testId);
+  } else if (isLoadingState) {
+    containerTestId = buildTestId('widget-container-loading-container', testId);
   }
 
-  if (errorMessage) {
-    return (
-      <div className={`widget-container widget-error border border-error rounded-md shadow-md ${className}`} data-testid={containerTestId}>
-        <div className="widget-header bg-error-light/10 dark:bg-error-dark/20 px-md py-md sm:px-lg sm:py-lg border-b border-error-light dark:border-error-dark rounded-t-md">
-          <h3 className="text-body-lg sm:text-heading font-semibold text-error-dark dark:text-error-light flex items-center">
-            <span className="mr-sm">⚠️</span>
-            {title}
-          </h3>
-        </div>
-        <div className="widget-body p-md sm:p-lg bg-white dark:bg-gray-900 rounded-b-md">
-          <div className="text-error dark:text-error-light" data-testid={errorTestId}>
+  const renderBody = (): React.ReactNode => {
+    if (errorMessage) {
+      return (
+        <div role="alert">
+          <p
+            className="text-error-dark dark:text-error-light"
+            data-testid={buildTestId('test-widget-error', testId)}
+          >
             {errorMessage}
-          </div>
+          </p>
           {errorContent && <div className="mt-sm">{errorContent}</div>}
         </div>
-      </div>
-    );
-  }
+      );
+    }
+
+    if (isLoadingState) {
+      return (
+        <div role="status" className="flex min-h-32 items-center justify-center">
+          <div
+            className="animate-spin rounded-full h-8 w-8 border-2 border-gray-200 dark:border-gray-700 border-t-primary dark:border-t-primary-light"
+            data-testid={buildTestId('widget-spinner', testId)}
+          />
+          <span className="sr-only">Loading</span>
+        </div>
+      );
+    }
+
+    return children;
+  };
 
   return (
-    <div className={`widget-container border border-neutral-light dark:border-neutral-dark rounded-md shadow-md ${className}`} data-testid={containerTestId}>
-      <div className="widget-header bg-neutral-light/10 dark:bg-neutral-dark/20 px-md py-md sm:px-lg sm:py-lg border-b border-neutral-light dark:border-neutral-dark rounded-t-md flex justify-between items-center">
-        <h3 className="text-body-lg sm:text-heading font-semibold text-gray-800 dark:text-gray-200 flex items-center">
-          {icon && <span className="mr-sm">{icon}</span>}
+    <div
+      role="region"
+      aria-labelledby={titleId}
+      aria-busy={isLoadingState && !errorMessage ? true : undefined}
+      className={cn('widget-container', errorMessage && 'widget-error border-error', className)}
+      data-testid={containerTestId}
+    >
+      <div className="widget-header">
+        <h2
+          id={titleId}
+          className="flex min-w-0 items-center gap-sm text-body-lg font-semibold text-gray-900 dark:text-gray-100"
+        >
+          {errorMessage ? (
+            <span aria-hidden="true">⚠️</span>
+          ) : (
+            icon && <span aria-hidden="true">{icon}</span>
+          )}
           {title}
-        </h3>
-        {actions && <div className="widget-actions">{actions}</div>}
+        </h2>
+        {actions && <div className="widget-actions shrink-0">{actions}</div>}
       </div>
-      <div className={`widget-body p-sm sm:p-md bg-white dark:bg-gray-900 rounded-b-md ${isLoadingState ? 'flex items-center justify-center min-h-[60px]' : ''}`}>
-        {isLoadingState ? (
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" data-testid={spinnerTestId} />
-        ) : (
-          children
-        )}
+      {/* tabIndex makes the scroll area reachable by keyboard (WCAG 2.1.1). */}
+      <div
+        className="widget-body"
+        tabIndex={0}
+        role="group"
+        aria-label={`${title} content`}
+      >
+        {renderBody()}
       </div>
     </div>
   );

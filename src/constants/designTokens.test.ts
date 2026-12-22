@@ -23,11 +23,11 @@ describe('Design Tokens', () => {
   describe('SPACING', () => {
     it('should define all spacing values', () => {
       expect(SPACING.xs).toBe('4px');
-      expect(SPACING.sm).toBe('6px'); // Updated to match optimized value
-      expect(SPACING.md).toBe('8px'); // Updated to match optimized value
-      expect(SPACING.lg).toBe('16px'); // Updated to match optimized value
-      expect(SPACING.xl).toBe('24px'); // Updated to match optimized value
-      expect(SPACING.xxl).toBe('40px'); // Updated to match optimized value
+      expect(SPACING.sm).toBe('8px');
+      expect(SPACING.md).toBe('12px');
+      expect(SPACING.lg).toBe('16px');
+      expect(SPACING.xl).toBe('24px');
+      expect(SPACING.xxl).toBe('40px');
     });
 
     it('should follow a consistent grid system', () => {
@@ -117,13 +117,34 @@ describe('Design Tokens', () => {
     });
   });
 
+  describe('color contrast contract (WCAG 2.1 AA)', () => {
+    const luminance = (hex: string): number => {
+      const [r, g, b] = [1, 3, 5].map((i) => {
+        const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrast = (a: string, b: string): number => {
+      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+
+    it.each(Object.entries(SEMANTIC_COLORS))('%s is readable in both themes', (name, color) => {
+      expect(contrast(color.dark, '#ffffff')).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(color.light, '#111827')).toBeGreaterThanOrEqual(4.5);
+      const textOnMain = name === 'warning' ? '#1f2937' : '#ffffff';
+      expect(contrast(color.main, textOnMain)).toBeGreaterThanOrEqual(4.5);
+    });
+  });
+
   describe('BORDER_RADIUS', () => {
     it('should define all border radius values', () => {
       expect(BORDER_RADIUS.none).toBe('0');
       expect(BORDER_RADIUS.sm).toBe('4px');
-      expect(BORDER_RADIUS.md).toBe('12px'); // Updated to match optimized value
-      expect(BORDER_RADIUS.lg).toBe('16px'); // Updated to match optimized value
-      expect(BORDER_RADIUS.xl).toBe('20px'); // Updated to match optimized value
+      expect(BORDER_RADIUS.md).toBe('8px');
+      expect(BORDER_RADIUS.lg).toBe('12px');
+      expect(BORDER_RADIUS.xl).toBe('16px');
       expect(BORDER_RADIUS.full).toBe('9999px');
     });
   });
@@ -211,15 +232,15 @@ describe('Design Tokens', () => {
   describe('WIDGET_DESIGN', () => {
     it('should define widget-specific tokens', () => {
       expect(WIDGET_DESIGN.padding).toBe(SPACING.lg);
-      expect(WIDGET_DESIGN.borderRadius).toBe(BORDER_RADIUS.md);
-      expect(WIDGET_DESIGN.shadow).toBe(SHADOWS.md);
-      expect(WIDGET_DESIGN.sectionGap).toBe(SPACING.md);
+      expect(WIDGET_DESIGN.borderRadius).toBe(BORDER_RADIUS.lg);
+      expect(WIDGET_DESIGN.shadow).toBe(SHADOWS.sm);
+      expect(WIDGET_DESIGN.sectionGap).toBe(SPACING.lg);
     });
 
     it('should have consistent measurements', () => {
       expect(WIDGET_DESIGN.headerHeight).toMatch(/px$/);
       expect(WIDGET_DESIGN.headerPadding).toBe(SPACING.md);
-      expect(WIDGET_DESIGN.contentPadding).toBe(SPACING.md);
+      expect(WIDGET_DESIGN.contentPadding).toBe(SPACING.lg);
       expect(WIDGET_DESIGN.footerPadding).toBe(SPACING.md);
     });
   });
@@ -251,11 +272,11 @@ describe('Design Tokens', () => {
     describe('getSpacing', () => {
       it('should return correct spacing value', () => {
         expect(getSpacing('xs')).toBe('4px');
-        expect(getSpacing('sm')).toBe('6px'); // Updated to match optimized value
-        expect(getSpacing('md')).toBe('8px'); // Updated to match optimized value
-        expect(getSpacing('lg')).toBe('16px'); // Updated to match optimized value
-        expect(getSpacing('xl')).toBe('24px'); // Updated to match optimized value
-        expect(getSpacing('xxl')).toBe('40px'); // Updated to match optimized value
+        expect(getSpacing('sm')).toBe('8px');
+        expect(getSpacing('md')).toBe('12px');
+        expect(getSpacing('lg')).toBe('16px');
+        expect(getSpacing('xl')).toBe('24px');
+        expect(getSpacing('xxl')).toBe('40px');
       });
     });
 
@@ -270,16 +291,16 @@ describe('Design Tokens', () => {
 
     describe('getSemanticColor', () => {
       it('should return correct color with default variant', () => {
-        expect(getSemanticColor('primary')).toBe('#9333ea'); // Updated to purple
-        expect(getSemanticColor('success')).toBe('#27ae60');
-        expect(getSemanticColor('warning')).toBe('#f1c40f');
-        expect(getSemanticColor('error')).toBe('#e74c3c');
+        expect(getSemanticColor('primary')).toBe('#2563eb');
+        expect(getSemanticColor('success')).toBe('#15803d');
+        expect(getSemanticColor('warning')).toBe('#f59e0b');
+        expect(getSemanticColor('error')).toBe('#dc2626');
       });
 
       it('should return correct color with specified variant', () => {
-        expect(getSemanticColor('primary', 'light')).toBe('#c084fc'); // Updated to purple
-        expect(getSemanticColor('primary', 'main')).toBe('#9333ea'); // Updated to purple
-        expect(getSemanticColor('primary', 'dark')).toBe('#7e22ce'); // Updated to purple
+        expect(getSemanticColor('primary', 'light')).toBe('#93c5fd');
+        expect(getSemanticColor('primary', 'main')).toBe('#2563eb');
+        expect(getSemanticColor('primary', 'dark')).toBe('#1d4ed8');
       });
     });
 
@@ -296,8 +317,8 @@ describe('Design Tokens', () => {
       it('should return correct border radius value', () => {
         expect(getBorderRadius('none')).toBe('0');
         expect(getBorderRadius('sm')).toBe('4px');
-        expect(getBorderRadius('md')).toBe('12px'); // Updated to match optimized value
-        expect(getBorderRadius('lg')).toBe('16px'); // Updated to match optimized value
+        expect(getBorderRadius('md')).toBe('8px');
+        expect(getBorderRadius('lg')).toBe('12px');
         expect(getBorderRadius('full')).toBe('9999px');
       });
     });
@@ -306,13 +327,13 @@ describe('Design Tokens', () => {
   describe('Type Safety', () => {
     it('should export correct types', () => {
       // TypeScript will catch any type errors at compile time
-      const spacing: typeof SPACING.md = '8px'; // Updated to match optimized value
+      const spacing: typeof SPACING.md = '12px';
       const typography: typeof TYPOGRAPHY.body = '0.875rem';
-      const color: typeof SEMANTIC_COLORS.primary.main = '#9333ea'; // Updated to match purple primary
+      const color: typeof SEMANTIC_COLORS.primary.main = '#2563eb';
       
-      expect(spacing).toBe('8px');
+      expect(spacing).toBe('12px');
       expect(typography).toBe('0.875rem');
-      expect(color).toBe('#9333ea');
+      expect(color).toBe('#2563eb');
     });
   });
 

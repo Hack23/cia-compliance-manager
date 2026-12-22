@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
-import { createEvent, fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
 import ResourceCard from "./ResourceCard";
 import { SecurityResource } from "../../types/securityResources";
 
@@ -130,103 +130,23 @@ describe("ResourceCard Component", () => {
 
     const card = screen.getByTestId(testId);
     expect(card).toHaveClass(borderClass);
-    expect(card.querySelector("span[title]")).toHaveClass(badgeClass);
+    expect(screen.getByText("Guide")).toHaveClass(badgeClass);
   });
 
-  it("opens URL in new tab when clicked without custom onClick", () => {
-    const windowOpenSpy = vi.spyOn(window, "open").mockImplementation(() => null);
+  it("links to the resource in a new tab", () => {
     render(<ResourceCard resource={mockResource} />);
 
-    const card = screen.getByTestId("resource-item");
-    fireEvent.click(card);
-
-    expect(windowOpenSpy).toHaveBeenCalledWith(
-      mockResource.url,
-      "_blank",
-      "noopener,noreferrer"
-    );
-
-    windowOpenSpy.mockRestore();
+    const link = screen.getByRole("link", { name: /Test Resource.*opens in a new tab/i });
+    expect(link).toHaveAttribute("href", mockResource.url);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
 
-  it("calls custom onClick handler when provided", () => {
-    const mockOnClick = vi.fn();
-    render(<ResourceCard resource={mockResource} onClick={mockOnClick} />);
+  it("shows long descriptions in full", () => {
+    const description = "a".repeat(150);
+    render(<ResourceCard resource={{ ...mockResource, description }} />);
 
-    const card = screen.getByTestId("resource-item");
-    fireEvent.click(card);
-
-    expect(mockOnClick).toHaveBeenCalledWith(mockResource);
-  });
-
-  it("handles keyboard Enter key", () => {
-    const mockOnClick = vi.fn();
-    render(<ResourceCard resource={mockResource} onClick={mockOnClick} />);
-
-    const card = screen.getByTestId("resource-item");
-    fireEvent.keyDown(card, { key: "Enter" });
-
-    expect(mockOnClick).toHaveBeenCalledWith(mockResource);
-  });
-
-  it("prevents page scrolling on keyboard Space keydown", () => {
-    const mockOnClick = vi.fn();
-    render(<ResourceCard resource={mockResource} onClick={mockOnClick} />);
-
-    const card = screen.getByTestId("resource-item");
-    const spaceEvent = createEvent.keyDown(card, { key: " " });
-    const preventDefault = vi.spyOn(spaceEvent, "preventDefault");
-
-    fireEvent(card, spaceEvent);
-
-    expect(mockOnClick).not.toHaveBeenCalled();
-    expect(preventDefault).toHaveBeenCalled();
-  });
-
-  it("handles keyboard Space keyup once", () => {
-    const mockOnClick = vi.fn();
-    render(<ResourceCard resource={mockResource} onClick={mockOnClick} />);
-
-    const card = screen.getByTestId("resource-item");
-    fireEvent.keyUp(card, { key: " " });
-
-    expect(mockOnClick).toHaveBeenCalledOnce();
-    expect(mockOnClick).toHaveBeenCalledWith(mockResource);
-  });
-
-  it("ignores repeated keyboard Space keyup events", () => {
-    const mockOnClick = vi.fn();
-    render(<ResourceCard resource={mockResource} onClick={mockOnClick} />);
-
-    const card = screen.getByTestId("resource-item");
-    fireEvent.keyUp(card, { key: " ", repeat: true });
-
-    expect(mockOnClick).not.toHaveBeenCalled();
-  });
-
-  it("does not trigger action on other keyboard keys", () => {
-    const mockOnClick = vi.fn();
-    render(<ResourceCard resource={mockResource} onClick={mockOnClick} />);
-
-    const card = screen.getByTestId("resource-item");
-    fireEvent.keyDown(card, { key: "a" });
-
-    expect(mockOnClick).not.toHaveBeenCalled();
-  });
-
-  it("truncates long descriptions", () => {
-    const longDescription = "a".repeat(150);
-    const resourceWithLongDesc: SecurityResource = {
-      ...mockResource,
-      description: longDescription,
-    };
-
-    render(<ResourceCard resource={resourceWithLongDesc} />);
-
-    // Check that the description was truncated by looking for the ellipsis
-    const descriptionElement = screen.getByText(/\.\.\.$/);
-    expect(descriptionElement).toBeInTheDocument();
-    expect(descriptionElement.textContent?.length).toBeLessThanOrEqual(103); // 100 chars + "..."
+    expect(screen.getByText(description)).toBeInTheDocument();
   });
 
   it("applies custom className", () => {
@@ -330,11 +250,14 @@ describe("ResourceCard Component", () => {
     expect(screen.getByTestId("resource-item")).toBeInTheDocument();
   });
 
-  it("has proper accessibility attributes", () => {
-    render(<ResourceCard resource={mockResource} />);
+  it("reads the component from type and formats data keys", () => {
+    render(
+      <ResourceCard
+        resource={{ ...mockResource, component: undefined, type: "integrity", tags: ["data_protection"] }}
+      />
+    );
 
-    const card = screen.getByTestId("resource-item");
-    expect(card).toHaveAttribute("role", "button");
-    expect(card).toHaveAttribute("tabIndex", "0");
+    expect(screen.getByText("Integrity")).toHaveClass("bg-green-100");
+    expect(screen.getByText("data protection")).toBeInTheDocument();
   });
 });

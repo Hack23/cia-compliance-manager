@@ -734,13 +734,10 @@ Cypress.Commands.add('testResponsiveLayout', (viewports: string[]) => {
 Cypress.Commands.add('checkA11y', () => {
   cy.log('Checking basic accessibility');
   
-  // Check for basic ARIA attributes on buttons
-  cy.get('[role="button"]').each($btn => {
-    cy.wrap($btn).then(() => {
-      // Buttons should have accessible names
-      const hasName = $btn.attr('aria-label') || $btn.text().trim().length > 0;
-      expect(hasName, 'Button should have accessible name').to.be.true;
-    });
+  // Every button, native or ARIA, should have an accessible name
+  cy.get('button, [role="button"]').each($btn => {
+    const name = $btn.attr('aria-label')?.trim() || $btn.text().trim();
+    expect(name, 'Button accessible name').to.not.equal('');
   });
   
   // Check tabs have proper ARIA
@@ -759,6 +756,23 @@ Cypress.Commands.add('checkA11y', () => {
   });
   
   cy.log('✅ Basic accessibility checks passed');
+});
+
+/**
+ * Verify a widget is a landmark region named by its own visible heading
+ *
+ * @param rootSelector - Selector for the widget's root element
+ */
+Cypress.Commands.add('verifyLabelledRegion', (rootSelector: string) => {
+  cy.get(rootSelector)
+    .should('have.attr', 'role', 'region')
+    .then($root => {
+      const labelId = $root.attr('aria-labelledby') ?? '';
+      const label = $root[0].ownerDocument.getElementById(labelId);
+
+      expect(label, 'Element referenced by aria-labelledby').to.not.equal(null);
+      expect(label?.textContent?.trim(), 'Region accessible name').to.not.equal('');
+    });
 });
 
 /**
@@ -824,6 +838,12 @@ declare global {
        * Check basic accessibility (placeholder for cypress-axe)
        */
       checkA11y(): Chainable<void>;
+
+      /**
+       * Verify a widget is a landmark region named by its own heading
+       * @param rootSelector Selector for the widget's root element
+       */
+      verifyLabelledRegion(rootSelector: string): Chainable<void>;
       
       /**
        * Verify widget contains expected content

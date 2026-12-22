@@ -413,7 +413,7 @@ export function getRecommendedSecurityLevels(
  * getSecurityLevelPercentage('Very High')   // "100%"
  * 
  * // Use in UI components
- * <ProgressBar value={getSecurityLevelPercentage(level)} />
+ * <div style={{ width: getSecurityLevelPercentage(level) }} />
  * ```
  */
 export function getSecurityLevelPercentage(

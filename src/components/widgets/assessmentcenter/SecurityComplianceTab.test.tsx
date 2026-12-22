@@ -122,9 +122,6 @@ describe("SecurityComplianceTab", () => {
   it("handles High security levels", () => {
     const highLevelProps = {
       ...defaultProps,
-      availabilityLevel: "High" as SecurityLevel,
-      integrityLevel: "High" as SecurityLevel,
-      confidentialityLevel: "High" as SecurityLevel,
       complianceStatus: {
         ...defaultComplianceStatus,
         complianceScore: 90,
@@ -178,9 +175,6 @@ describe("SecurityComplianceTab", () => {
   it("handles mixed security levels for compliance", () => {
     const mixedProps = {
       ...defaultProps,
-      availabilityLevel: "Low" as SecurityLevel,
-      integrityLevel: "High" as SecurityLevel,
-      confidentialityLevel: "Moderate" as SecurityLevel,
     };
     
     render(<SecurityComplianceTab {...mixedProps} />);

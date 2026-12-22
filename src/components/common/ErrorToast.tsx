@@ -181,10 +181,10 @@ export const ErrorToast: React.FC<ErrorToastProps> = ({
       aria-live="assertive"
       aria-atomic="true"
     >
-      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-lg shadow-lg border-l-4 border-red-500 dark:border-red-600 overflow-hidden">
+      <div className="w-[28rem] max-w-[calc(100vw-2rem)] bg-white dark:bg-gray-800 rounded-lg shadow-lg border-l-4 border-red-500 dark:border-red-600 overflow-hidden">
         <div className="p-4">
           <div className="flex items-start">
-            <div className="flex-shrink-0">
+            <div className="shrink-0">
               <svg
                 className="h-6 w-6 text-red-500 dark:text-red-400"
                 fill="none"
@@ -214,15 +214,17 @@ export const ErrorToast: React.FC<ErrorToastProps> = ({
                 {message}
               </p>
             </div>
-            <div className="ml-4 flex-shrink-0">
+            <div className="ml-4 shrink-0">
               <button
+                type="button"
                 onClick={handleDismiss}
-                className="inline-flex text-gray-400 hover:text-gray-500 dark:text-gray-500 dark:hover:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 rounded"
+                className="-m-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-gray-100"
                 data-testid={`${testId}-close-button`}
                 aria-label="Close notification"
               >
                 <svg
                   className="h-5 w-5"
+                  aria-hidden="true"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -241,16 +243,18 @@ export const ErrorToast: React.FC<ErrorToastProps> = ({
           {retry && (
             <div className="mt-3">
               <button
+                type="button"
                 onClick={() => {
                   retry();
                   handleDismiss();
                 }}
-                className="inline-flex items-center px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 focus:outline-none focus:ring-2 focus:ring-red-500 rounded"
+                className="inline-flex min-h-11 items-center rounded-md px-md text-body font-medium text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-900/30"
                 data-testid={`${testId}-retry-button`}
                 aria-label="Retry operation"
               >
                 <svg
                   className="w-4 h-4 mr-1.5"
+                  aria-hidden="true"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -271,7 +275,7 @@ export const ErrorToast: React.FC<ErrorToastProps> = ({
         {autoHideDuration > 0 && isVisible && !isAnimatingOut && (
           <div className="h-1 bg-gray-200 dark:bg-gray-700 overflow-hidden">
             <div
-              className="h-full bg-red-500 dark:bg-red-600 animate-progress"
+              className="h-full bg-red-500 dark:bg-red-600"
               style={{
                 animation: `progress ${autoHideDuration}ms linear`,
               }}
@@ -288,9 +292,6 @@ export const ErrorToast: React.FC<ErrorToastProps> = ({
           to {
             width: 0%;
           }
-        }
-        .animate-progress {
-          animation: progress linear;
         }
       `}</style>
     </div>

@@ -52,15 +52,15 @@ function KeyValuePair({
 }: KeyValuePairProps): React.ReactElement {
   return (
     <div
-      className={`p-3 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 ${className}`}
+      className={`min-w-0 p-md bg-gray-50 dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 ${className}`}
       data-testid={testId || COMMON_COMPONENT_TEST_IDS.KEY_VALUE_PAIR}
     >
-      <div className={`text-xs font-medium mb-2 text-gray-600 dark:text-gray-400 ${keyClassName} ${labelClassName}`} data-testid={COMMON_COMPONENT_TEST_IDS.KEY_VALUE_KEY}>
-        {iconPrefix && <span className="mr-1">{iconPrefix}</span>}
+      <div className={`text-caption font-medium mb-xs text-gray-600 dark:text-gray-400 ${keyClassName} ${labelClassName}`} data-testid={COMMON_COMPONENT_TEST_IDS.KEY_VALUE_KEY}>
+        {iconPrefix && <span className="mr-1" aria-hidden="true">{iconPrefix}</span>}
         {label}
       </div>
-      <div className={`text-sm font-medium ${valueClassName}`} data-testid={COMMON_COMPONENT_TEST_IDS.KEY_VALUE_VALUE}>
-        {value || "N/A"}
+      <div className={`text-body-lg font-semibold ${valueClassName}`} data-testid={COMMON_COMPONENT_TEST_IDS.KEY_VALUE_VALUE}>
+        {value || value === 0 ? value : "N/A"}
       </div>
     </div>
   );

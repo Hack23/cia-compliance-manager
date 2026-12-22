@@ -40,4 +40,26 @@ describe("RiskLevelBadge", () => {
     const badge = screen.getByTestId("risk-level-badge");
     expect(badge.classList.contains("custom-class")).toBe(true);
   });
+
+  it.each([
+    ["Low", "bg-green-100"],
+    ["Medium", "bg-blue-100"],
+    ["High", "bg-yellow-100"],
+    ["Critical", "bg-red-100"],
+  ])("colors %s the same with and without the Risk suffix", (risk, color) => {
+    render(
+      <>
+        <RiskLevelBadge risk={risk} testId="short" />
+        <RiskLevelBadge risk={`${risk} Risk`} testId="full" />
+      </>
+    );
+
+    expect(screen.getByTestId("short")).toHaveClass(color);
+    expect(screen.getByTestId("full")).toHaveClass(color);
+  });
+
+  it("falls back to Unknown without a risk", () => {
+    render(<RiskLevelBadge risk="" />);
+    expect(screen.getByText("Unknown")).toBeInTheDocument();
+  });
 });

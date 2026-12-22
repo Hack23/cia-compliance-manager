@@ -21,7 +21,7 @@ describe("BusinessImpactSection", () => {
     render(
       <BusinessImpactSection
         impact={mockBusinessImpact}
-        color="blue"
+        component="availability"
         testId="test-business-impact"
       />
     );
@@ -33,7 +33,7 @@ describe("BusinessImpactSection", () => {
     render(
       <BusinessImpactSection
         impact={mockBusinessImpact}
-        color="blue"
+        component="availability"
         testId="test-business-impact"
       />
     );
@@ -44,7 +44,7 @@ describe("BusinessImpactSection", () => {
   });
 
   it("displays financial and operational impact sections", () => {
-    render(<BusinessImpactSection impact={mockBusinessImpact} color="blue" />);
+    render(<BusinessImpactSection impact={mockBusinessImpact} component="availability" />);
 
     expect(screen.getByText("Financial Impact")).toBeInTheDocument();
     expect(screen.getByText("Operational Impact")).toBeInTheDocument();
@@ -53,7 +53,7 @@ describe("BusinessImpactSection", () => {
   });
 
   it("uses the default testId when none is provided", () => {
-    render(<BusinessImpactSection impact={mockBusinessImpact} color="blue" />);
+    render(<BusinessImpactSection impact={mockBusinessImpact} component="availability" />);
 
     expect(screen.getByTestId("business-impact-section")).toBeInTheDocument();
   });
@@ -74,7 +74,7 @@ describe("BusinessImpactSection", () => {
     render(
       <BusinessImpactSection
         impact={minimalImpact}
-        color="blue"
+        component="availability"
         testId="minimal-impact"
       />
     );
@@ -126,7 +126,7 @@ describe("BusinessImpactSection", () => {
     render(
       <BusinessImpactSection
         impact={highRiskImpact}
-        color="orange"
+        component="confidentiality"
         testId="risk-badges"
       />
     );

@@ -204,21 +204,11 @@ export class ComplianceServiceAdapter extends BaseService implements ICompliance
     this.validateSecurityLevel(integrityLevel);
     this.validateSecurityLevel(confidentialityLevel);
 
-    if (availabilityLevel === "None") {
-      return "Non-Compliant";
-    } else if (availabilityLevel === "Low") {
-      return "Meets basic compliance only";
-    } else if (availabilityLevel === "Moderate") {
-      return "Compliant with standard frameworks";
-    } else if (
-      availabilityLevel === "High" ||
-      availabilityLevel === "Very High"
-    ) {
-      // Return the expected text for high security levels
-      return "Compliant with all major frameworks";
-    }
-
-    return "Compliance status unknown";
+    return this.complianceService.getComplianceStatusText(
+      availabilityLevel,
+      integrityLevel,
+      confidentialityLevel
+    );
   }
 
   /**

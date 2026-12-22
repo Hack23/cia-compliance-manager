@@ -1,8 +1,13 @@
 import React from "react";
 import { SECURITY_SUMMARY_WIDGET_IDS } from "../../../constants/testIds";
-import { SecurityLevel } from "../../../types/cia";
+import type { CIAComponent, SecurityLevel } from "../../../types/cia";
+import { CIA_COMPONENTS, CIA_COMPONENT_LABELS } from "../../../utils/ciaColorUtils";
 import { getImplementationDescription } from "../../../utils/implementationUtils";
 import { WidgetClasses, cn } from "../../../utils/tailwindClassHelpers";
+import CIAComponentCard from "../../common/CIAComponentCard";
+import KeyValuePair from "../../common/KeyValuePair";
+import ProgressBar, { type ProgressBarVariant } from "../../common/ProgressBar";
+import SecurityLevelIndicator from "../../common/SecurityLevelIndicator";
 
 /**
  * Props for SecurityImplementationTab component
@@ -16,6 +21,61 @@ export interface SecurityImplementationTabProps {
   implementationTime: string;
   requiredResources: string;
 }
+
+interface ComplexityInfo {
+  value: number;
+  variant: ProgressBarVariant;
+  description: string;
+}
+
+const VERY_HIGH_COMPLEXITY: ComplexityInfo = {
+  value: 100,
+  variant: "error",
+  description: "Comprehensive security framework requiring extensive resources",
+};
+
+const COMPLEXITY_INFO: Record<string, ComplexityInfo | undefined> = {
+  Low: {
+    value: 25,
+    variant: "success",
+    description: "Basic security controls with straightforward implementation",
+  },
+  Moderate: {
+    value: 50,
+    variant: "info",
+    description: "Standard security measures with moderate implementation effort",
+  },
+  High: {
+    value: 75,
+    variant: "warning",
+    description:
+      "Advanced security controls requiring significant implementation effort",
+  },
+};
+
+/** Planning advice that applies to every configuration. */
+const CONSIDERATIONS: readonly [string, readonly string[]][] = [
+  [
+    "Success Factors",
+    [
+      "Executive sponsorship and support",
+      "Clear security requirements definition",
+      "Adequate resource allocation",
+      "Proper testing and validation",
+      "Staff training and awareness",
+    ],
+  ],
+  [
+    "Key Challenges",
+    [
+      "Balancing security with usability",
+      "Integration with existing systems",
+      "Managing scope and expectations",
+      "Maintaining consistent controls",
+      "Securing necessary expertise",
+    ],
+  ],
+];
 
 /**
  * Implementation tab component for SecuritySummaryWidget
@@ -32,154 +92,79 @@ export const SecurityImplementationTab: React.FC<
   implementationTime,
   requiredResources,
 }) => {
+  const complexity =
+    COMPLEXITY_INFO[implementationComplexity] ?? VERY_HIGH_COMPLEXITY;
+  const levels: Record<CIAComponent, SecurityLevel> = {
+    confidentiality: confidentialityLevel,
+    integrity: integrityLevel,
+    availability: availabilityLevel,
+  };
+
   return (
     <div
-      data-testid={testId || SECURITY_SUMMARY_WIDGET_IDS.section('content-implementation')}
-      className="space-y-md"
+      data-testid={
+        testId || SECURITY_SUMMARY_WIDGET_IDS.section("content-implementation")
+      }
+      className="space-y-lg"
     >
-      <div className="p-sm bg-blue-50 dark:bg-blue-900/20 rounded-lg mb-sm">
-        <p className="text-sm">
-          This section summarizes implementation requirements for your selected
-          security levels, helping plan resources, timelines, and technical
-          approaches.
-        </p>
-      </div>
-
-      <div className={cn(WidgetClasses.cardWhite, "shadow-sm")}>
-        <h3 className={WidgetClasses.subheading}>
-          Implementation Overview
-        </h3>
-
-        <div className="mb-sm">
-          <div className="flex items-center justify-between mb-sm">
-            <div className="text-body-lg font-medium text-gray-800 dark:text-gray-200">Implementation Complexity:</div>
-            <div className="font-medium text-gray-800 dark:text-gray-200">{implementationComplexity}</div>
+      <section>
+        <h3 className={WidgetClasses.subheading}>Implementation Overview</h3>
+        <div className={cn(WidgetClasses.card, "mb-sm")}>
+          <div className="mb-xs flex items-center justify-between gap-sm text-body">
+            <span>Complexity</span>
+            <span className="font-semibold">{implementationComplexity}</span>
           </div>
-          <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
-            <div
-              className={`h-2.5 rounded-full ${
-                implementationComplexity === "Low"
-                  ? "w-1/4 bg-green-500"
-                  : implementationComplexity === "Moderate"
-                  ? "w-2/4 bg-yellow-500"
-                  : implementationComplexity === "High"
-                  ? "w-3/4 bg-orange-500"
-                  : "w-full bg-red-500"
-              }`}
-            ></div>
-          </div>
-          <p className="text-body text-gray-600 dark:text-gray-400 mt-sm">
-            {implementationComplexity === "Low"
-              ? "Basic security controls with straightforward implementation"
-              : implementationComplexity === "Moderate"
-              ? "Standard security measures with moderate implementation effort"
-              : implementationComplexity === "High"
-              ? "Advanced security controls requiring significant implementation effort"
-              : "Comprehensive security framework requiring extensive resources"}
+          <ProgressBar
+            label="Complexity"
+            value={complexity.value}
+            valueText={implementationComplexity}
+            variant={complexity.variant}
+          />
+          <p className={cn(WidgetClasses.body, "mt-sm")}>
+            {complexity.description}
           </p>
         </div>
-
         <div className={WidgetClasses.grid2Cols}>
-          <div className="p-sm bg-gray-50 dark:bg-gray-700 rounded-lg">
-            <div className="text-body font-medium mb-sm text-gray-700 dark:text-gray-200">
-              Estimated Implementation Time
-            </div>
-            <div className="text-lg font-bold text-gray-900 dark:text-gray-100">{implementationTime}</div>
-            <div className="text-xs text-gray-600 dark:text-gray-400">
-              Typical project timeline
-            </div>
-          </div>
-
-          <div className="p-sm bg-gray-50 dark:bg-gray-700 rounded-lg">
-            <div className="text-body font-medium mb-sm text-gray-700 dark:text-gray-200">Required Resources</div>
-            <div className="text-lg font-bold text-gray-900 dark:text-gray-100">{requiredResources}</div>
-            <div className="text-xs text-gray-600 dark:text-gray-400">
-              Resource allocation recommendation
-            </div>
-          </div>
+          <KeyValuePair label="Estimated Time" value={implementationTime} />
+          <KeyValuePair label="Required Resources" value={requiredResources} />
         </div>
-      </div>
+      </section>
 
-      <div className={cn(WidgetClasses.card, "shadow-sm")}>
-        <h3 className="text-subheading font-medium mb-sm text-gray-800 dark:text-gray-100">
-          Component Implementation Summary
-        </h3>
-
-        <div className={WidgetClasses.grid3Cols}>
-          <div className="p-sm bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-100 dark:border-purple-800">
-            <h4 className="font-medium text-purple-700 dark:text-purple-300 mb-sm">
-              Confidentiality Implementation
-            </h4>
-            <p className="text-body text-gray-600 dark:text-gray-400">
-              {getImplementationDescription(
-                "confidentiality",
-                confidentialityLevel
-              )}
-            </p>
-            <div className="mt-sm text-xs font-medium text-purple-700 dark:text-purple-300">
-              Level: {confidentialityLevel}
-            </div>
-          </div>
-
-          <div className="p-sm bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-100 dark:border-green-800">
-            <h4 className="font-medium text-green-700 dark:text-green-300 mb-sm">
-              Integrity Implementation
-            </h4>
-            <p className="text-body text-gray-600 dark:text-gray-400">
-              {getImplementationDescription("integrity", integrityLevel)}
-            </p>
-            <div className="mt-sm text-xs font-medium text-green-700 dark:text-green-300">
-              Level: {integrityLevel}
-            </div>
-          </div>
-
-          <div className="p-sm bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-100 dark:border-blue-800">
-            <h4 className="font-medium text-blue-700 dark:text-blue-300 mb-sm">
-              Availability Implementation
-            </h4>
-            <p className="text-body text-gray-600 dark:text-gray-400">
-              {getImplementationDescription("availability", availabilityLevel)}
-            </p>
-            <div className="mt-sm text-xs font-medium text-blue-700 dark:text-blue-300">
-              Level: {availabilityLevel}
-            </div>
-          </div>
+      <section>
+        <h3 className={WidgetClasses.subheading}>What Each Component Needs</h3>
+        <div className="space-y-sm">
+          {CIA_COMPONENTS.map((component) => (
+            <CIAComponentCard
+              key={component}
+              component={component}
+              title={`${CIA_COMPONENT_LABELS[component]} Implementation`}
+              badge={
+                <SecurityLevelIndicator level={levels[component]} size="sm" />
+              }
+            >
+              <p className={WidgetClasses.body}>
+                {getImplementationDescription(component, levels[component])}
+              </p>
+            </CIAComponentCard>
+          ))}
         </div>
-      </div>
+      </section>
 
-      <div className={cn(WidgetClasses.card, "shadow-sm")}>
-        <h3 className="text-subheading font-medium mb-sm text-gray-800 dark:text-gray-100">
-          Implementation Considerations
-        </h3>
-
+      <section>
+        <h3 className={WidgetClasses.subheading}>Considerations</h3>
         <div className={WidgetClasses.grid2Cols}>
-          <div className="p-sm bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
-            <h4 className="font-medium text-yellow-700 dark:text-yellow-300">
-              Success Factors
-            </h4>
-            <ul className="mt-sm space-y-sm list-disc list-inside text-sm">
-              <li>Executive sponsorship and support</li>
-              <li>Clear security requirements definition</li>
-              <li>Adequate resource allocation</li>
-              <li>Proper testing and validation</li>
-              <li>Staff training and awareness</li>
-            </ul>
-          </div>
-
-          <div className="p-sm bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-            <h4 className="font-medium text-blue-700 dark:text-blue-300">
-              Key Challenges
-            </h4>
-            <ul className="mt-sm space-y-sm list-disc list-inside text-sm">
-              <li>Balancing security with usability</li>
-              <li>Integration with existing systems</li>
-              <li>Managing scope and expectations</li>
-              <li>Maintaining consistent controls</li>
-              <li>Securing necessary expertise</li>
-            </ul>
-          </div>
+          {CONSIDERATIONS.map(([title, items]) => (
+            <div key={title} className={WidgetClasses.card}>
+              <h4 className="mb-xs text-body font-semibold">{title}</h4>
+              <ul className={cn(WidgetClasses.body, "list-disc space-y-xs pl-5")}>
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 };

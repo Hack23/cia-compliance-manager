@@ -8,7 +8,6 @@ import {
   CONFIDENTIALITY_IMPACT_TEST_IDS,
   CONFIDENTIALITY_IMPACT_WIDGET_IDS,
 } from "../../../constants/testIds";
-import type { CIAComponentColor } from "../../../types/componentPropExports";
 import { 
   getDefaultSLAMetrics,
   getDefaultErrorRate,
@@ -19,11 +18,9 @@ import { useBusinessImpact, useComponentDetails } from "../../../hooks";
 import { useCIAContentService } from "../../../hooks/useCIAContentService";
 import type { CIAComponent, SecurityLevel } from "../../../types/cia";
 import type { ImpactWidgetProps } from "../../../types/widget-props";
-import { getSecurityLevelBackgroundClass } from "../../../utils/colorUtils";
 import { normalizeSecurityLevel } from "../../../utils/securityLevelUtils";
-import { getWidgetAriaDescription } from "../../../utils/accessibility";
 import { getCIAColors } from "../../../utils/ciaColorUtils";
-import { WidgetClasses, cn } from "../../../utils/tailwindClassHelpers";
+import { WidgetClasses } from "../../../utils/tailwindClassHelpers";
 import BusinessImpactSection from "../../common/BusinessImpactSection";
 import MetricCard from "../../common/MetricCard";
 import SecurityLevelBadge from "../../common/SecurityLevelBadge";
@@ -34,9 +31,8 @@ import WidgetSection from "../../common/WidgetSection";
 /**
  * Configuration for each CIA component type
  * 
- * Defines component-specific settings including titles, icons, colors,
- * ARIA descriptions, and CSS classes for consistent rendering across
- * all three impact widgets.
+ * Defines component-specific settings such as titles and icons for
+ * consistent rendering across all three impact widgets.
  *
  * **DESIGN SYSTEM**: Standardized config - no custom container/content classes.
  * All three CIA widgets use identical layout structure for balanced heights.
@@ -46,9 +42,6 @@ interface ComponentConfig {
   iconKey: keyof typeof WIDGET_ICONS;
   defaultTitle: string;
   defaultIcon: string;
-  color: CIAComponentColor;
-  textClass: string;
-  ariaDescription: string;
   categoryLabel: string;
   /** Function to generate security badge testId */
   getSecurityBadgeTestId: (effectiveTestId: string, widgetIds: typeof AVAILABILITY_IMPACT_WIDGET_IDS) => string;
@@ -59,12 +52,12 @@ interface ComponentConfig {
  * impact widget variant.
  *
  * Maps the provided {@link CIAComponent} to its corresponding {@link ComponentConfig}, which includes
- * titles, icons, colors, ARIA descriptions, layout classes, and test ID helpers for the widget UI.
+ * titles, icons, and test ID helpers for the widget UI.
  *
  * @param component - The CIA component type to configure. Supported values are
  * `"availability"`, `"integrity"`, and `"confidentiality"`. Any other value will cause an error
  * to be thrown to preserve exhaustive type checking.
- * @returns A {@link ComponentConfig} object containing all visual and accessibility settings for
+ * @returns A {@link ComponentConfig} object containing the display settings for
  * the specified CIA component.
  *
  * @example
@@ -83,8 +76,6 @@ interface ComponentConfig {
  * ```
  */
 const getComponentConfig = (component: CIAComponent): ComponentConfig => {
-  const ciaColors = getCIAColors(component);
-  
   switch (component) {
     case "availability":
       return {
@@ -92,9 +83,6 @@ const getComponentConfig = (component: CIAComponent): ComponentConfig => {
         iconKey: "AVAILABILITY_IMPACT",
         defaultTitle: "Availability Impact Analysis",
         defaultIcon: "⏱️",
-        color: "blue",
-        textClass: ciaColors.text,
-        ariaDescription: "Business impact of availability controls including uptime targets and recovery objectives",
         categoryLabel: "Availability",
         getSecurityBadgeTestId: (_effectiveTestId, widgetIds) => widgetIds.label("security-level"),
       };
@@ -104,9 +92,6 @@ const getComponentConfig = (component: CIAComponent): ComponentConfig => {
         iconKey: "INTEGRITY_IMPACT",
         defaultTitle: "Integrity Impact Analysis",
         defaultIcon: "✓",
-        color: "green",
-        textClass: ciaColors.text,
-        ariaDescription: "Business impact of integrity controls including data accuracy and validation mechanisms",
         categoryLabel: "Integrity",
         getSecurityBadgeTestId: (_effectiveTestId, widgetIds) => widgetIds.label("security-badge"),
       };
@@ -116,9 +101,6 @@ const getComponentConfig = (component: CIAComponent): ComponentConfig => {
         iconKey: "CONFIDENTIALITY_IMPACT",
         defaultTitle: "Confidentiality Impact Analysis",
         defaultIcon: "🔒",
-        color: "orange",
-        textClass: ciaColors.text,
-        ariaDescription: "Business impact of confidentiality controls including data classification and privacy measures",
         categoryLabel: "Confidentiality",
         getSecurityBadgeTestId: (_effectiveTestId, widgetIds) => widgetIds.label("security-badge"),
       };
@@ -198,6 +180,7 @@ const ImpactWidget = React.memo<ImpactWidgetProps>(({
   const config = useMemo(() => getComponentConfig(component), [component]);
   const testIds = useMemo(() => getTestIds(component), [component]);
   const effectiveTestId = testId || testIds.prefix;
+  const colors = getCIAColors(component);
 
   const effectiveLevel = useMemo(() => 
     normalizeSecurityLevel(level || "Moderate"), 
@@ -292,92 +275,60 @@ const ImpactWidget = React.memo<ImpactWidgetProps>(({
         isLoading={isLoading}
         error={error}
       >
-        <div
-          className={cn("p-sm space-y-sm")}
-          role="region"
-          aria-label={getWidgetAriaDescription(config.defaultTitle, config.ariaDescription)}
-        >
-          {/* Security level indicator */}
-          <section
-            className={cn("mb-sm")}
-            aria-labelledby={`${component}-level-heading`}
-          >
-            <h3 id={`${component}-level-heading`} className="sr-only">
-              Current {config.categoryLabel} Security Level
-            </h3>
-            <SecurityLevelBadge
-              category={config.categoryLabel}
-              level={effectiveLevel}
-              colorClass={getSecurityLevelBackgroundClass(config.color)}
-              textClass={config.textClass}
-              testId={config.getSecurityBadgeTestId(effectiveTestId, testIds.widgetIds)}
-            />
-          </section>
-
-          {/* Business Impact Analysis */}
-          {businessImpact && (
-            <section
-              className={cn("mb-sm")}
-              aria-labelledby={`${component}-business-impact-heading`}
-            >
-              <h3 id={`${component}-business-impact-heading`} className={cn(WidgetClasses.subheading, "font-semibold mb-sm")}>
+        <div className="space-y-lg">
+          <div>
+            <div className="mb-xs flex flex-wrap items-center justify-between gap-sm">
+              <h3 className="text-body font-semibold text-gray-800 dark:text-gray-100"
+              >
                 Business Impact
               </h3>
+              <SecurityLevelBadge
+                category={config.categoryLabel}
+                level={effectiveLevel}
+                colorClass={colors.badge}
+                textClass={colors.text}
+                testId={config.getSecurityBadgeTestId(effectiveTestId, testIds.widgetIds)}
+              />
+            </div>
+            {businessImpact && (
               <BusinessImpactSection
                 impact={businessImpact}
-                color={config.color}
+                component={component}
                 testId={testIds.widgetIds.section("business-impact")}
               />
-            </section>
-          )}
+            )}
+          </div>
 
           {/* Component-specific metrics */}
           {metrics.type === "availability" && (
             <WidgetSection
               title="SLA Metrics"
               icon="⏱️"
-              variant="info"
-              className="mb-sm"
-              ariaLabelledBy="sla-metrics-heading"
               testId={testIds.widgetIds.section("sla-metrics")}
             >
-              <div
-                className={cn("grid grid-cols-1 md:grid-cols-3 gap-sm mb-sm")}
-                role="group"
-                aria-label="Service level agreement metrics"
-              >
+              <div className="grid grid-cols-1 gap-sm @xs:grid-cols-2">
                 <MetricCard
                   label="Uptime Target"
                   value={metrics.data.uptime}
-                  icon="📈"
                   description="Expected system availability"
-                  variant="info"
                   testId={testIds.widgetIds.label("uptime")}
                 />
                 <MetricCard
                   label="Recovery Time Objective"
                   value={metrics.data.rto}
-                  icon="⏱️"
                   description="Time to restore service"
-                  variant="info"
                   testId={testIds.widgetIds.label("rto")}
                 />
                 <MetricCard
                   label="Recovery Point Objective"
                   value={metrics.data.rpo}
-                  icon="💾"
                   description="Maximum data loss allowed"
-                  variant="info"
                   testId={testIds.widgetIds.label("rpo")}
                 />
-              </div>
-              <div className={cn("grid grid-cols-1 md:grid-cols-2 gap-sm")}>
                 <MetricCard
                   label="Service Level Agreement"
                   value={metrics.data.sla}
-                  icon="📋"
                   description="Support coverage period"
-                  variant="info"
                   testId={testIds.widgetIds.label("sla")}
                 />
               </div>
@@ -388,23 +339,17 @@ const ImpactWidget = React.memo<ImpactWidgetProps>(({
             <WidgetSection
               title="Data Integrity Metrics"
               icon="📊"
-              variant="success"
-              className="mb-sm"
               testId={testIds.widgetIds.section("metrics")}
             >
-              <div className={cn("grid grid-cols-1 md:grid-cols-2 gap-sm")}>
+              <div className="grid grid-cols-1 gap-sm @xs:grid-cols-2">
                 <MetricCard
                   label="Data Validation Controls"
                   value={metrics.data.validationLevel}
-                  icon="✓"
-                  variant="success"
                   testId={testIds.widgetIds.label("validation")}
                 />
                 <MetricCard
                   label="Acceptable Error Rate"
                   value={metrics.data.errorRate}
-                  icon="📉"
-                  variant="success"
                   testId={testIds.widgetIds.label("error-rate")}
                 />
               </div>
@@ -416,38 +361,27 @@ const ImpactWidget = React.memo<ImpactWidgetProps>(({
               <WidgetSection
                 title="Data Protection"
                 icon="📊"
-                variant="primary"
-                className="mb-sm"
                 testId={testIds.widgetIds.section("data-protection")}
               >
-                <div className={cn("grid grid-cols-1 md:grid-cols-2 gap-sm")}>
-                  <MetricCard
-                    label="Data Classification"
-                    value={metrics.data.dataClassification}
-                    icon="🏷️"
-                    description="Level of data sensitivity"
-                    variant="primary"
-                    testId={testIds.widgetIds.label("classification")}
-                  />
-                </div>
+                <MetricCard
+                  label="Data Classification"
+                  value={metrics.data.dataClassification}
+                  description="Level of data sensitivity"
+                  testId={testIds.widgetIds.label("classification")}
+                />
               </WidgetSection>
 
               <WidgetSection
                 title="Privacy Impact"
                 icon="🔒"
-                variant="primary"
-                className="mb-sm"
                 testId={testIds.widgetIds.section("privacy-impact")}
               >
-                <div className={cn("grid grid-cols-1 lg:grid-cols-2 gap-sm")}>
-                  <MetricCard
-                    label="Privacy Impact"
-                    value={metrics.data.privacyImpact}
-                    icon="🛡️"
-                    variant="primary"
-                    testId={testIds.widgetIds.label("privacy")}
-                  />
-                </div>
+                <p
+                  className="text-body-lg font-semibold"
+                  data-testid={testIds.widgetIds.label("privacy")}
+                >
+                  {metrics.data.privacyImpact}
+                </p>
               </WidgetSection>
             </>
           )}
@@ -458,13 +392,13 @@ const ImpactWidget = React.memo<ImpactWidgetProps>(({
             This maintains backward compatibility with the existing API.
           */}
           {showExtendedDetails && component === "integrity" && recommendations.length > 0 && (
-            <div className={cn("mt-md")}>
-              <h3 className={cn(WidgetClasses.subheading, "text-lg")}>Recommendations</h3>
-              <ul className={cn("list-disc pl-5 space-y-sm")}>
+            <div>
+              <h3 className={WidgetClasses.subheading}>Recommendations</h3>
+              <ul className="list-disc space-y-xs pl-5">
                 {recommendations.map((rec, index) => (
                   <li
                     key={index}
-                    className={cn(WidgetClasses.body, "text-sm")}
+                    className={WidgetClasses.body}
                   >
                     {rec}
                   </li>

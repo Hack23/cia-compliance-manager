@@ -69,32 +69,32 @@ export const WidgetClasses = {
    * Primary heading style for widget titles
    * Uses design token typography and semantic colors
    */
-  heading: 'text-subheading font-semibold text-gray-800 dark:text-gray-100 mb-md',
+  heading: 'text-subheading font-semibold text-gray-800 dark:text-gray-100 mb-sm',
   
   /**
    * Secondary heading for subsections
    * Smaller and medium weight for content hierarchy
    */
-  subheading: 'text-body-lg font-medium text-gray-700 dark:text-gray-200 mb-sm',
+  subheading: 'text-body font-semibold text-gray-800 dark:text-gray-100 mb-sm',
   
   /**
    * Standard body text style
    * Use for primary content and descriptions
    */
-  body: 'text-body text-gray-600 dark:text-gray-400',
+  body: 'text-body text-gray-600 dark:text-gray-300',
   
   /**
    * Small label text for form labels and metadata
    * Uppercase with tracking for emphasis
    */
-  label: 'text-caption font-medium text-gray-500 dark:text-gray-500 uppercase tracking-wide',
+  label: 'text-caption font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide',
   
   /**
    * Small label text for form labels and metadata in normal case
    * Use this when label text should preserve its original casing
    * instead of being forced to uppercase.
    */
-  labelNormal: 'text-caption font-medium text-gray-500 dark:text-gray-500 tracking-wide',
+  labelNormal: 'text-caption font-medium text-gray-600 dark:text-gray-400 tracking-wide',
   
   // ========================================
   // ========================================
@@ -103,13 +103,13 @@ export const WidgetClasses = {
    * Standard card container for nested content
    * Lighter background to distinguish from main container
    */
-  card: 'rounded-md border border-gray-200 dark:border-gray-600 p-md bg-gray-50 dark:bg-gray-700',
+  card: 'min-w-0 rounded-md border border-gray-200 dark:border-gray-700 p-md bg-gray-50 dark:bg-gray-800',
   
   /**
    * White card container with clean appearance
    * Use for primary content cards and widget sections
    */
-  cardWhite: 'rounded-lg border border-gray-100 dark:border-gray-700 p-sm bg-white dark:bg-gray-800',
+  cardWhite: 'min-w-0 rounded-md border border-gray-200 dark:border-gray-700 p-md bg-white dark:bg-gray-800',
   
   /**
    * Interactive card with hover effect
@@ -139,13 +139,13 @@ export const WidgetClasses = {
    * Two-column grid layout
    * Stacks on mobile, 2 columns on medium+ screens
    */
-  grid2Cols: 'grid grid-cols-1 md:grid-cols-2 gap-md',
+  grid2Cols: 'grid grid-cols-1 @md:grid-cols-2 gap-sm',
   
   /**
    * Three-column grid layout
    * Stacks on mobile, 2 columns on tablet, 3 columns on desktop
    */
-  grid3Cols: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md',
+  grid3Cols: 'grid grid-cols-1 @sm:grid-cols-3 gap-sm',
   
   /**
    * Flexible row layout with wrapping

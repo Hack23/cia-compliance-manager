@@ -22,7 +22,7 @@ describe("BusinessImpactSection Extended Tests", () => {
     render(
       <BusinessImpactSection
         impact={createValidImpact()}
-        color="blue"
+        component="availability"
         testId="risk-badge-test"
       />
     );
@@ -82,7 +82,7 @@ describe("BusinessImpactSection Extended Tests", () => {
     render(
       <BusinessImpactSection
         impact={minimalImpact}
-        color="blue"
+        component="availability"
         testId="missing-data"
       />
     );

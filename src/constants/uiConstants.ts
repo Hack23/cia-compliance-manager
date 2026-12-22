@@ -4,22 +4,6 @@ import { CIAComponentType } from "../types/cia-services";
  * UI-related constants for the application
  */
 
-/** Widget icons using emoji characters */
-export const WIDGET_ICONS = {
-  SECURITY_LEVEL: "🛡️",
-  SECURITY_SUMMARY: "📊",
-  SECURITY_VISUALIZATION: "📈",
-  COMPLIANCE_STATUS: "✅",
-  VALUE_CREATION: "💹",
-  COST_ESTIMATION: "💰",
-  BUSINESS_IMPACT: "🏢",
-  TECHNICAL_IMPLEMENTATION: "⚙️",
-  AVAILABILITY_IMPACT: "⏱️",
-  INTEGRITY_IMPACT: "🔐",
-  CONFIDENTIALITY_IMPACT: "🔒",
-  SECURITY_RESOURCES: "📚",
-};
-
 /**
  * Icons for business impact categories
  */
@@ -105,14 +89,4 @@ export const SECURITY_LEVEL_COLORS = {
   MODERATE: "#3498db",
   HIGH: "#2ecc71",
   VERY_HIGH: "#9b59b6",
-};
-
-/**
- * UI display limits for compact layouts
- */
-export const UI_DISPLAY_LIMITS = {
-  /** Maximum number of metrics to display in preview */
-  MAX_PREVIEW_METRICS: 4,
-  /** Maximum number of gaps to display in compact view */
-  MAX_DISPLAYED_GAPS: 3,
 };

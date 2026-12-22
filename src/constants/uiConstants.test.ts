@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  WIDGET_ICONS,
   BUSINESS_IMPACT_ICONS,
   CIA_COMPONENT_ICONS,
   SECURITY_ICONS,
@@ -12,30 +11,6 @@ import {
 import { CIAComponentType } from "../types/cia-services";
 
 describe("uiConstants", () => {
-  describe("WIDGET_ICONS", () => {
-    it("contains all expected widget icons", () => {
-      expect(WIDGET_ICONS.SECURITY_LEVEL).toBeDefined();
-      expect(WIDGET_ICONS.SECURITY_SUMMARY).toBeDefined();
-      expect(WIDGET_ICONS.SECURITY_VISUALIZATION).toBeDefined();
-      expect(WIDGET_ICONS.COMPLIANCE_STATUS).toBeDefined();
-      expect(WIDGET_ICONS.VALUE_CREATION).toBeDefined();
-      expect(WIDGET_ICONS.COST_ESTIMATION).toBeDefined();
-      expect(WIDGET_ICONS.BUSINESS_IMPACT).toBeDefined();
-      expect(WIDGET_ICONS.TECHNICAL_IMPLEMENTATION).toBeDefined();
-      expect(WIDGET_ICONS.AVAILABILITY_IMPACT).toBeDefined();
-      expect(WIDGET_ICONS.INTEGRITY_IMPACT).toBeDefined();
-      expect(WIDGET_ICONS.CONFIDENTIALITY_IMPACT).toBeDefined();
-      expect(WIDGET_ICONS.SECURITY_RESOURCES).toBeDefined();
-    });
-
-    it("has non-empty icon strings", () => {
-      Object.values(WIDGET_ICONS).forEach((icon) => {
-        expect(typeof icon).toBe("string");
-        expect(icon.length).toBeGreaterThan(0);
-      });
-    });
-  });
-
   describe("BUSINESS_IMPACT_ICONS", () => {
     it("contains all expected business impact category icons", () => {
       expect(BUSINESS_IMPACT_ICONS.financial).toBeDefined();

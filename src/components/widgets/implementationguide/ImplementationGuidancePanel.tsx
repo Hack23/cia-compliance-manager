@@ -1,5 +1,38 @@
 import React from "react";
-import { ImplementationGuidancePanelProps } from "../../../types/componentPropExports";
+import type { CIAComponent, SecurityLevel } from "../../../types/cia";
+import type { ImplementationGuidancePanelProps } from "../../../types/componentPropExports";
+import { CIA_COMPONENTS, CIA_COMPONENT_LABELS } from "../../../utils/ciaColorUtils";
+import { WidgetClasses, cn } from "../../../utils/tailwindClassHelpers";
+import CIAComponentCard from "../../common/CIAComponentCard";
+
+const GETTING_STARTED = [
+  "Begin with a thorough assessment of your current security controls",
+  "Prioritize implementations based on risk exposure and business impact",
+  "Implement controls gradually, starting with foundational elements",
+  "Document your implementation process and security configurations",
+  "Test and validate controls after implementation",
+] as const;
+
+const CHALLENGES = [
+  "Balancing security with usability and performance",
+  "Maintaining consistent controls across different environments",
+  "Integration with existing systems and applications",
+  "Building security expertise and awareness across teams",
+  "Allocating sufficient resources for ongoing maintenance",
+] as const;
+
+/** Position of each component's guide in the `implementationGuides` prop. */
+const GUIDE_INDEX: Record<CIAComponent, number> = {
+  availability: 0,
+  integrity: 1,
+  confidentiality: 2,
+};
+
+const DEFAULT_DESCRIPTIONS: Record<CIAComponent, string> = {
+  availability: "Focus on systems uptime and recovery capabilities.",
+  integrity: "Focus on data accuracy and validation mechanisms.",
+  confidentiality: "Focus on data protection and access controls.",
+};
 
 /**
  * ImplementationGuidancePanel component - displays implementation tips and guidance
@@ -36,118 +69,62 @@ const ImplementationGuidancePanel: React.FC<ImplementationGuidancePanelProps> = 
   className = "",
   testId = "implementation-guidance-panel",
 }) => {
+  const levels: Record<CIAComponent, SecurityLevel> = {
+    availability: availabilityLevel,
+    integrity: integrityLevel,
+    confidentiality: confidentialityLevel,
+  };
+
   return (
-    <div className={`mt-lg ${className}`} data-testid={testId}>
-      <h3 className="text-subheading font-medium mb-md">Implementation Tips</h3>
+    <div className={cn("space-y-sm", className)} data-testid={testId}>
+      <h3 className={WidgetClasses.subheading}>Implementation Tips</h3>
 
-      <div className="space-y-sm">
-        {/* General implementation tips */}
-        <div className="p-sm bg-neutral-light/10 dark:bg-neutral-dark/20 rounded-md">
-          <h4 className="text-body-lg font-medium mb-sm">
-            Getting Started with Implementation
-          </h4>
-          <ol className="list-decimal list-inside space-y-xs text-body text-gray-600 dark:text-gray-400 pl-md">
-            <li>Begin with a thorough assessment of your current security controls</li>
-            <li>Prioritize implementations based on risk exposure and business impact</li>
-            <li>Implement controls gradually, starting with foundational elements</li>
-            <li>Document your implementation process and security configurations</li>
-            <li>Test and validate controls after implementation</li>
-          </ol>
-        </div>
+      <div className={WidgetClasses.card}>
+        <h4 className="mb-xs text-body font-semibold">
+          Getting Started with Implementation
+        </h4>
+        <ol className={cn(WidgetClasses.body, "list-decimal space-y-xs pl-5")}>
+          {GETTING_STARTED.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      </div>
 
-        {/* Component-specific tips */}
-        {implementationGuides.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-sm">
-            {/* Confidentiality Implementation */}
-            {implementationGuides[2] && (
-              <div className="p-sm bg-primary-light/10 dark:bg-primary-dark/20 rounded-md border border-primary-light dark:border-primary-dark">
-                <h4 className="text-body-lg font-medium mb-sm text-primary-dark dark:text-primary-light flex items-center">
-                  <span className="mr-sm">🔒</span>Confidentiality ({confidentialityLevel})
-                </h4>
-                <div className="text-body text-gray-600 dark:text-gray-400">
-                  <p className="mb-sm">
-                    {implementationGuides[2].description ||
-                      "Focus on data protection and access controls."}
-                  </p>
-                  <div className="text-caption space-y-xs">
-                    <div>
-                      <span className="font-medium">Expertise:</span>{" "}
-                      {implementationGuides[2].expertiseLevel || "Standard"}
-                    </div>
-                    <div>
-                      <span className="font-medium">Effort:</span>{" "}
-                      {implementationGuides[2].developmentEffort || "Medium"}
-                    </div>
-                  </div>
-                </div>
+      {CIA_COMPONENTS.map((component) => {
+        const guide = implementationGuides[GUIDE_INDEX[component]];
+        if (!guide) return null;
+        return (
+          <CIAComponentCard
+            key={component}
+            component={component}
+            title={`${CIA_COMPONENT_LABELS[component]} (${levels[component]})`}
+          >
+            <p className={cn(WidgetClasses.body, "mb-sm")}>
+              {guide.description || DEFAULT_DESCRIPTIONS[component]}
+            </p>
+            <dl className="space-y-xs text-body">
+              <div className="flex gap-xs">
+                <dt className="font-semibold">Expertise:</dt>
+                <dd>{guide.expertiseLevel || "Standard"}</dd>
               </div>
-            )}
-
-            {/* Integrity Implementation */}
-            {implementationGuides[1] && (
-              <div className="p-sm bg-success-light/10 dark:bg-success-dark/20 rounded-md border border-success-light dark:border-success-dark">
-                <h4 className="text-body-lg font-medium mb-sm text-green-700 dark:text-green-300 flex items-center">
-                  <span className="mr-sm">✓</span>Integrity ({integrityLevel})
-                </h4>
-                <div className="text-body text-gray-600 dark:text-gray-400">
-                  <p className="mb-sm">
-                    {implementationGuides[1].description ||
-                      "Focus on data accuracy and validation mechanisms."}
-                  </p>
-                  <div className="text-caption space-y-xs">
-                    <div>
-                      <span className="font-medium">Expertise:</span>{" "}
-                      {implementationGuides[1].expertiseLevel || "Standard"}
-                    </div>
-                    <div>
-                      <span className="font-medium">Effort:</span>{" "}
-                      {implementationGuides[1].developmentEffort || "Medium"}
-                    </div>
-                  </div>
-                </div>
+              <div className="flex gap-xs">
+                <dt className="font-semibold">Effort:</dt>
+                <dd>{guide.developmentEffort || "Medium"}</dd>
               </div>
-            )}
+            </dl>
+          </CIAComponentCard>
+        );
+      })}
 
-            {/* Availability Implementation */}
-            {implementationGuides[0] && (
-              <div className="p-sm bg-info-light/10 dark:bg-info-dark/20 rounded-md border border-info-light dark:border-info-dark">
-                <h4 className="text-body-lg font-medium mb-sm text-blue-700 dark:text-blue-300 flex items-center">
-                  <span className="mr-sm">⏱️</span>Availability ({availabilityLevel})
-                </h4>
-                <div className="text-body text-gray-600 dark:text-gray-400">
-                  <p className="mb-sm">
-                    {implementationGuides[0].description ||
-                      "Focus on systems uptime and recovery capabilities."}
-                  </p>
-                  <div className="text-caption space-y-xs">
-                    <div>
-                      <span className="font-medium">Expertise:</span>{" "}
-                      {implementationGuides[0].expertiseLevel || "Standard"}
-                    </div>
-                    <div>
-                      <span className="font-medium">Effort:</span>{" "}
-                      {implementationGuides[0].developmentEffort || "Medium"}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Common Implementation Challenges */}
-        <div className="p-sm bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-100 dark:border-yellow-800">
-          <h4 className="text-body-lg font-medium mb-sm text-yellow-700 dark:text-yellow-300 flex items-center">
-            <span className="mr-sm">⚠️</span>Common Implementation Challenges
-          </h4>
-          <ul className="list-disc list-inside space-y-xs text-body text-gray-600 dark:text-gray-400 pl-md">
-            <li>Balancing security with usability and performance</li>
-            <li>Maintaining consistent controls across different environments</li>
-            <li>Integration with existing systems and applications</li>
-            <li>Building security expertise and awareness across teams</li>
-            <li>Allocating sufficient resources for ongoing maintenance</li>
-          </ul>
-        </div>
+      <div className={WidgetClasses.card}>
+        <h4 className="mb-xs text-body font-semibold">
+          Common Implementation Challenges
+        </h4>
+        <ul className={cn(WidgetClasses.body, "list-disc space-y-xs pl-5")}>
+          {CHALLENGES.map((challenge) => (
+            <li key={challenge}>{challenge}</li>
+          ))}
+        </ul>
       </div>
     </div>
   );

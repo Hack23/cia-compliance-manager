@@ -1,61 +1,18 @@
-import React, { useMemo, useState } from "react";
+import React from "react";
 import { TECHNICAL_DETAILS_WIDGET_IDS } from "../../../constants/testIds";
-import { SecurityLevel, CIAComponent } from "../../../types/cia";
-import { getImplementationComplexity } from "../../../utils/riskUtils";
+import type { CIAComponent, SecurityLevel } from "../../../types/cia";
+import {
+  CIA_COMPONENT_LABELS,
+  getCIAColors,
+} from "../../../utils/ciaColorUtils";
 import { getPersonnelRequirements } from "../../../utils/resourceUtils";
+import { getImplementationComplexity } from "../../../utils/riskUtils";
 import { getSecurityLevelValue } from "../../../utils/securityLevelUtils";
-import { isNullish } from "../../../utils/typeGuards";
-import SecurityLevelBadge from "../../common/SecurityLevelBadge";
-
-/**
- * Component theme configuration
- */
-interface ComponentTheme {
-  icon: string;
-  colorClass: string;
-  textClass: string;
-  bgClass: string;
-  borderClass: string;
-  accentClass: string;
-  accentBgClass: string;
-  title: string;
-}
-
-/**
- * Theme configurations for each CIA component
- */
-const COMPONENT_THEMES: Record<CIAComponent, ComponentTheme> = {
-  confidentiality: {
-    icon: "\uD83D\uDD12",
-    colorClass: "bg-purple-100 dark:bg-purple-900/20",
-    textClass: "text-purple-800 dark:text-purple-300",
-    bgClass: "bg-purple-50 dark:bg-purple-900/20",
-    borderClass: "border-purple-100 dark:border-purple-800",
-    accentClass: "text-purple-500",
-    accentBgClass: "bg-purple-500 dark:bg-purple-600",
-    title: "Confidentiality Controls",
-  },
-  integrity: {
-    icon: "\u2713",
-    colorClass: "bg-green-100 dark:bg-green-900/20",
-    textClass: "text-green-800 dark:text-green-300",
-    bgClass: "bg-green-50 dark:bg-green-900/20",
-    borderClass: "border-green-100 dark:border-green-800",
-    accentClass: "text-green-500",
-    accentBgClass: "bg-green-500 dark:bg-green-600",
-    title: "Integrity Controls",
-  },
-  availability: {
-    icon: "\u23F1\uFE0F",
-    colorClass: "bg-blue-100 dark:bg-blue-900/20",
-    textClass: "text-blue-800 dark:text-blue-300",
-    bgClass: "bg-blue-50 dark:bg-blue-900/20",
-    borderClass: "border-blue-100 dark:border-blue-800",
-    accentClass: "text-blue-500",
-    accentBgClass: "bg-blue-500 dark:bg-blue-600",
-    title: "Availability Controls",
-  },
-};
+import { WidgetClasses, cn } from "../../../utils/tailwindClassHelpers";
+import CIAComponentCard from "../../common/CIAComponentCard";
+import Disclosure from "../../common/Disclosure";
+import ProgressBar from "../../common/ProgressBar";
+import SecurityLevelIndicator from "../../common/SecurityLevelIndicator";
 
 /**
  * Props for CIAComponentDetails component
@@ -64,7 +21,6 @@ export interface CIAComponentDetailsProps {
   component: CIAComponent;
   level: SecurityLevel;
   details: unknown;
-  ciaContentService: unknown;
   testId: string;
   getTechnicalDescription: (component: CIAComponent, level: SecurityLevel) => string;
   getTechnicalRequirements: (component: CIAComponent, level: SecurityLevel) => string[];
@@ -74,8 +30,17 @@ export interface CIAComponentDetailsProps {
 }
 
 /**
- * Reusable component for displaying CIA component details
- * Handles rendering for confidentiality, integrity, or availability
+ * Read a string property from loosely typed service data.
+ */
+function getText(source: unknown, property: string, fallback: string): string {
+  if (typeof source !== "object" || source === null) return fallback;
+  const value = (source as Record<string, unknown>)[property];
+  return typeof value === "string" ? value : fallback;
+}
+
+/**
+ * Technical details for one CIA component: what to build, how complex it is,
+ * and, on request, the technologies, configurations, and expertise needed.
  */
 export const CIAComponentDetails: React.FC<CIAComponentDetailsProps> = ({
   component,
@@ -88,204 +53,125 @@ export const CIAComponentDetails: React.FC<CIAComponentDetailsProps> = ({
   getConfigurations,
   getExpertiseRequired,
 }) => {
-  const theme = COMPONENT_THEMES[component];
-  const [showAdvancedDetails, setShowAdvancedDetails] = useState(false);
-
-  const getComplexityValue = (complexity: string): number => {
-    const value = getSecurityLevelValue(complexity as SecurityLevel);
-    return value * 25;
-  };
-
-  const complexity = useMemo(() => {
-    const complexityLabel = getImplementationComplexity(level, level, level);
-    return {
-      value: getComplexityValue(complexityLabel),
-      label: complexityLabel,
-    };
-  }, [level]);
-
-  const getOptionalProperty = (
-    obj: unknown,
-    property: string,
-    fallback: string
-  ): string => {
-    if (isNullish(obj)) return fallback;
-    if (typeof obj === "object" && property in obj) {
-      const value = (obj as Record<string, unknown>)[property];
-      if (!isNullish(value) && typeof value === "string") return value;
-    }
-    return fallback;
-  };
+  const colors = getCIAColors(component);
+  const label = CIA_COMPONENT_LABELS[component];
+  const complexity = getImplementationComplexity(level, level, level);
+  const requirements = getTechnicalRequirements(component, level);
 
   return (
-    <div className="mb-lg" data-testid={TECHNICAL_DETAILS_WIDGET_IDS.section(component)}>
-      <div className="flex items-center mb-md" data-testid={TECHNICAL_DETAILS_WIDGET_IDS.header()}>
-        <span className={`text-xl mr-2 ${theme.accentClass}`}>
-          {theme.icon}
-        </span>
-        <h3 className="text-subheading font-medium">{theme.title}</h3>
-        <div className="ml-auto">
-          <SecurityLevelBadge
-            category=""
+    <div
+      className="space-y-md"
+      data-testid={TECHNICAL_DETAILS_WIDGET_IDS.section(component)}
+    >
+      <CIAComponentCard
+        component={component}
+        title={`${label} Controls`}
+        headingLevel="h3"
+        badge={
+          <SecurityLevelIndicator
             level={level}
-            colorClass={theme.colorClass}
-            textClass={theme.textClass}
+            size="sm"
             testId={`${testId}-${component}-badge`}
           />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-sm mb-md">
-        <div
-          className={`p-sm ${theme.bgClass} rounded-lg shadow-sm border ${theme.borderClass}`}
+        }
+        testId={TECHNICAL_DETAILS_WIDGET_IDS.header()}
+      >
+        <p
+          className="text-body text-gray-700 dark:text-gray-300"
+          data-testid={TECHNICAL_DETAILS_WIDGET_IDS.label("description")}
         >
-          <h4 className={`text-md font-medium ${theme.textClass} mb-md`}>
-            Technical Description
-          </h4>
-          <p
-            className="text-body text-gray-600 dark:text-gray-400"
-            data-testid={TECHNICAL_DETAILS_WIDGET_IDS.label('description')}
-          >
-            {getOptionalProperty(
-              details,
-              "technical",
-              getTechnicalDescription(component, level)
-            )}
-          </p>
+          {getText(details, "technical", getTechnicalDescription(component, level))}
+        </p>
 
-          <div className="mt-md">
-            <h5 className={`text-sm font-medium ${theme.textClass} mb-xs`}>
+        <dl className="mt-md grid grid-cols-1 gap-md @sm:grid-cols-2">
+          <div
+            data-testid={TECHNICAL_DETAILS_WIDGET_IDS.label("development-effort")}
+          >
+            <dt className={cn("text-caption font-semibold", colors.text)}>
               Implementation Complexity
-            </h5>
-            <div
-              className="flex items-center"
-              data-testid={TECHNICAL_DETAILS_WIDGET_IDS.label('development-effort')}
-            >
-              <div className="flex-1 h-2 bg-gray-200 dark:bg-gray-700 rounded-full mr-sm">
-                <div
-                  className={`h-2 ${theme.accentBgClass} rounded-full`}
-                  style={{ width: `${complexity.value}%` }}
-                ></div>
-              </div>
-              <span className="text-caption font-medium">{complexity.label}</span>
-            </div>
+            </dt>
+            <dd className="mt-xs text-body font-medium">
+              {complexity}
+              <ProgressBar
+                className="mt-xs"
+                label="Implementation complexity"
+                value={getSecurityLevelValue(level) * 25}
+                valueText={complexity}
+                variant={component}
+              />
+            </dd>
           </div>
-
-          <div className="mt-md">
-            <h5 className={`text-sm font-medium ${theme.textClass} mb-xs`}>
-              Personnel Requirements
-            </h5>
-            <div
-              className="flex items-center"
-              data-testid={TECHNICAL_DETAILS_WIDGET_IDS.label('maintenance-level')}
-            >
-              <span className="text-sm">Estimated staffing: </span>
-              <span className={`ml-2 text-body font-medium ${theme.textClass}`}>
-                {getPersonnelRequirements(level)}
-              </span>
-            </div>
+          <div
+            data-testid={TECHNICAL_DETAILS_WIDGET_IDS.label("maintenance-level")}
+          >
+            <dt className={cn("text-caption font-semibold", colors.text)}>
+              Estimated Staffing
+            </dt>
+            <dd className="mt-xs text-body font-medium">
+              {getPersonnelRequirements(level)}
+            </dd>
           </div>
-        </div>
+        </dl>
+      </CIAComponentCard>
 
-        <div className="p-sm bg-white dark:bg-gray-800 rounded-md shadow-md border border-neutral-light dark:border-neutral-dark">
-          <h4
-            className="text-md font-medium mb-md"
-            data-testid={TECHNICAL_DETAILS_WIDGET_IDS.header('implementation')}
-          >
-            Implementation Requirements
-          </h4>
-          <ul
-            className="list-disc list-inside space-y-xs text-body text-gray-600 dark:text-gray-400"
-            data-testid={TECHNICAL_DETAILS_WIDGET_IDS.list('implementation-steps')}
-          >
-            {getTechnicalRequirements(component, level).map((req, index) => (
-              <li
-                key={`${component}-req-${index}`}
-                data-testid={TECHNICAL_DETAILS_WIDGET_IDS.item(`requirement-${index}`)}
-              >
-                {req}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="mb-sm">
-        <button
-          onClick={() => setShowAdvancedDetails(!showAdvancedDetails)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              setShowAdvancedDetails(!showAdvancedDetails);
-            }
-          }}
-          className="w-full flex items-center justify-between p-sm bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-          aria-expanded={showAdvancedDetails}
-          aria-controls={`${testId}-${component}-advanced-content`}
-          aria-label={`Toggle ${component} advanced details section`}
-          data-testid={`${testId}-${component}-toggle-advanced`}
+      <section
+        aria-labelledby={`${testId}-${component}-requirements`}
+        className={WidgetClasses.card}
+      >
+        <h3
+          id={`${testId}-${component}-requirements`}
+          className={WidgetClasses.subheading}
+          data-testid={TECHNICAL_DETAILS_WIDGET_IDS.header("implementation")}
         >
-          <span className="text-body font-medium">
-            {showAdvancedDetails ? "Hide" : "Show"} Advanced Details
-          </span>
-          <span className="text-gray-500">
-            {showAdvancedDetails ? "\u25B2" : "\u25BC"}
-          </span>
-        </button>
-        
-        {showAdvancedDetails && (
-          <div id={`${testId}-${component}-advanced-content`} className="mt-sm space-y-sm">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-sm">
-              <div className="p-sm bg-white dark:bg-gray-800 rounded-md shadow-sm border border-neutral-light dark:border-neutral-dark">
-                <h4 className="text-body font-medium flex items-center mb-sm">
-                  <span className={`mr-xs ${theme.accentClass}`}>\uD83D\uDCBB</span>Technologies
-                </h4>
-                <p className={`text-sm ${theme.textClass}`}>
-                  {getOptionalProperty(
-                    details,
-                    "technologies",
-                    getTechnologies(component, level)
-                  )}
-                </p>
-              </div>
+          Implementation Requirements
+        </h3>
+        <ul
+          className={cn(WidgetClasses.body, "list-disc space-y-xs pl-5")}
+          data-testid={TECHNICAL_DETAILS_WIDGET_IDS.list("implementation-steps")}
+        >
+          {requirements.map((requirement, index) => (
+            <li
+              key={requirement}
+              data-testid={TECHNICAL_DETAILS_WIDGET_IDS.item(`requirement-${index}`)}
+            >
+              {requirement}
+            </li>
+          ))}
+        </ul>
+      </section>
 
-              <div className="p-sm bg-white dark:bg-gray-800 rounded-md shadow-sm border border-neutral-light dark:border-neutral-dark">
-                <h4 className="text-body font-medium flex items-center mb-sm">
-                  <span className={`mr-xs ${theme.accentClass}`}>\u2699\uFE0F</span>
-                  Configurations
-                </h4>
-                <p className={`text-sm ${theme.textClass}`}>
-                  {getOptionalProperty(
-                    details,
-                    "configurations",
-                    getConfigurations(component, level)
-                  )}
-                </p>
-              </div>
-            </div>
-
-            <div className="p-sm bg-white dark:bg-gray-800 rounded-md shadow-sm border border-gray-200 dark:border-gray-700">
-              <h4 className="text-body font-medium flex items-center mb-sm">
-                <span className={`mr-xs ${theme.accentClass}`}>\uD83D\uDC68\u200D\uD83D\uDCBB</span>Expertise Required
-              </h4>
+      <Disclosure
+        title="Advanced Details"
+        buttonTestId={`${testId}-${component}-toggle-advanced`}
+      >
+        <dl className="space-y-md">
+          <div>
+            <dt className="text-body font-semibold">Technologies</dt>
+            <dd className={WidgetClasses.body}>
+              {getText(details, "technologies", getTechnologies(component, level))}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-body font-semibold">Configurations</dt>
+            <dd className={WidgetClasses.body}>
+              {getText(details, "configurations", getConfigurations(component, level))}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-body font-semibold">Expertise Required</dt>
+            <dd>
               <ul
-                className="grid grid-cols-1 lg:grid-cols-2 gap-xs"
-                data-testid={TECHNICAL_DETAILS_WIDGET_IDS.list('required-expertise')}
+                className={cn(WidgetClasses.body, "list-disc space-y-xs pl-5")}
+                data-testid={TECHNICAL_DETAILS_WIDGET_IDS.list("required-expertise")}
               >
-                {getExpertiseRequired(component, level).map((expertise, index) => (
-                  <li
-                    key={`${component}-exp-${index}`}
-                    className="flex items-center text-sm"
-                  >
-                    <span className={`mr-xs ${theme.accentClass}`}>•</span>
-                    <span>{expertise}</span>
-                  </li>
+                {getExpertiseRequired(component, level).map((expertise) => (
+                  <li key={expertise}>{expertise}</li>
                 ))}
               </ul>
-            </div>
+            </dd>
           </div>
-        )}
-      </div>
+        </dl>
+      </Disclosure>
     </div>
   );
 };

@@ -3,7 +3,7 @@
  */
 
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { KeyboardShortcutHelp } from './KeyboardShortcutHelp';
 import { KeyboardShortcutProvider } from '../../contexts/KeyboardShortcutContext';
@@ -210,14 +210,35 @@ describe('KeyboardShortcutHelp', () => {
     expect(dialog).toBeInTheDocument();
   });
 
-  it('has proper ARIA label on backdrop', () => {
+  it('names the close button', () => {
     render(
       <KeyboardShortcutProvider>
         <KeyboardShortcutHelp isOpen={true} onClose={vi.fn()} />
       </KeyboardShortcutProvider>
     );
 
-    const backdrop = screen.getByLabelText(/close keyboard shortcuts dialog/i);
-    expect(backdrop).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /close keyboard shortcuts dialog/i })
+    ).toBeInTheDocument();
+  });
+
+  it('moves focus inside while open and restores it on close', async () => {
+    const renderHelp = (isOpen: boolean): React.ReactElement => (
+      <KeyboardShortcutProvider>
+        <button type="button">Opener</button>
+        <KeyboardShortcutHelp isOpen={isOpen} onClose={vi.fn()} />
+      </KeyboardShortcutProvider>
+    );
+    const { rerender } = render(renderHelp(false));
+    const opener = screen.getByRole('button', { name: 'Opener' });
+    opener.focus();
+
+    rerender(renderHelp(true));
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /close keyboard shortcuts dialog/i })).toHaveFocus();
+    });
+
+    rerender(renderHelp(false));
+    expect(opener).toHaveFocus();
   });
 });

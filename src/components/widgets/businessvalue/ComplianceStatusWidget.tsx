@@ -1,23 +1,187 @@
-import React, { useCallback, useMemo, useState } from "react";
-import { WIDGET_ICONS, WIDGET_TITLES, UI_DISPLAY_LIMITS } from "../../../constants/appConstants";
+import React, { useMemo, useState } from "react";
+import { WIDGET_ICONS, WIDGET_TITLES } from "../../../constants/appConstants";
 import { COMPLIANCE_TEST_IDS } from "../../../constants/testIds";
 import { useComplianceService } from "../../../hooks/useComplianceService";
-import { CIAComponent, SecurityLevel } from "../../../types/cia";
-import { StatusType } from "../../../types/common/StatusTypes";
-import { ComplianceStatusDetails } from "../../../types/compliance";
-import { ComplianceStatusWidgetProps } from "../../../types/widget-props";
-import { isNullish } from "../../../utils/typeGuards";
-import { getWidgetAriaDescription } from "../../../utils/accessibility";
-import { cn } from "../../../utils/tailwindClassHelpers";
+import type { CIAComponent, SecurityLevel } from "../../../types/cia";
+import type { ComplianceStatusDetails } from "../../../types/compliance";
+import type { ComplianceStatusWidgetProps } from "../../../types/widget-props";
+import { CIA_COMPONENTS, CIA_COMPONENT_LABELS } from "../../../utils/ciaColorUtils";
+import logger from "../../../utils/logger";
+import { getSecurityLevelValue } from "../../../utils/securityLevelUtils";
+import { WidgetClasses, cn } from "../../../utils/tailwindClassHelpers";
+import ProgressBar from "../../common/ProgressBar";
 import StatusBadge from "../../common/StatusBadge";
 import WidgetContainer from "../../common/WidgetContainer";
 import WidgetErrorBoundary from "../../common/WidgetErrorBoundary";
 
-const getBadgeStatus = (complianceScore: number): StatusType => {
-  if (complianceScore >= 80) return "success";
-  if (complianceScore >= 50) return "warning";
-  return "error";
+/** Required levels used when the service does not provide them. */
+const DEFAULT_REQUIRED_LEVELS: Record<
+  string,
+  Record<CIAComponent, SecurityLevel> | undefined
+> = {
+  "PCI DSS": { availability: "High", integrity: "High", confidentiality: "High" },
+  HIPAA: { availability: "High", integrity: "High", confidentiality: "High" },
+  GDPR: { availability: "Moderate", integrity: "High", confidentiality: "High" },
 };
+
+/** Framework groups in display order, with their colors and test IDs. */
+const FRAMEWORK_GROUPS = [
+  {
+    key: "compliantFrameworks",
+    title: "Compliant",
+    icon: "✓",
+    itemPrefix: COMPLIANCE_TEST_IDS.FRAMEWORK_ITEM_PREFIX,
+    listTestId: COMPLIANCE_TEST_IDS.COMPLIANT_FRAMEWORKS_LIST,
+    classes:
+      "border-green-300 bg-green-50 text-green-800 hover:bg-green-100 dark:border-green-700 dark:bg-green-900/20 dark:text-green-300 dark:hover:bg-green-900/40",
+  },
+  {
+    key: "partiallyCompliantFrameworks",
+    title: "Partial",
+    icon: "⚠",
+    itemPrefix: `${COMPLIANCE_TEST_IDS.FRAMEWORK_ITEM_PREFIX}-partial`,
+    listTestId: COMPLIANCE_TEST_IDS.PARTIALLY_COMPLIANT_FRAMEWORKS_LIST,
+    classes:
+      "border-yellow-300 bg-yellow-50 text-yellow-800 hover:bg-yellow-100 dark:border-yellow-700 dark:bg-yellow-900/20 dark:text-yellow-300 dark:hover:bg-yellow-900/40",
+  },
+  {
+    key: "nonCompliantFrameworks",
+    title: "Non-Compliant",
+    icon: "✗",
+    itemPrefix: `${COMPLIANCE_TEST_IDS.FRAMEWORK_ITEM_PREFIX}-non`,
+    listTestId: COMPLIANCE_TEST_IDS.NON_COMPLIANT_FRAMEWORKS_LIST,
+    classes:
+      "border-red-300 bg-red-50 text-red-800 hover:bg-red-100 dark:border-red-700 dark:bg-red-900/20 dark:text-red-300 dark:hover:bg-red-900/40",
+  },
+] as const;
+
+interface ScoreRating {
+  status: "success" | "warning" | "error";
+  label: string;
+  tips: readonly [string, string];
+}
+
+/**
+ * Rate a compliance score and suggest what to do next.
+ */
+function getScoreRating(score: number): ScoreRating {
+  if (score >= 80) {
+    return {
+      status: "success",
+      label: "On track",
+      tips: [
+        "Maintain strong posture with regular reviews",
+        "Prepare for upcoming regulatory changes",
+      ],
+    };
+  }
+  if (score >= 50) {
+    return {
+      status: "warning",
+      label: "Needs work",
+      tips: [
+        "Address specific gaps in partial frameworks",
+        "Implement regular compliance monitoring",
+      ],
+    };
+  }
+  return {
+    status: "error",
+    label: "At risk",
+    tips: [
+      "Focus on foundational security controls",
+      "Prioritize controls that satisfy several frameworks",
+    ],
+  };
+}
+
+/**
+ * Run a service call, logging failures and returning null instead.
+ */
+function tryService<T>(description: string, call: () => T): T | null {
+  try {
+    return call();
+  } catch (err) {
+    logger.error(`Error getting ${description}`, err);
+    return null;
+  }
+}
+
+interface FrameworkAnalysisProps {
+  framework: string;
+  levels: Record<CIAComponent, SecurityLevel>;
+  getRequiredLevel: (component: CIAComponent) => SecurityLevel;
+  /** Steps that close the gaps, or null when no analysis is available */
+  gaps: string[] | null;
+}
+
+/**
+ * Selected versus required levels for one framework, with its gaps.
+ */
+const FrameworkAnalysis: React.FC<FrameworkAnalysisProps> = ({
+  framework,
+  levels,
+  getRequiredLevel,
+  gaps,
+}) => (
+  <div className={WidgetClasses.card}>
+    <h3 className={WidgetClasses.subheading}>{framework} Analysis</h3>
+    <table className="w-full text-left text-body">
+      <thead className="text-caption text-gray-600 dark:text-gray-400">
+        <tr>
+          <th scope="col" className="py-xs font-medium">Component</th>
+          <th scope="col" className="py-xs font-medium">Selected</th>
+          <th scope="col" className="py-xs font-medium">Required</th>
+        </tr>
+      </thead>
+      <tbody>
+        {CIA_COMPONENTS.map((component) => {
+          const requiredLevel = getRequiredLevel(component);
+          const isMet =
+            getSecurityLevelValue(levels[component]) >=
+            getSecurityLevelValue(requiredLevel);
+          return (
+            <tr key={component} className="border-t">
+              <th scope="row" className="py-xs font-medium">
+                {CIA_COMPONENT_LABELS[component]}
+              </th>
+              <td
+                className={cn(
+                  "py-xs font-semibold",
+                  isMet
+                    ? "text-success-dark dark:text-success-light"
+                    : "text-error-dark dark:text-error-light"
+                )}
+              >
+                <span aria-hidden="true">{isMet ? "✓" : "✗"}</span>{" "}
+                {levels[component]}
+                <span className="sr-only">
+                  {isMet ? " (requirement met)" : " (below requirement)"}
+                </span>
+              </td>
+              <td className="py-xs">{requiredLevel}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+    {gaps === null && (
+      <p className={cn(WidgetClasses.body, "mt-sm")}>
+        No gap analysis available
+      </p>
+    )}
+    {gaps !== null && gaps.length > 0 && (
+      <>
+        <h4 className="mt-sm text-body font-semibold">How to close the gaps</h4>
+        <ul className={cn(WidgetClasses.body, "list-disc space-y-xs pl-5")}>
+          {gaps.map((gap, index) => (
+            <li key={`${gap}-${index}`}>{gap}</li>
+          ))}
+        </ul>
+      </>
+    )}
+  </div>
+);
 
 /**
  * ComplianceStatusWidget displays status of compliance with various frameworks
@@ -33,8 +197,6 @@ const ComplianceStatusWidget: React.FC<ComplianceStatusWidgetProps> = ({
   availabilityLevel,
   integrityLevel,
   confidentialityLevel,
-  industry,
-  region,
   className = "",
   testId = COMPLIANCE_TEST_IDS.WIDGET,
 }) => {
@@ -43,174 +205,81 @@ const ComplianceStatusWidget: React.FC<ComplianceStatusWidgetProps> = ({
     error: serviceError,
     isLoading,
   } = useComplianceService();
-
   const [activeFramework, setActiveFramework] = useState<string | null>(null);
 
-  const overallSecurityLevel = useMemo(() => {
-    const levelValues: Record<SecurityLevel, number> = {
-      None: 0,
-      Low: 1,
-      Moderate: 2,
-      High: 3,
-      "Very High": 4,
+  const levels: Record<CIAComponent, SecurityLevel> = {
+    availability: availabilityLevel,
+    integrity: integrityLevel,
+    confidentiality: confidentialityLevel,
+  };
+
+  const { complianceStatus, statusText } = useMemo((): {
+    complianceStatus: ComplianceStatusDetails | null;
+    statusText: string;
+  } => {
+    const selected = [
+      availabilityLevel,
+      integrityLevel,
+      confidentialityLevel,
+    ] as const;
+    const status = complianceService
+      ? tryService("compliance status", () =>
+          complianceService.getComplianceStatus(...selected)
+        )
+      : null;
+    const text =
+      status && complianceService
+        ? tryService("compliance status text", () =>
+            complianceService.getComplianceStatusText?.(...selected)
+          )
+        : null;
+    return {
+      complianceStatus: status,
+      statusText:
+        text || status?.status || "Unable to determine compliance status",
     };
-
-    const minValue = Math.min(
-      levelValues[availabilityLevel],
-      levelValues[integrityLevel],
-      levelValues[confidentialityLevel]
-    );
-
-    const levels: SecurityLevel[] = [
-      "None",
-      "Low",
-      "Moderate",
-      "High",
-      "Very High",
-    ];
-    return levels.find((_, index) => index === minValue) || "Moderate";
-  }, [availabilityLevel, integrityLevel, confidentialityLevel]);
-
-  const complianceStatus = useMemo((): ComplianceStatusDetails | null => {
-    if (isLoading || serviceError || !complianceService) return null;
-
-    try {
-      return complianceService.getComplianceStatus(
-        availabilityLevel,
-        integrityLevel,
-        confidentialityLevel
-      );
-    } catch (err) {
-      console.error("Error getting compliance status:", err);
-      return null;
-    }
   }, [
     complianceService,
     availabilityLevel,
     integrityLevel,
     confidentialityLevel,
-    industry,
-    region,
-    isLoading,
-    serviceError,
   ]);
 
-  const getComplianceStatusText = useCallback((): string => {
-    if (isLoading) return "Loading compliance status...";
-    if (serviceError) return "Error loading compliance status";
-    if (!complianceStatus) return "Unable to determine compliance status";
-
-    try {
-      if (complianceService?.getComplianceStatusText) {
-        const statusText = complianceService.getComplianceStatusText(
-          availabilityLevel,
-          integrityLevel,
-          confidentialityLevel
-        );
-
-        if (!isNullish(statusText)) {
-          return statusText;
-        }
-      }
-
-      if (complianceStatus.status) {
-        return complianceStatus.status;
-      }
-
-      return `Based on ${overallSecurityLevel} security level`;
-    } catch (err) {
-      console.error("Error getting compliance status text:", err);
-      return "Unable to determine compliance status";
-    }
-  }, [
-    complianceService,
-    complianceStatus,
-    availabilityLevel,
-    integrityLevel,
-    confidentialityLevel,
-    overallSecurityLevel,
-    isLoading,
-    serviceError,
-  ]);
-
-  const statusText = useMemo(
-    () => getComplianceStatusText(),
-    [getComplianceStatusText]
-  );
-
-  const gapAnalysis = useMemo(() => {
-    if (isLoading || serviceError || !complianceService || !activeFramework)
-      return null;
-
-    try {
-      return complianceService.getComplianceGapAnalysis(
+  const gaps = useMemo((): string[] | null => {
+    if (!complianceService || !activeFramework) return null;
+    const analysis = tryService("gap analysis", () =>
+      complianceService.getComplianceGapAnalysis(
         availabilityLevel,
         integrityLevel,
         confidentialityLevel,
         activeFramework
-      );
-    } catch (err) {
-      console.error("Error getting gap analysis:", err);
-      return null;
-    }
+      )
+    );
+    if (!analysis) return null;
+    // The table already shows which levels fall short, so list what to do.
+    return (analysis.gaps ?? []).flatMap((gap) =>
+      typeof gap === "string" ? gap : (gap.recommendations ?? [])
+    );
   }, [
     complianceService,
     activeFramework,
     availabilityLevel,
     integrityLevel,
     confidentialityLevel,
-    isLoading,
-    serviceError,
   ]);
 
-  const getFrameworkRequiredLevel = useCallback(
-    (framework: string, component: CIAComponent): SecurityLevel => {
-      if (complianceService?.getFrameworkRequiredLevel) {
-        try {
-          return complianceService.getFrameworkRequiredLevel(
-            framework,
-            component
-          );
-        } catch (err) {
-          console.error(`Error getting required level for ${framework}:`, err);
-        }
-      }
+  const getRequiredLevel = (
+    framework: string,
+    component: CIAComponent
+  ): SecurityLevel =>
+    tryService(`required level for ${framework}`, () =>
+      complianceService?.getFrameworkRequiredLevel?.(framework, component)
+    ) ??
+    DEFAULT_REQUIRED_LEVELS[framework]?.[component] ??
+    "Moderate";
 
-      const defaultLevels: Record<
-        string,
-        Record<CIAComponent, SecurityLevel>
-      > = {
-        "PCI DSS": {
-          availability: "High",
-          integrity: "High",
-          confidentiality: "High",
-        },
-        HIPAA: {
-          availability: "High",
-          integrity: "High",
-          confidentiality: "High",
-        },
-        GDPR: {
-          availability: "Moderate",
-          integrity: "High",
-          confidentiality: "High",
-        },
-        "ISO 27001": {
-          availability: "Moderate",
-          integrity: "Moderate",
-          confidentiality: "Moderate",
-        },
-        "SOC 2": {
-          availability: "Moderate",
-          integrity: "Moderate",
-          confidentiality: "Moderate",
-        },
-      };
-
-      return defaultLevels[framework]?.[component] || "Moderate";
-    },
-    [complianceService]
-  );
+  const score = complianceStatus?.complianceScore ?? 0;
+  const rating = getScoreRating(score);
 
   return (
     <WidgetErrorBoundary widgetName="Compliance Status">
@@ -222,264 +291,111 @@ const ComplianceStatusWidget: React.FC<ComplianceStatusWidgetProps> = ({
         isLoading={isLoading}
         error={serviceError}
       >
-      <div 
-        className="p-xs space-y-xs"
-        role="region"
-        aria-label={getWidgetAriaDescription(
-          "Compliance Status",
-          "Status of compliance with regulatory frameworks and industry standards"
-        )}
-      >
-        <section 
-          className="mb-xs"
-          aria-label="Overall Compliance Status"
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-xs mb-xs">
-            <div className="p-xs bg-info-light/10 dark:bg-info-dark/20 rounded border border-info-light/30 dark:border-info-dark/30">
-              <div className="text-caption text-info-dark dark:text-info-light font-medium mb-xs">Status</div>
-              <div className="text-body-lg font-bold text-info-dark dark:text-info-light">
-                {statusText}
-              </div>
+        <div className="space-y-lg">
+          <div className={WidgetClasses.card}>
+            <p className="mb-sm text-body-lg font-semibold">{statusText}</p>
+            <div className="mb-sm flex items-center justify-between gap-sm">
+              <span
+                className="text-title font-bold"
+                data-testid={COMPLIANCE_TEST_IDS.COMPLIANCE_SCORE}
+              >
+                {score}%
+              </span>
+              <StatusBadge
+                status={rating.status}
+                testId={COMPLIANCE_TEST_IDS.COMPLIANCE_STATUS_BADGE}
+              >
+                {rating.label}
+              </StatusBadge>
             </div>
-            <div className="p-xs bg-success-light/10 dark:bg-success-dark/20 rounded border border-success-light/30 dark:border-success-dark/30">
-              <div className="text-caption text-success-dark dark:text-success-light font-medium mb-xs">Score</div>
-              <div className="flex items-center">
-                <div className="text-body-lg font-bold text-success-dark dark:text-success-light mr-xs" data-testid={COMPLIANCE_TEST_IDS.COMPLIANCE_SCORE}>
-                  {complianceStatus?.complianceScore ?? 0}%
-                </div>
-                <StatusBadge
-                  status={getBadgeStatus(complianceStatus?.complianceScore ?? 0)}
-                  testId={COMPLIANCE_TEST_IDS.COMPLIANCE_STATUS_BADGE}
-                >
-                  {getBadgeStatus(complianceStatus?.complianceScore ?? 0)}
-                </StatusBadge>
-              </div>
-            </div>
+            <ProgressBar
+              label="Compliance score"
+              value={score}
+              variant={rating.status}
+              testId={COMPLIANCE_TEST_IDS.COMPLIANCE_SCORE_BAR}
+            />
           </div>
-          
+
           {complianceStatus && (
-            <div 
-              className="relative h-1 rounded-full bg-info-light/20 dark:bg-info-dark overflow-hidden"
-              role="progressbar"
-              aria-valuenow={complianceStatus.complianceScore ?? 0}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label={`Compliance score: ${complianceStatus.complianceScore ?? 0} percent`}
-            >
-              <div
-                style={{ width: `${complianceStatus.complianceScore ?? 0}%` }}
-                className="h-full bg-info dark:bg-info-light"
-                data-testid={COMPLIANCE_TEST_IDS.COMPLIANCE_SCORE_BAR}
-              ></div>
-            </div>
-          )}
-        </section>
-
-        {complianceStatus && (
-          <div className="mb-xs">
-            <h3 className="text-body-lg font-medium mb-xs">Frameworks</h3>
-            
-            {complianceStatus.compliantFrameworks.length > 0 && (
-              <div className="mb-xs">
-                <div className="text-caption text-success-dark dark:text-success-light font-medium mb-xs"><span aria-hidden="true">✓</span> Compliant</div>
-                <div className="flex flex-wrap gap-xs" data-testid={COMPLIANCE_TEST_IDS.COMPLIANT_FRAMEWORKS_LIST}>
-                  {complianceStatus.compliantFrameworks.map((framework, index) => (
-                    <button
-                      type="button"
-                      key={framework}
-                      onClick={() => setActiveFramework(framework)}
-                      className={cn(
-                        "px-xs py-xs rounded text-caption font-medium transition-all",
-                        "bg-success-light/20 dark:bg-success-dark/30 text-success-dark dark:text-success-light",
-                        "border border-success-light/50 dark:border-success-dark/50",
-                        "hover:bg-success-light/30 dark:hover:bg-success-dark/40",
-                        activeFramework === framework && "ring-1 ring-success dark:ring-success-light"
-                      )}
-                      data-testid={`${COMPLIANCE_TEST_IDS.FRAMEWORK_ITEM_PREFIX}-${index}`}
-                      aria-label={`View ${framework} compliance details`}
-                    >
-                      {framework}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {complianceStatus.partiallyCompliantFrameworks.length > 0 && (
-              <div className="mb-xs">
-                <div className="text-caption text-warning-dark dark:text-warning-light font-medium mb-xs"><span aria-hidden="true">⚠</span> Partial</div>
-                <div className="flex flex-wrap gap-xs" data-testid={COMPLIANCE_TEST_IDS.PARTIALLY_COMPLIANT_FRAMEWORKS_LIST}>
-                  {complianceStatus.partiallyCompliantFrameworks.map((framework, index) => (
-                    <button
-                      type="button"
-                      key={framework}
-                      onClick={() => setActiveFramework(framework)}
-                      className={cn(
-                        "px-xs py-xs rounded text-caption font-medium transition-all",
-                        "bg-warning-light/20 dark:bg-warning-dark/30 text-warning-dark dark:text-warning-light",
-                        "border border-warning-light/50 dark:border-warning-dark/50",
-                        "hover:bg-warning-light/30 dark:hover:bg-warning-dark/40",
-                        activeFramework === framework && "ring-1 ring-warning dark:ring-warning-light"
-                      )}
-                      data-testid={`${COMPLIANCE_TEST_IDS.FRAMEWORK_ITEM_PREFIX}-partial-${index}`}
-                      aria-label={`View ${framework} compliance details`}
-                    >
-                      {framework}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {complianceStatus.nonCompliantFrameworks.length > 0 && (
-              <div className="mb-xs">
-                <div className="text-caption text-error-dark dark:text-error-light font-medium mb-xs"><span aria-hidden="true">✗</span> Non-Compliant</div>
-                <div className="flex flex-wrap gap-xs" data-testid={COMPLIANCE_TEST_IDS.NON_COMPLIANT_FRAMEWORKS_LIST}>
-                  {complianceStatus.nonCompliantFrameworks.map((framework, index) => (
-                    <button
-                      type="button"
-                      key={framework}
-                      onClick={() => setActiveFramework(framework)}
-                      className={cn(
-                        "px-xs py-xs rounded text-caption font-medium transition-all",
-                        "bg-error-light/20 dark:bg-error-dark/30 text-error-dark dark:text-error-light",
-                        "border border-error-light/50 dark:border-error-dark/50",
-                        "hover:bg-error-light/30 dark:hover:bg-error-dark/40",
-                        activeFramework === framework && "ring-1 ring-error dark:ring-error-light"
-                      )}
-                      data-testid={`${COMPLIANCE_TEST_IDS.FRAMEWORK_ITEM_PREFIX}-non-${index}`}
-                      aria-label={`View ${framework} compliance details`}
-                    >
-                      {framework}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {activeFramework && (
-          <div className="mb-xs">
-            <div className="p-xs bg-neutral-light/5 dark:bg-neutral-dark/10 rounded border border-neutral-light/20 dark:border-neutral-dark/20">
-              <h3 className="text-body-lg font-medium mb-xs">{activeFramework} Analysis</h3>
-              
-              {gapAnalysis ? (
-                <div className="space-y-xs">
-                  <div className="text-caption text-neutral-dark dark:text-neutral-light">
-                    {gapAnalysis.isCompliant
-                      ? `✓ Meeting ${activeFramework} requirements`
-                      : `✗ Not fully meeting ${activeFramework} requirements`}
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-xs">
-                    {["availability", "integrity", "confidentiality"].map((comp) => {
-                      const componentType = comp as CIAComponent;
-                      const currentLevel =
-                        componentType === "availability"
-                          ? availabilityLevel
-                          : componentType === "integrity"
-                          ? integrityLevel
-                          : confidentialityLevel;
-                      const requiredLevel = getFrameworkRequiredLevel(activeFramework, componentType);
-                      const isMeeting = getSecurityLevelValue(currentLevel) >= getSecurityLevelValue(requiredLevel);
-
-                      return (
-                        <div
-                          key={comp}
-                          className={cn(
-                            "p-xs rounded text-caption",
-                            isMeeting
-                              ? "bg-success-light/10 dark:bg-success-dark/20 text-success-dark dark:text-success-light"
-                              : "bg-error-light/10 dark:bg-error-dark/20 text-error-dark dark:text-error-light"
-                          )}
-                        >
-                          <div className="font-medium mb-xs">
-                            {componentType.charAt(0).toUpperCase() + componentType.slice(1)}
-                          </div>
-                          <div className="flex flex-col">
-                            <span>{currentLevel}</span>
-                            <span className="opacity-70">→ {requiredLevel}</span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {gapAnalysis.gaps && gapAnalysis.gaps.length > 0 && (
-                    <div className="text-caption text-error-dark dark:text-error-light">
-                      <div className="font-medium mb-xs">Gaps:</div>
-                      <ul className="space-y-xs pl-xs">
-                        {gapAnalysis.gaps.slice(0, UI_DISPLAY_LIMITS.MAX_DISPLAYED_GAPS).map((gap, index) => (
-                          <li key={index}>
-                            • {typeof gap === "string" ? gap : gap.framework || gap.frameworkDescription || "Undefined gap"}
-                          </li>
+            <section aria-labelledby="compliance-frameworks-heading">
+              <h3
+                id="compliance-frameworks-heading"
+                className={WidgetClasses.subheading}
+              >
+                Frameworks
+              </h3>
+              <p className={cn(WidgetClasses.body, "mb-sm")}>
+                Select a framework to compare your levels with what it requires.
+              </p>
+              <div className="space-y-md">
+                {FRAMEWORK_GROUPS.map((group) => {
+                  const frameworks = complianceStatus[group.key] ?? [];
+                  if (frameworks.length === 0) return null;
+                  return (
+                    <div key={group.key}>
+                      <h4 className="mb-xs text-body font-semibold">
+                        <span aria-hidden="true">{group.icon}</span>{" "}
+                        {group.title}
+                      </h4>
+                      <div
+                        className="flex flex-wrap gap-sm"
+                        data-testid={group.listTestId}
+                      >
+                        {frameworks.map((framework, index) => (
+                          <button
+                            type="button"
+                            key={framework}
+                            aria-pressed={activeFramework === framework}
+                            onClick={() =>
+                              setActiveFramework((current) =>
+                                current === framework ? null : framework
+                              )
+                            }
+                            className={cn(
+                              "min-h-11 rounded-md border px-md text-body font-medium transition-colors",
+                              "aria-pressed:ring-2 aria-pressed:ring-current",
+                              group.classes
+                            )}
+                            data-testid={`${group.itemPrefix}-${index}`}
+                          >
+                            {framework}
+                          </button>
                         ))}
-                        {gapAnalysis.gaps.length > UI_DISPLAY_LIMITS.MAX_DISPLAYED_GAPS && (
-                          <li className="opacity-70">
-                            + {gapAnalysis.gaps.length - UI_DISPLAY_LIMITS.MAX_DISPLAYED_GAPS} more gap
-                            {gapAnalysis.gaps.length - UI_DISPLAY_LIMITS.MAX_DISPLAYED_GAPS !== 1 ? "s" : ""}
-                          </li>
-                        )}
-                      </ul>
+                      </div>
                     </div>
-                  )}
-                </div>
-              ) : (
-                <div className="text-center text-caption text-neutral-dark/70 dark:text-neutral-light/70 py-xs">
-                  No gap analysis available
-                </div>
-              )}
-            </div>
-          </div>
-        )}
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
-        <div className="p-xs bg-info-light/5 dark:bg-info-dark/10 rounded border border-info-light/20 dark:border-info-dark/20">
-          <div className="flex items-center mb-xs">
-            <span className="text-info-dark dark:text-info-light mr-xs" aria-hidden="true">💡</span>
-            <h3 className="text-body font-medium">Tips</h3>
-          </div>
-          <ul className="text-caption text-neutral-dark dark:text-neutral-light space-y-xs pl-xs">
-            {complianceStatus && complianceStatus.complianceScore ? (
-              complianceStatus.complianceScore < 50 ? (
-                <>
-                  <li>• Focus on foundational security controls</li>
-                  <li>• Prioritize multi-framework controls</li>
-                </>
-              ) : complianceStatus.complianceScore < 80 ? (
-                <>
-                  <li>• Address specific gaps in partial frameworks</li>
-                  <li>• Implement regular compliance monitoring</li>
-                </>
-              ) : (
-                <>
-                  <li>• Maintain strong posture with regular reviews</li>
-                  <li>• Prepare for upcoming regulatory changes</li>
-                </>
-              )
-            ) : (
-              <>
-                <li>• Implement controls across all CIA components</li>
-                <li>• Start with industry-relevant frameworks</li>
-              </>
+          <div aria-live="polite">
+            {activeFramework && (
+              <FrameworkAnalysis
+                framework={activeFramework}
+                levels={levels}
+                getRequiredLevel={(component) =>
+                  getRequiredLevel(activeFramework, component)
+                }
+                gaps={gaps}
+              />
             )}
-          </ul>
+          </div>
+
+          <section aria-labelledby="compliance-tips-heading">
+            <h3 id="compliance-tips-heading" className={WidgetClasses.subheading}>
+              Compliance Tips
+            </h3>
+            <ul className={cn(WidgetClasses.body, "list-disc space-y-xs pl-5")}>
+              {rating.tips.map((tip) => (
+                <li key={tip}>{tip}</li>
+              ))}
+            </ul>
+          </section>
         </div>
-      </div>
-    </WidgetContainer>
+      </WidgetContainer>
     </WidgetErrorBoundary>
   );
 };
-
-function getSecurityLevelValue(level: SecurityLevel): number {
-  const levelValues: Record<SecurityLevel, number> = {
-    None: 0,
-    Low: 1,
-    Moderate: 2,
-    High: 3,
-    "Very High": 4,
-  };
-  return levelValues[level] || 0;
-}
 
 export default ComplianceStatusWidget;

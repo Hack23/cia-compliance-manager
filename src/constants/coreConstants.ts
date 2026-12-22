@@ -9,10 +9,7 @@
  * 
  * @example
  * ```typescript
- * import { WIDGET_ICONS, CIA_LABELS, SECURITY_LEVELS } from './constants/coreConstants';
- * 
- * // Using widget icons
- * const icon = WIDGET_ICONS.COMPLIANCE_STATUS; // "⚖️"
+ * import { CIA_LABELS, SECURITY_LEVELS } from './constants/coreConstants';
  * 
  * // Using CIA component labels
  * const label = CIA_LABELS.AVAILABILITY; // "Availability"
@@ -23,43 +20,6 @@
  */
 
 import { SecurityLevel } from "../types/cia";
-
-/**
- * Widget icon constants for consistent icon use across the application.
- * 
- * Each widget has a unique emoji icon that visually represents its purpose
- * in the dashboard. These icons improve user recognition and navigation.
- * 
- * @example
- * ```typescript
- * // In widget header
- * <h2>
- *   {WIDGET_ICONS.SECURITY_SUMMARY} Security Summary
- * </h2>
- * 
- * // In navigation menu
- * const menuItems = [
- *   { icon: WIDGET_ICONS.COMPLIANCE_STATUS, label: 'Compliance' },
- *   { icon: WIDGET_ICONS.COST_ESTIMATION, label: 'Cost Analysis' }
- * ];
- * ```
- */
-export const WIDGET_ICONS = {
-  SECURITY_LEVEL: "🛡️",
-  SECURITY_SUMMARY: "🔐",
-  SECURITY_VISUALIZATION: "📊",
-  COMPLIANCE_STATUS: "⚖️",
-  VALUE_CREATION: "💰",
-  COST_ESTIMATION: "💲",
-  BUSINESS_IMPACT: "💼",
-  TECHNICAL_IMPLEMENTATION: "⚙️",
-  AVAILABILITY_IMPACT: "⏱️",
-  INTEGRITY_IMPACT: "✓",
-  CONFIDENTIALITY_IMPACT: "🔒",
-  SECURITY_RESOURCES: "📚",
-  CIA_IMPACT_SUMMARY: "🧩",
-  TECHNICAL_DETAILS: "⚙️",
-};
 
 /**
  * CIA component icon constants.

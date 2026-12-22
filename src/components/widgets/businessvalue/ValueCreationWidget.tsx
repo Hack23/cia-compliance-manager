@@ -1,14 +1,19 @@
-import React, { useMemo } from "react";
-import { WIDGET_ICONS, WIDGET_TITLES, UI_DISPLAY_LIMITS } from "../../../constants/appConstants";
+import React, { useMemo, useState } from "react";
+import { WIDGET_ICONS, WIDGET_TITLES } from "../../../constants/appConstants";
 import { VALUE_CREATION_WIDGET_IDS } from "../../../constants/testIds";
+import { getDefaultValueStatements } from "../../../data/componentFallbacks";
 import { useCIAContentService } from "../../../hooks/useCIAContentService";
-import { SecurityLevel } from "../../../types/cia";
-import { ValueCreationWidgetProps } from "../../../types/widget-props";
+import type { CIAComponent, SecurityLevel } from "../../../types/cia";
+import type { ValueCreationWidgetProps } from "../../../types/widget-props";
 import { calculateROIEstimate } from "../../../utils/businessValueUtils";
+import { CIA_COMPONENTS } from "../../../utils/ciaColorUtils";
+import logger from "../../../utils/logger";
 import { calculateBusinessImpactLevel } from "../../../utils/riskUtils";
-import { hasMethod, isNullish } from "../../../utils/typeGuards";
-import { getWidgetAriaDescription } from "../../../utils/accessibility";
 import { WidgetClasses, cn } from "../../../utils/tailwindClassHelpers";
+import { hasMethod, isNullish } from "../../../utils/typeGuards";
+import CIAComponentCard from "../../common/CIAComponentCard";
+import Disclosure from "../../common/Disclosure";
+import KeyValuePair from "../../common/KeyValuePair";
 import SecurityLevelIndicator from "../../common/SecurityLevelIndicator";
 import WidgetContainer from "../../common/WidgetContainer";
 import WidgetErrorBoundary from "../../common/WidgetErrorBoundary";
@@ -21,6 +26,123 @@ interface BusinessValueMetric {
   value: string;
   description: string;
   icon?: string;
+}
+
+type SectionId = "summary" | "components" | "business-case";
+
+interface OverallLevelInfo {
+  level: SecurityLevel;
+  /** Position from 1 (weakest) to 5 */
+  score: number;
+  summary: string;
+}
+
+/** Metric definitions; each value is `base` scaled by the overall score. */
+const METRIC_DEFINITIONS = [
+  {
+    category: "Trust Enhancement",
+    base: 95,
+    icon: "🤝",
+    description: "Increased customer and partner trust in your business",
+  },
+  {
+    category: "Operational Efficiency",
+    base: 40,
+    icon: "⚙️",
+    description: "Improved operational efficiency through reliable systems",
+  },
+  {
+    category: "Innovation Enablement",
+    base: 70,
+    icon: "💡",
+    description: "Enhanced ability to launch new digital initiatives",
+  },
+  {
+    category: "Decision Quality",
+    base: 60,
+    icon: "📊",
+    description: "Better business decisions through reliable data",
+  },
+  {
+    category: "Competitive Advantage",
+    base: 50,
+    icon: "🏆",
+    description: "Market differentiation through security capabilities",
+  },
+  {
+    category: "Risk Reduction",
+    base: 80,
+    icon: "🛡️",
+    description: "Reduced likelihood of business disruptions",
+  },
+] as const;
+
+const MODERATE_LEVEL: OverallLevelInfo = {
+  level: "Moderate",
+  score: 3,
+  summary:
+    "Balanced security investments deliver operational stability, data reliability, and reasonable protection that enable business growth.",
+};
+
+/** Keyed by the result of `calculateBusinessImpactLevel`. */
+const OVERALL_LEVELS: Record<string, OverallLevelInfo | undefined> = {
+  Minimal: {
+    level: "None",
+    score: 1,
+    summary:
+      "Minimal security investments provide basic operational capabilities but limited business value.",
+  },
+  Low: {
+    level: "Low",
+    score: 2,
+    summary:
+      "Basic security controls enable fundamental business operations with modest protection against common threats.",
+  },
+  Moderate: MODERATE_LEVEL,
+  High: {
+    level: "High",
+    score: 4,
+    summary:
+      "Strategic security investments create significant business value through enhanced reliability, data integrity, and protected information assets.",
+  },
+  "Very High": {
+    level: "Very High",
+    score: 5,
+    summary:
+      "Premium security investments establish market-leading capabilities and competitive advantages through exceptional reliability, data quality, and information protection.",
+  },
+};
+
+/**
+ * Estimated value metrics, scaled by the overall security score (1-5).
+ */
+function getDefaultValueMetrics(score: number): BusinessValueMetric[] {
+  return METRIC_DEFINITIONS.map(({ base, ...metric }) => ({
+    ...metric,
+    value: `${Math.min(95, Math.max(5, Math.round(base * (0.3 + score * 0.2))))}%`,
+  }));
+}
+
+/**
+ * Call an optional service method, returning undefined when it is missing or
+ * fails so the caller can use its default.
+ */
+function callService(
+  service: unknown,
+  method: string,
+  ...args: unknown[]
+): unknown {
+  if (isNullish(service) || !hasMethod(service, method)) return undefined;
+  try {
+    const methods = service as unknown as Record<
+      string,
+      (...input: unknown[]) => unknown
+    >;
+    return methods[method](...args);
+  } catch (err) {
+    logger.error(`Error calling ${method}`, err);
+    return undefined;
+  }
 }
 
 /**
@@ -41,524 +163,190 @@ const ValueCreationWidget: React.FC<ValueCreationWidgetProps> = ({
   testId = VALUE_CREATION_WIDGET_IDS.root,
 }) => {
   const { ciaContentService, error, isLoading } = useCIAContentService();
+  const [expandedSection, setExpandedSection] = useState<SectionId | null>(
+    "summary"
+  );
 
-  const [expandedSection, setExpandedSection] = React.useState<string | null>("summary");
+  const levels: Record<CIAComponent, SecurityLevel> = {
+    availability: availabilityLevel,
+    integrity: integrityLevel,
+    confidentiality: confidentialityLevel,
+  };
+  const overallLevel = calculateBusinessImpactLevel(
+    availabilityLevel,
+    integrityLevel,
+    confidentialityLevel
+  );
+  const overall = OVERALL_LEVELS[overallLevel] ?? MODERATE_LEVEL;
+  const roiEstimate = calculateROIEstimate(
+    availabilityLevel,
+    integrityLevel,
+    confidentialityLevel
+  );
 
-  const securityScore = useMemo(() => {
-    return calculateBusinessImpactLevel(
-      availabilityLevel,
-      integrityLevel,
-      confidentialityLevel
+  const { valueMetrics, summary } = useMemo(() => {
+    const args = [availabilityLevel, integrityLevel, confidentialityLevel];
+    const metrics = callService(
+      ciaContentService,
+      "getBusinessValueMetrics",
+      ...args
     );
-  }, [availabilityLevel, integrityLevel, confidentialityLevel]);
-
-  const securityScoreAsLevel = useMemo((): SecurityLevel => {
-    switch (securityScore) {
-      case "Minimal":
-        return "None";
-      case "Low":
-        return "Low";
-      case "Moderate":
-        return "Moderate";
-      case "High":
-        return "High";
-      case "Very High":
-        return "Very High";
-      default:
-        return "Moderate"; // Default fallback
-    }
-  }, [securityScore]);
-
-  const impactLevelNumeric = useMemo((): number => {
-    switch (securityScore) {
-      case "Minimal":
-        return 1;
-      case "Low":
-        return 2;
-      case "Moderate":
-        return 3;
-      case "High":
-        return 4;
-      case "Very High":
-        return 5;
-      default:
-        return 3; // Default fallback
-    }
-  }, [securityScore]);
-
-  const valueMetrics = useMemo((): BusinessValueMetric[] => {
-    try {
-      if (!isNullish(ciaContentService)) {
-        if (hasMethod(ciaContentService, "getBusinessValueMetrics")) {
-          const metrics = ciaContentService.getBusinessValueMetrics(
-            availabilityLevel,
-            integrityLevel,
-            confidentialityLevel
-          );
-
-          if (Array.isArray(metrics) && metrics.length > 0) {
-            return metrics;
-          }
-        }
-      }
-
-      return generateFallbackValueMetrics(
-        availabilityLevel,
-        integrityLevel,
-        confidentialityLevel,
-        impactLevelNumeric
-      );
-    } catch (err) {
-      console.error("Error retrieving business value metrics:", err);
-      return generateFallbackValueMetrics(
-        availabilityLevel,
-        integrityLevel,
-        confidentialityLevel,
-        impactLevelNumeric
-      );
-    }
+    const text = callService(
+      ciaContentService,
+      "getBusinessValueSummary",
+      ...args
+    );
+    return {
+      valueMetrics:
+        Array.isArray(metrics) && metrics.length > 0
+          ? (metrics as BusinessValueMetric[])
+          : getDefaultValueMetrics(overall.score),
+      summary: typeof text === "string" && text ? text : overall.summary,
+    };
   }, [
     ciaContentService,
     availabilityLevel,
     integrityLevel,
     confidentialityLevel,
-    impactLevelNumeric,
+    overall,
   ]);
 
-  const getComponentValueStatements = (
-    component: "availability" | "integrity" | "confidentiality",
-    level: SecurityLevel
-  ): string[] => {
-    try {
-      if (!isNullish(ciaContentService)) {
-        if (hasMethod(ciaContentService, "getComponentValueStatements")) {
-          const statements =
-            ciaContentService.getComponentValueStatements(component, level);
-
-          if (Array.isArray(statements) && statements.length > 0) {
-            return statements;
-          }
-        }
-      }
-
-      switch (component) {
-        case "availability":
-          if (level === "None" || level === "Low") {
-            return [
-              "Basic operational continuity",
-              "Minimal protection against service disruptions",
-            ];
-          } else if (level === "Moderate") {
-            return [
-              "Predictable system access and reliable operations",
-              "Improved user satisfaction through consistent service delivery",
-              "Enhanced operational efficiency with reduced downtime",
-            ];
-          } else {
-            return [
-              "Near-continuous operations even during adverse events",
-              "Competitive advantage through superior service reliability",
-              "Protected revenue streams with minimal service interruptions",
-              "Maintained customer trust through consistent service delivery",
-            ];
-          }
-
-        case "integrity":
-          if (level === "None" || level === "Low") {
-            return [
-              "Basic data consistency",
-              "Minimal protection against data errors",
-            ];
-          } else if (level === "Moderate") {
-            return [
-              "Trustworthy data for operational and strategic decisions",
-              "Reduced costs from data errors and reconciliation efforts",
-              "Improved compliance posture with accurate record-keeping",
-            ];
-          } else {
-            return [
-              "Data you can stake your business reputation on",
-              "Enhanced business intelligence through high-quality data",
-              "Reduced fraud risk with validated transactions",
-              "Defensible audit trail for regulatory scrutiny",
-            ];
-          }
-
-        case "confidentiality":
-          if (level === "None" || level === "Low") {
-            return [
-              "Basic information protection",
-              "Minimal safeguards for sensitive data",
-            ];
-          } else if (level === "Moderate") {
-            return [
-              "Protected intellectual property and business secrets",
-              "Reduced risk of data breaches and associated costs",
-              "Enhanced customer and partner trust in data handling",
-            ];
-          } else {
-            return [
-              "Secured competitive advantage through protected innovations",
-              "Strengthened customer trust with demonstrable privacy controls",
-              "Reputation as a secure business partner",
-              "Reduced breach-related costs and regulatory penalties",
-            ];
-          }
-
-        default:
-          return ["No value statements available"];
-      }
-    } catch (err) {
-      console.error(`Error retrieving ${component} value statements:`, err);
-      return [`Unable to retrieve ${component} value statements`];
-    }
-  };
-
-  const getROIEstimate = (): { value: string; description: string } => {
-    try {
-      const roiEstimate = calculateROIEstimate(
-        availabilityLevel,
-        integrityLevel,
-        confidentialityLevel
-      );
-
-      return {
-        value: roiEstimate.value ?? "Unable to calculate", // Ensure value is a string
-        description: roiEstimate.description,
-      };
-    } catch (err) {
-      console.error("Error calculating ROI estimate:", err);
-      return {
-        value: "Unable to calculate",
-        description: "ROI estimation error",
-      };
-    }
-  };
-
-  const getBusinessValueSummary = (): string => {
-    try {
-      if (!isNullish(ciaContentService)) {
-        if (hasMethod(ciaContentService, "getBusinessValueSummary")) {
-          const summary = ciaContentService.getBusinessValueSummary(
-            availabilityLevel,
-            integrityLevel,
-            confidentialityLevel
-          );
-
-          if (typeof summary === "string" && summary) {
-            return summary;
-          }
-        }
-      }
-
-      switch (securityScore) {
-        case "None":
-          return "Minimal security investments provide basic operational capabilities but limited business value.";
-        case "Low":
-          return "Basic security controls enable fundamental business operations with modest protection against common threats.";
-        case "Moderate":
-          return "Balanced security investments deliver operational stability, data reliability, and reasonable protection that enable business growth.";
-        case "High":
-          return "Strategic security investments create significant business value through enhanced reliability, data integrity, and protected information assets.";
-        case "Very High":
-          return "Premium security investments establish market-leading capabilities and competitive advantages through exceptional reliability, data quality, and information protection.";
-        default:
-          return "Security investments can deliver business value through improved operations, enhanced decision-making, and protected information assets.";
-      }
-    } catch (err) {
-      console.error("Error generating business value summary:", err);
-      return "Security investments can deliver business value beyond just risk reduction.";
-    }
-  };
-
-  const roiEstimate = useMemo(
-    () => getROIEstimate(),
-    [
+  const getValueStatements = (component: CIAComponent): string[] => {
+    const statements = callService(
       ciaContentService,
-      availabilityLevel,
-      integrityLevel,
-      confidentialityLevel,
-      securityScore,
-    ]
-  );
-
-  const toggleSection = (section: string): void => {
-    setExpandedSection(expandedSection === section ? null : section);
+      "getComponentValueStatements",
+      component,
+      levels[component]
+    );
+    return Array.isArray(statements) && statements.length > 0
+      ? (statements as string[])
+      : getDefaultValueStatements(component, levels[component]);
   };
+
+  const businessCase: [string, string][] = [
+    [
+      "Executive Summary",
+      `Our ${overallLevel.toLowerCase()} security investment strategy delivers business value through improved operational reliability, data integrity, and information protection.`,
+    ],
+    [
+      "Financial Value",
+      `Our security investments have an estimated ROI of ${roiEstimate.value}, from risk reduction, operational improvements, and business enablement.`,
+    ],
+    [
+      "Strategic Value",
+      "Beyond direct financial returns, our security program creates strategic value by enabling digital initiatives, protecting our brand, and building customer trust.",
+    ],
+  ];
+
+  const getSectionProps = (
+    id: SectionId
+  ): { expanded: boolean; onToggle: (expanded: boolean) => void } => ({
+    expanded: expandedSection === id,
+    onToggle: (expanded) => setExpandedSection(expanded ? id : null),
+  });
 
   return (
     <WidgetErrorBoundary widgetName="Value Creation">
       <WidgetContainer
-        title={WIDGET_TITLES.VALUE_CREATION || "Business Value Creation"}
+        title={WIDGET_TITLES.VALUE_CREATION || "Value Creation"}
         icon={WIDGET_ICONS.VALUE_CREATION || "💰"}
         className={className}
         testId={testId}
         isLoading={isLoading}
         error={error}
       >
-      <div 
-        className={cn("p-md")}
-        role="region"
-        aria-label={getWidgetAriaDescription(
-          "Business Value Creation",
-          "Business value and return on investment created by security investments"
-        )}
-      >
-        {/* Summary cards at top - Compact 3-column grid (responsive) */}
-        <section className={cn("grid grid-cols-1 sm:grid-cols-3 gap-sm mb-md")} aria-label="Summary metrics">
-          <div className={cn("p-sm bg-success-light/10 dark:bg-success-dark/20 rounded-md border border-success-light/30 dark:border-success-dark/30")}>
-            <div className={cn(WidgetClasses.labelNormal, "text-success-dark dark:text-success-light mb-xs")}>ROI</div>
-            <div className={cn("text-heading font-bold text-success-dark dark:text-success-light")} data-testid={VALUE_CREATION_WIDGET_IDS.value('roi')}>
-              {roiEstimate.value}
-            </div>
-            <div className={cn("text-caption text-success-dark/70 dark:text-success-light/70")}>{roiEstimate.description}</div>
-          </div>
-          <div className={cn("p-sm bg-info-light/10 dark:bg-info-dark/20 rounded-md border border-info-light/30 dark:border-info-dark/30")}>
-            <div className={cn(WidgetClasses.labelNormal, "text-info-dark dark:text-info-light mb-xs")}>Security Level</div>
-            <div className={cn("flex items-center")}>
-              <SecurityLevelIndicator level={securityScoreAsLevel} size="sm" />
-              <span className={cn("text-body-lg font-bold text-info-dark dark:text-info-light ml-xs")}>{securityScore}</span>
-            </div>
-          </div>
-          <div className={cn("p-sm bg-primary-light/10 dark:bg-primary-dark/20 rounded-md border border-primary-light/30 dark:border-primary-dark/30")}>
-            <div className={cn(WidgetClasses.labelNormal, "text-primary-dark dark:text-primary-light mb-xs")}>Value Metrics</div>
-            <div className={cn("text-heading font-bold text-primary-dark dark:text-primary-light")}>
-              {valueMetrics.length}
-            </div>
-            <div className={cn("text-caption text-primary-dark/70 dark:text-primary-light/70")}>Categories</div>
-          </div>
-        </section>
-
-        {/* Collapsible sections */}
-        {/* Value Overview */}
-        <div className={cn("mb-sm")}>
-          <button
-            type="button"
-            onClick={() => toggleSection("summary")}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                toggleSection("summary");
-              }
-            }}
-            className={cn("w-full p-sm bg-neutral-light/5 dark:bg-neutral-dark/10 rounded-md border border-neutral-light/20 dark:border-neutral-dark/20 flex justify-between items-center hover:bg-neutral-light/10 dark:hover:bg-neutral-dark/15 transition-colors")}
-            aria-expanded={expandedSection === "summary"}
-            aria-controls="value-overview-content"
-            aria-label="Toggle Value Overview section"
-          >
-            <span className={cn("text-body-lg font-medium")}><span aria-hidden="true">📊</span> Value Overview</span>
-            <span className={cn(WidgetClasses.body)} aria-hidden="true">{expandedSection === "summary" ? "▼" : "▶"}</span>
-          </button>
-          {expandedSection === "summary" && (
-            <div
-              id="value-overview-content"
-              className={cn("p-sm mt-xs bg-info-light/5 dark:bg-info-dark/10 rounded-md border border-info-light/20 dark:border-info-dark/20")}
-            >
-              <p className={cn(WidgetClasses.body, "mb-sm")} data-testid={VALUE_CREATION_WIDGET_IDS.label('summary')}>
-                {getBusinessValueSummary()}
-              </p>
-              <div className={cn("grid grid-cols-1 sm:grid-cols-2 gap-xs")}>
-                {valueMetrics.slice(0, UI_DISPLAY_LIMITS.MAX_PREVIEW_METRICS).map((metric, index) => (
-                  <div key={index} className={cn("p-xs bg-white/50 dark:bg-gray-800/50 rounded")}>
-                    <div className={cn("flex items-center mb-xs")}>
-                      <span className={cn("mr-xs")} aria-hidden="true">{metric.icon || "📈"}</span>
-                      <span className={cn(WidgetClasses.labelNormal)}>{metric.category}</span>
-                    </div>
-                    <div className={cn("text-body font-bold text-info-dark dark:text-info-light")}>{metric.value}</div>
-                  </div>
-                ))}
-              </div>
-              {valueMetrics.length > UI_DISPLAY_LIMITS.MAX_PREVIEW_METRICS && (
-                <div className={cn("text-caption text-neutral-dark/70 dark:text-neutral-light/70 mt-xs text-center")}>
-                  + {valueMetrics.length - UI_DISPLAY_LIMITS.MAX_PREVIEW_METRICS} more metric
-                  {valueMetrics.length - UI_DISPLAY_LIMITS.MAX_PREVIEW_METRICS !== 1 ? "s" : ""}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Component Value - Collapsible */}
-        <div className={cn("mb-sm")}>
-          <button
-            type="button"
-            onClick={() => toggleSection("components")}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                toggleSection("components");
-              }
-            }}
-            className={cn("w-full p-sm bg-neutral-light/5 dark:bg-neutral-dark/10 rounded-md border border-neutral-light/20 dark:border-neutral-dark/20 flex justify-between items-center hover:bg-neutral-light/10 dark:hover:bg-neutral-dark/15 transition-colors")}
-            aria-expanded={expandedSection === "components"}
-            aria-controls="component-value-content"
-            aria-label="Toggle Component Business Value section"
-          >
-            <span className={cn("text-body-lg font-medium")}><span aria-hidden="true">🔒</span> Component Business Value</span>
-            <span className={cn(WidgetClasses.body)} aria-hidden="true">{expandedSection === "components" ? "▼" : "▶"}</span>
-          </button>
-          {expandedSection === "components" && (
-            <div
-              id="component-value-content"
-              className={cn("p-sm mt-xs bg-neutral-light/5 dark:bg-neutral-dark/10 rounded-md border border-neutral-light/20 dark:border-neutral-dark/20 space-y-sm")}
-            >
-              {/* Confidentiality */}
-              <div className={cn("p-xs bg-primary-light/10 dark:bg-primary-dark/20 rounded")}>
-                <div className={cn("flex items-center mb-xs")}>
-                  <span className={cn("mr-xs")} aria-hidden="true">🔒</span>
-                  <span className={cn(WidgetClasses.body, "font-medium text-primary-dark dark:text-primary-light")}>
-                    Confidentiality ({confidentialityLevel})
+        <div className="space-y-sm">
+          <div className={WidgetClasses.grid2Cols}>
+            <KeyValuePair
+              label="Estimated ROI"
+              value={
+                <>
+                  {roiEstimate.value}
+                  <span className="block text-caption font-normal text-gray-600 dark:text-gray-400">
+                    {roiEstimate.description}
                   </span>
-                </div>
-                <ul className={cn("text-caption text-neutral-dark dark:text-neutral-light space-y-xs pl-sm")}>
-                  {getComponentValueStatements("confidentiality", confidentialityLevel).map((statement, index) => (
-                    <li key={index} data-testid={`confidentiality-value-item-${index}`}>• {statement}</li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Integrity */}
-              <div className={cn("p-xs bg-success-light/10 dark:bg-success-dark/20 rounded")}>
-                <div className={cn("flex items-center mb-xs")}>
-                  <span className={cn("mr-xs")} aria-hidden="true">✓</span>
-                  <span className={cn(WidgetClasses.body, "font-medium text-success-dark dark:text-success-light")}>
-                    Integrity ({integrityLevel})
-                  </span>
-                </div>
-                <ul className={cn("text-caption text-neutral-dark dark:text-neutral-light space-y-xs pl-sm")}>
-                  {getComponentValueStatements("integrity", integrityLevel).map((statement, index) => (
-                    <li key={index} data-testid={`integrity-value-item-${index}`}>• {statement}</li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Availability */}
-              <div className={cn("p-xs bg-info-light/10 dark:bg-info-dark/20 rounded")}>
-                <div className={cn("flex items-center mb-xs")}>
-                  <span className={cn("mr-xs")} aria-hidden="true">⏱️</span>
-                  <span className={cn(WidgetClasses.body, "font-medium text-info-dark dark:text-info-light")}>
-                    Availability ({availabilityLevel})
-                  </span>
-                </div>
-                <ul className={cn("text-caption text-neutral-dark dark:text-neutral-light space-y-xs pl-sm")}>
-                  {getComponentValueStatements("availability", availabilityLevel).map((statement, index) => (
-                    <li key={index} data-testid={`availability-value-item-${index}`}>• {statement}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Business Case - Collapsible */}
-        <div className={cn("mb-sm")}>
-          <button
-            type="button"
-            onClick={() => toggleSection("business-case")}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                toggleSection("business-case");
+                </>
               }
-            }}
-            className={cn("w-full p-sm bg-neutral-light/5 dark:bg-neutral-dark/10 rounded-md border border-neutral-light/20 dark:border-neutral-dark/20 flex justify-between items-center hover:bg-neutral-light/10 dark:hover:bg-neutral-dark/15 transition-colors")}
-            aria-expanded={expandedSection === "business-case"}
-            aria-controls="business-case-content"
-            aria-label="Toggle Investment Business Case section"
-          >
-            <span className={cn("text-body-lg font-medium")}><span aria-hidden="true">💼</span> Investment Business Case</span>
-            <span className={cn(WidgetClasses.body)} aria-hidden="true">{expandedSection === "business-case" ? "▼" : "▶"}</span>
-          </button>
-          {expandedSection === "business-case" && (
-            <div
-              id="business-case-content"
-              className={cn("p-sm mt-xs bg-neutral-light/5 dark:bg-neutral-dark/10 rounded-md border border-neutral-light/20 dark:border-neutral-dark/20 space-y-xs")}
+            />
+            <KeyValuePair
+              label="Overall Security Level"
+              value={<SecurityLevelIndicator level={overall.level} />}
+            />
+          </div>
+
+          <Disclosure title="Value Overview" icon="📊" {...getSectionProps("summary")}>
+            <p
+              className={cn(WidgetClasses.body, "mb-md")}
+              data-testid={VALUE_CREATION_WIDGET_IDS.label("summary")}
             >
-              <div className={cn("p-xs bg-info-light/10 dark:bg-info-dark/20 rounded")}>
-                <h5 className={cn(WidgetClasses.labelNormal, "mb-xs")}>Executive Summary</h5>
-                <p className={cn("text-caption")}>
-                  Our {securityScore.toLowerCase()} security investment strategy delivers business value through improved operational reliability, data integrity, and information protection.
-                </p>
-              </div>
-              <div className={cn("p-xs bg-success-light/10 dark:bg-success-dark/20 rounded")}>
-                <h5 className={cn(WidgetClasses.labelNormal, "mb-xs")}>Financial Value</h5>
-                <p className={cn("text-caption")}>
-                  With an estimated ROI of {roiEstimate.value}, our security investments provide strong financial returns through risk reduction, operational improvements, and business enablement.
-                </p>
-              </div>
-              <div className={cn("p-xs bg-primary-light/10 dark:bg-primary-dark/20 rounded")}>
-                <h5 className={cn(WidgetClasses.labelNormal, "mb-xs")}>Strategic Value</h5>
-                <p className={cn("text-caption")}>
-                  Beyond direct financial returns, our security program creates strategic value by enabling digital initiatives, protecting our brand, and building customer trust.
-                </p>
-              </div>
+              {summary}
+            </p>
+            <dl className="space-y-sm">
+              {valueMetrics.map((metric) => (
+                <div
+                  key={metric.category}
+                  className="flex items-start justify-between gap-md"
+                >
+                  <dt className="text-body font-medium">
+                    <span aria-hidden="true">{metric.icon || "📈"}</span>{" "}
+                    {metric.category}
+                    <span className="block text-caption font-normal text-gray-600 dark:text-gray-400">
+                      {metric.description}
+                    </span>
+                  </dt>
+                  <dd className="text-body-lg font-bold">{metric.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Disclosure>
+
+          <Disclosure
+            title="Component Business Value"
+            icon="🔐"
+            {...getSectionProps("components")}
+          >
+            <div className="space-y-sm">
+              {CIA_COMPONENTS.map((component) => (
+                <CIAComponentCard
+                  key={component}
+                  component={component}
+                  badge={
+                    <SecurityLevelIndicator level={levels[component]} size="sm" />
+                  }
+                >
+                  <ul className={cn(WidgetClasses.body, "list-disc space-y-xs pl-5")}>
+                    {getValueStatements(component).map((statement, index) => (
+                      <li
+                        key={statement}
+                        data-testid={`${component}-value-item-${index}`}
+                      >
+                        {statement}
+                      </li>
+                    ))}
+                  </ul>
+                </CIAComponentCard>
+              ))}
             </div>
-          )}
+          </Disclosure>
+
+          <Disclosure
+            title="Investment Business Case"
+            icon="💼"
+            {...getSectionProps("business-case")}
+          >
+            <dl className="space-y-md">
+              {businessCase.map(([title, text]) => (
+                <div key={title}>
+                  <dt className="text-body font-semibold">{title}</dt>
+                  <dd className={WidgetClasses.body}>{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </Disclosure>
         </div>
-      </div>
-    </WidgetContainer>
+      </WidgetContainer>
     </WidgetErrorBoundary>
   );
 };
-
-function generateFallbackValueMetrics(
-  availabilityLevel: SecurityLevel,
-  integrityLevel: SecurityLevel,
-  confidentialityLevel: SecurityLevel,
-  overallLevel: number
-): BusinessValueMetric[] {
-  const impactLevel = calculateBusinessImpactLevel(
-    availabilityLevel,
-    integrityLevel,
-    confidentialityLevel
-  );
-
-  return [
-    {
-      category: "Trust Enhancement",
-      value: getPercentageValue(overallLevel, 95),
-      description: "Increased customer and partner trust in your business",
-      icon: "🤝",
-    },
-    {
-      category: "Operational Efficiency",
-      value: getPercentageValue(overallLevel, 40),
-      description: "Improved operational efficiency through reliable systems",
-      icon: "⚙️",
-    },
-    {
-      category: "Innovation Enablement",
-      value: getPercentageValue(overallLevel, 70),
-      description: "Enhanced ability to launch new digital initiatives",
-      icon: "💡",
-    },
-    {
-      category: "Decision Quality",
-      value: getPercentageValue(overallLevel, 60),
-      description: "Better business decisions through reliable data",
-      icon: "📊",
-    },
-    {
-      category: "Competitive Advantage",
-      value: getPercentageValue(overallLevel, 50),
-      description: "Market differentiation through security capabilities",
-      icon: "🏆",
-    },
-    {
-      category: "Risk Reduction",
-      value: getPercentageValue(overallLevel, 80),
-      description: "Reduced likelihood of business disruptions",
-      icon: "🛡️",
-    },
-  ];
-}
-
-function getPercentageValue(score: number, baseValue: number): string {
-  const percentage = Math.min(
-    95,
-    Math.max(5, Math.round(baseValue * (0.3 + score * 0.2)))
-  );
-  return `${percentage}%`;
-}
 
 export default ValueCreationWidget;
