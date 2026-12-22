@@ -375,7 +375,8 @@
 <a name='L298'></a><a href='#L298'>298</a>
 <a name='L299'></a><a href='#L299'>299</a>
 <a name='L300'></a><a href='#L300'>300</a>
-<a name='L301'></a><a href='#L301'>301</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L301'></a><a href='#L301'>301</a>
+<a name='L302'></a><a href='#L302'>302</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -619,10 +620,11 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -858,10 +860,10 @@ export const ErrorToast: React.FC&lt;ErrorToastProps&gt; = ({
       aria-live="assertive"
       aria-atomic="true"
     &gt;
-      &lt;div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-lg shadow-lg border-l-4 border-red-500 dark:border-red-600 overflow-hidden"&gt;
+      &lt;div className="w-[28rem] max-w-[calc(100vw-2rem)] bg-white dark:bg-gray-800 rounded-lg shadow-lg border-l-4 border-red-500 dark:border-red-600 overflow-hidden"&gt;
         &lt;div className="p-4"&gt;
           &lt;div className="flex items-start"&gt;
-            &lt;div className="flex-shrink-0"&gt;
+            &lt;div className="shrink-0"&gt;
               &lt;svg
                 className="h-6 w-6 text-red-500 dark:text-red-400"
                 fill="none"
@@ -891,15 +893,17 @@ export const ErrorToast: React.FC&lt;ErrorToastProps&gt; = ({
                 {message}
               &lt;/p&gt;
             &lt;/div&gt;
-            &lt;div className="ml-4 flex-shrink-0"&gt;
+            &lt;div className="ml-4 shrink-0"&gt;
               &lt;button
+                type="button"
                 onClick={handleDismiss}
-                className="inline-flex text-gray-400 hover:text-gray-500 dark:text-gray-500 dark:hover:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 rounded"
+                className="-m-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-gray-100"
                 data-testid={`${testId}-close-button`}
                 aria-label="Close notification"
               &gt;
                 &lt;svg
                   className="h-5 w-5"
+                  aria-hidden="true"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -918,16 +922,18 @@ export const ErrorToast: React.FC&lt;ErrorToastProps&gt; = ({
           {retry &amp;&amp; (
             &lt;div className="mt-3"&gt;
               &lt;button
+                type="button"
                 onClick={() =&gt; {
                   retry();
                   handleDismiss();
                 }}
-                className="inline-flex items-center px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 focus:outline-none focus:ring-2 focus:ring-red-500 rounded"
+                className="inline-flex min-h-11 items-center rounded-md px-md text-body font-medium text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-900/30"
                 data-testid={`${testId}-retry-button`}
                 aria-label="Retry operation"
               &gt;
                 &lt;svg
                   className="w-4 h-4 mr-1.5"
+                  aria-hidden="true"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -948,7 +954,7 @@ export const ErrorToast: React.FC&lt;ErrorToastProps&gt; = ({
         {autoHideDuration &gt; 0 &amp;&amp; isVisible &amp;&amp; !isAnimatingOut &amp;&amp; (
           &lt;div className="h-1 bg-gray-200 dark:bg-gray-700 overflow-hidden"&gt;
             &lt;div
-              className="h-full bg-red-500 dark:bg-red-600 animate-progress"
+              className="h-full bg-red-500 dark:bg-red-600"
               style={{
                 animation: `progress ${autoHideDuration}ms linear`,
               }}
@@ -966,9 +972,6 @@ export const ErrorToast: React.FC&lt;ErrorToastProps&gt; = ({
             width: 0%;
           }
         }
-        .animate-progress {
-          animation: progress linear;
-        }
       `}&lt;/style&gt;
     &lt;/div&gt;
   );
@@ -982,7 +985,7 @@ export default ErrorToast;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-22T20:19:21.002Z
+                at 2026-12-22T22:20:04.804Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

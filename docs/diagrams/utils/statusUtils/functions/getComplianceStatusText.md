@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getComplianceStatusText**(`complianceScore`): `string`
 
-Defined in: [utils/statusUtils.ts:114](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/utils/statusUtils.ts#L114)
+Defined in: [utils/statusUtils.ts:114](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/utils/statusUtils.ts#L114)
 
 Gets compliance status text based on compliance score
 

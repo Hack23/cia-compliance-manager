@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getHighestImpactArea**(`availabilityImpact`, `integrityImpact`, `confidentialityImpact`): `string`
 
-Defined in: [utils/riskUtils.ts:441](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/utils/riskUtils.ts#L441)
+Defined in: [utils/riskUtils.ts:448](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/utils/riskUtils.ts#L448)
 
 Identifies the highest impact area from component impact details
 

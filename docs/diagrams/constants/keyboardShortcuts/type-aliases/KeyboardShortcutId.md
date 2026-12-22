@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,6 +8,6 @@
 
 > **KeyboardShortcutId** = keyof *typeof* [`KEYBOARD_SHORTCUTS`](../variables/KEYBOARD_SHORTCUTS.md)
 
-Defined in: [constants/keyboardShortcuts.ts:110](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/constants/keyboardShortcuts.ts#L110)
+Defined in: [constants/keyboardShortcuts.ts:110](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/constants/keyboardShortcuts.ts#L110)
 
 Keyboard shortcut IDs for type-safe access

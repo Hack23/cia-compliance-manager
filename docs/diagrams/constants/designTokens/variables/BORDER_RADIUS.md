@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,11 +8,12 @@
 
 > `const` **BORDER\_RADIUS**: `object`
 
-Defined in: [constants/designTokens.ts:128](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/constants/designTokens.ts#L128)
+Defined in: [constants/designTokens.ts:133](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/constants/designTokens.ts#L133)
 
-Border radius values for consistent rounded corners
+Border radius values for consistent rounded corners.
 
-NOTE: Values optimized to restore rounded appearance from v1.0.6
+Nested surfaces step down one size (widget `lg` > card `md` > badge `sm`)
+so inner corners stay concentric with outer ones.
 
 ## Type Declaration
 
@@ -30,21 +31,21 @@ NOTE: Values optimized to restore rounded appearance from v1.0.6
 
 ### md
 
-> `readonly` **md**: `"12px"` = `'12px'`
+> `readonly` **md**: `"8px"` = `'8px'`
 
-12px - Medium rounding (optimized from 8px for more rounded appearance)
+8px - Medium rounding for cards inside widgets
 
 ### lg
 
-> `readonly` **lg**: `"16px"` = `'16px'`
+> `readonly` **lg**: `"12px"` = `'12px'`
 
-16px - Large rounding for prominent elements (optimized from 12px)
+12px - Large rounding for widget containers and dialogs
 
 ### xl
 
-> `readonly` **xl**: `"20px"` = `'20px'`
+> `readonly` **xl**: `"16px"` = `'16px'`
 
-20px - Extra large rounding (optimized from 16px)
+16px - Extra large rounding
 
 ### full
 

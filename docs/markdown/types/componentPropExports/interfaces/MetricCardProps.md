@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: MetricCardProps
 
-Defined in: [types/componentPropExports.ts:433](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L433)
+Defined in: [types/componentPropExports.ts:427](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L427)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [types/componentPropExports.ts:433](https://github.com/Hack23/cia-co
 
 > **label**: `string`
 
-Defined in: [types/componentPropExports.ts:437](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L437)
+Defined in: [types/componentPropExports.ts:431](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L431)
 
 Metric label
 
@@ -24,7 +24,7 @@ Metric label
 
 > **value**: `string` \| `number`
 
-Defined in: [types/componentPropExports.ts:442](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L442)
+Defined in: [types/componentPropExports.ts:436](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L436)
 
 Metric value
 
@@ -34,7 +34,7 @@ Metric value
 
 > `optional` **unit?**: `string`
 
-Defined in: [types/componentPropExports.ts:447](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L447)
+Defined in: [types/componentPropExports.ts:441](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L441)
 
 Optional unit (e.g., '%', '$')
 
@@ -44,7 +44,7 @@ Optional unit (e.g., '%', '$')
 
 > `optional` **icon?**: `ReactNode`
 
-Defined in: [types/componentPropExports.ts:452](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L452)
+Defined in: [types/componentPropExports.ts:446](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L446)
 
 Optional icon
 
@@ -54,7 +54,7 @@ Optional icon
 
 > `optional` **description?**: `string`
 
-Defined in: [types/componentPropExports.ts:457](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L457)
+Defined in: [types/componentPropExports.ts:451](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L451)
 
 Optional description/subtitle
 
@@ -62,9 +62,9 @@ Optional description/subtitle
 
 ### variant?
 
-> `optional` **variant?**: `"success"` \| `"info"` \| `"warning"` \| `"error"` \| `"primary"` \| `"default"`
+> `optional` **variant?**: `"error"` \| `"success"` \| `"warning"` \| `"info"` \| `"default"` \| `"primary"`
 
-Defined in: [types/componentPropExports.ts:462](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L462)
+Defined in: [types/componentPropExports.ts:456](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L456)
 
 Optional color variant
 
@@ -74,7 +74,7 @@ Optional color variant
 
 > `optional` **testId?**: `string`
 
-Defined in: [types/componentPropExports.ts:467](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L467)
+Defined in: [types/componentPropExports.ts:461](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L461)
 
 Test ID
 
@@ -84,7 +84,7 @@ Test ID
 
 > `optional` **className?**: `string`
 
-Defined in: [types/componentPropExports.ts:472](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L472)
+Defined in: [types/componentPropExports.ts:466](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L466)
 
 Optional CSS class
 
@@ -94,6 +94,6 @@ Optional CSS class
 
 > `optional` **ariaLabel?**: `string`
 
-Defined in: [types/componentPropExports.ts:477](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L477)
+Defined in: [types/componentPropExports.ts:471](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L471)
 
 Optional aria-label for accessibility

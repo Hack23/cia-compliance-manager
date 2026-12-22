@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: SecurityRiskScoreProps
 
-Defined in: [types/componentPropExports.ts:174](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L174)
+Defined in: [types/componentPropExports.ts:168](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L168)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [types/componentPropExports.ts:174](https://github.com/Hack23/cia-co
 
 > **score**: `number`
 
-Defined in: [types/componentPropExports.ts:175](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L175)
+Defined in: [types/componentPropExports.ts:169](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L169)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [types/componentPropExports.ts:175](https://github.com/Hack23/cia-co
 
 > `optional` **maxScore?**: `number`
 
-Defined in: [types/componentPropExports.ts:176](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L176)
+Defined in: [types/componentPropExports.ts:170](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L170)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [types/componentPropExports.ts:176](https://github.com/Hack23/cia-co
 
 > `optional` **label?**: `string`
 
-Defined in: [types/componentPropExports.ts:177](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L177)
+Defined in: [types/componentPropExports.ts:171](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L171)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: [types/componentPropExports.ts:177](https://github.com/Hack23/cia-co
 
 > `optional` **size?**: `"sm"` \| `"md"` \| `"lg"`
 
-Defined in: [types/componentPropExports.ts:178](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L178)
+Defined in: [types/componentPropExports.ts:172](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L172)
 
 ***
 
@@ -46,7 +46,7 @@ Defined in: [types/componentPropExports.ts:178](https://github.com/Hack23/cia-co
 
 > `optional` **showPercentage?**: `boolean`
 
-Defined in: [types/componentPropExports.ts:179](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L179)
+Defined in: [types/componentPropExports.ts:173](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L173)
 
 ***
 
@@ -54,7 +54,7 @@ Defined in: [types/componentPropExports.ts:179](https://github.com/Hack23/cia-co
 
 > `optional` **className?**: `string`
 
-Defined in: [types/componentPropExports.ts:180](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L180)
+Defined in: [types/componentPropExports.ts:174](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L174)
 
 ***
 
@@ -62,4 +62,4 @@ Defined in: [types/componentPropExports.ts:180](https://github.com/Hack23/cia-co
 
 > `optional` **testId?**: `string`
 
-Defined in: [types/componentPropExports.ts:181](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L181)
+Defined in: [types/componentPropExports.ts:175](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L175)

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,18 +8,16 @@
 
 > `const` **SPACING**: `object`
 
-Defined in: [constants/designTokens.ts:22](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/constants/designTokens.ts#L22)
+Defined in: [constants/designTokens.ts:20](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/constants/designTokens.ts#L20)
 
-Spacing scale based on a flexible grid system with optimizations
-Use these values for padding, margin, and gap properties
+Spacing scale on a 4px baseline grid.
 
-NOTE: These values have been optimized to reduce widget empty space
-and provide more compact layouts while maintaining visual hierarchy.
+Use these values for padding, margin, and gap properties. Tailwind exposes
+them as `p-md`, `gap-sm`, `mb-lg`, etc. (see tailwind.config.ts).
 
-⚠️ EXCEPTION: `sm: 6px` breaks the strict 4px/8px grid system but was
-intentionally optimized to fix 50% blank space issues in widgets.
-This value matches the current tailwind.config.ts and preserves
-the optimized UI appearance from v1.0.6+.
+NOTE: Tailwind v4 also resolves sizing utilities against this scale, so
+`max-w-md` or `w-lg` would become 12px/16px. Use numeric or arbitrary
+values (e.g. `max-w-112`) for widths.
 
 ## Type Declaration
 
@@ -31,30 +29,30 @@ the optimized UI appearance from v1.0.6+.
 
 ### sm
 
-> `readonly` **sm**: `"6px"` = `'6px'`
+> `readonly` **sm**: `"8px"` = `'8px'`
 
-6px - Small spacing for compact elements (optimized from 8px)
+8px - Small spacing for compact elements and card gaps
 
 ### md
 
-> `readonly` **md**: `"8px"` = `'8px'`
+> `readonly` **md**: `"12px"` = `'12px'`
 
-8px - Medium spacing (optimized from 16px for more compact layouts)
+12px - Medium spacing, default card padding
 
 ### lg
 
 > `readonly` **lg**: `"16px"` = `'16px'`
 
-16px - Large spacing for section separation (optimized from 24px)
+16px - Large spacing for section separation and widget padding
 
 ### xl
 
 > `readonly` **xl**: `"24px"` = `'24px'`
 
-24px - Extra large spacing for major sections (optimized from 32px)
+24px - Extra large spacing for major sections
 
 ### xxl
 
 > `readonly` **xxl**: `"40px"` = `'40px'`
 
-40px - XXL spacing for page-level separation (optimized from 48px)
+40px - XXL spacing for page-level separation

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,13 +8,19 @@
 
 > `const` **SEMANTIC\_COLORS**: `object`
 
-Defined in: [constants/designTokens.ts:84](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/constants/designTokens.ts#L84)
+Defined in: [constants/designTokens.ts:88](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/constants/designTokens.ts#L88)
 
 Semantic color system
 These colors should be used based on meaning, not appearance
 
-NOTE: Primary color uses purple to restore v1.0.6 appearance.
-This provides better visual distinction from info/blue colors.
+Usage contract (enforced by designTokens.test.ts, WCAG 2.1 AA 4.5:1):
+- `dark`  is readable as text on light surfaces
+- `light` is readable as text on dark surfaces
+- `main`  is a solid fill; white text is readable on every `main` except
+  `warning`, which takes dark text
+
+NOTE: Purple is reserved for the confidentiality component (see
+ciaColorUtils.ts), so it is not used for general actions.
 
 ## Type Declaration
 
@@ -22,19 +28,19 @@ This provides better visual distinction from info/blue colors.
 
 > `readonly` **primary**: `object`
 
-Primary brand color for main actions and emphasis (purple for brand identity)
+Primary color for main actions and emphasis
 
 #### primary.light
 
-> `readonly` **light**: `"#c084fc"` = `'#c084fc'`
+> `readonly` **light**: `"#93c5fd"` = `'#93c5fd'`
 
 #### primary.main
 
-> `readonly` **main**: `"#9333ea"` = `'#9333ea'`
+> `readonly` **main**: `"#2563eb"` = `'#2563eb'`
 
 #### primary.dark
 
-> `readonly` **dark**: `"#7e22ce"` = `'#7e22ce'`
+> `readonly` **dark**: `"#1d4ed8"` = `'#1d4ed8'`
 
 ### success
 
@@ -44,15 +50,15 @@ Success states, positive actions, completed items
 
 #### success.light
 
-> `readonly` **light**: `"#4caf50"` = `'#4caf50'`
+> `readonly` **light**: `"#4ade80"` = `'#4ade80'`
 
 #### success.main
 
-> `readonly` **main**: `"#27ae60"` = `'#27ae60'`
+> `readonly` **main**: `"#15803d"` = `'#15803d'`
 
 #### success.dark
 
-> `readonly` **dark**: `"#1e8449"` = `'#1e8449'`
+> `readonly` **dark**: `"#166534"` = `'#166534'`
 
 ### warning
 
@@ -62,15 +68,15 @@ Warning states, caution, pending items
 
 #### warning.light
 
-> `readonly` **light**: `"#feca57"` = `'#feca57'`
+> `readonly` **light**: `"#fcd34d"` = `'#fcd34d'`
 
 #### warning.main
 
-> `readonly` **main**: `"#f1c40f"` = `'#f1c40f'`
+> `readonly` **main**: `"#f59e0b"` = `'#f59e0b'`
 
 #### warning.dark
 
-> `readonly` **dark**: `"#f39c12"` = `'#f39c12'`
+> `readonly` **dark**: `"#92400e"` = `'#92400e'`
 
 ### error
 
@@ -80,15 +86,15 @@ Error states, critical issues, destructive actions
 
 #### error.light
 
-> `readonly` **light**: `"#ff6b6b"` = `'#ff6b6b'`
+> `readonly` **light**: `"#f87171"` = `'#f87171'`
 
 #### error.main
 
-> `readonly` **main**: `"#e74c3c"` = `'#e74c3c'`
+> `readonly` **main**: `"#dc2626"` = `'#dc2626'`
 
 #### error.dark
 
-> `readonly` **dark**: `"#c0392b"` = `'#c0392b'`
+> `readonly` **dark**: `"#b91c1c"` = `'#b91c1c'`
 
 ### info
 
@@ -102,11 +108,11 @@ Informational states, neutral emphasis (blue colors)
 
 #### info.main
 
-> `readonly` **main**: `"#3b82f6"` = `'#3b82f6'`
+> `readonly` **main**: `"#2563eb"` = `'#2563eb'`
 
 #### info.dark
 
-> `readonly` **dark**: `"#2563eb"` = `'#2563eb'`
+> `readonly` **dark**: `"#1d4ed8"` = `'#1d4ed8'`
 
 ### neutral
 
@@ -116,12 +122,12 @@ Neutral/secondary elements
 
 #### neutral.light
 
-> `readonly` **light**: `"#b8b8cc"` = `'#b8b8cc'`
+> `readonly` **light**: `"#cbd5e1"` = `'#cbd5e1'`
 
 #### neutral.main
 
-> `readonly` **main**: `"#95a5a6"` = `'#95a5a6'`
+> `readonly` **main**: `"#64748b"` = `'#64748b'`
 
 #### neutral.dark
 
-> `readonly` **dark**: `"#7f8c8d"` = `'#7f8c8d'`
+> `readonly` **dark**: `"#475569"` = `'#475569'`

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **formatLargeNumber**(`value`): `string`
 
-Defined in: [utils/formatUtils.ts:354](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/utils/formatUtils.ts#L354)
+Defined in: [utils/formatUtils.ts:354](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/utils/formatUtils.ts#L354)
 
 Formats a large number with abbreviated suffixes (K, M, B)
 

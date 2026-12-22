@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../README.md)
 
 ***
 
@@ -53,7 +53,6 @@ across the CIA compliance visualization tools. 📝
 
 ## Type Aliases
 
-- [CIAComponentColor](type-aliases/CIAComponentColor.md)
 - [SkeletonVariant](type-aliases/SkeletonVariant.md)
 
 ## References

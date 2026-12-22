@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../README.md)
 
 ***
 
@@ -57,9 +57,3 @@ Re-exports [BUSINESS_IMPACT_CATEGORIES](../riskConstants/variables/BUSINESS_IMPA
 ### RISK\_LEVELS
 
 Re-exports [RISK_LEVELS](../riskConstants/variables/RISK_LEVELS.md)
-
-***
-
-### UI\_DISPLAY\_LIMITS
-
-Re-exports [UI_DISPLAY_LIMITS](../uiConstants/variables/UI_DISPLAY_LIMITS.md)

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **formatError**(`err`, `prefix?`): `string`
 
-Defined in: [utils/errorUtils.ts:107](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/utils/errorUtils.ts#L107)
+Defined in: [utils/errorUtils.ts:107](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/utils/errorUtils.ts#L107)
 
 Formats an error for consistent logging with optional prefix
 

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../README.md)
 
 ***
 
@@ -21,8 +21,13 @@ Centralized component exports simplify imports and promote component reuse.
 
 - [RadarChart](variables/RadarChart.md)
 - [BusinessImpactSection](variables/BusinessImpactSection.md)
+- [CIAComponentCard](variables/CIAComponentCard.md)
+- [Disclosure](variables/Disclosure.md)
+- [Pagination](variables/Pagination.md)
+- [ProgressBar](variables/ProgressBar.md)
 - [RiskLevelBadge](variables/RiskLevelBadge.md)
 - [SecurityLevelBadge](variables/SecurityLevelBadge.md)
+- [SecurityLevelControl](variables/SecurityLevelControl.md)
 - [StatusBadge](variables/StatusBadge.md)
 - [BusinessImpactAnalysisWidget](variables/BusinessImpactAnalysisWidget.md)
 - [SecurityLevelWidget](variables/SecurityLevelWidget.md)

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getSemanticColor**(`type`, `variant?`): `string`
 
-Defined in: [constants/designTokens.ts:261](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/constants/designTokens.ts#L261)
+Defined in: [constants/designTokens.ts:264](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/constants/designTokens.ts#L264)
 
 Helper function to get semantic color
 
@@ -16,13 +16,13 @@ Helper function to get semantic color
 
 ### type
 
-`"success"` \| `"info"` \| `"warning"` \| `"error"` \| `"neutral"` \| `"primary"`
+`"error"` \| `"success"` \| `"warning"` \| `"info"` \| `"neutral"` \| `"primary"`
 
 Color type (primary, success, warning, error, info, neutral)
 
 ### variant?
 
-`"light"` \| `"dark"` \| `"main"` = `'main'`
+`"main"` \| `"light"` \| `"dark"` = `'main'`
 
 Color variant (light, main, dark)
 

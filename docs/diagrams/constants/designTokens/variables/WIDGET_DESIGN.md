@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,35 +8,33 @@
 
 > `const` **WIDGET\_DESIGN**: `object`
 
-Defined in: [constants/designTokens.ts:207](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/constants/designTokens.ts#L207)
+Defined in: [constants/designTokens.ts:210](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/constants/designTokens.ts#L210)
 
 Widget-specific design tokens
-
-NOTE: Values optimized for compact layout while maintaining readability
 
 ## Type Declaration
 
 ### padding
 
-> `readonly` **padding**: `"16px"` = `'16px'`
+> `readonly` **padding**: `"16px"` = `SPACING.lg`
 
-Standard padding for widget containers (optimized to 16px from 24px)
+Standard padding for widget containers
 
 ### borderRadius
 
-> `readonly` **borderRadius**: `"12px"` = `'12px'`
+> `readonly` **borderRadius**: `"12px"` = `BORDER_RADIUS.lg`
 
 Border radius for widget containers
 
 ### shadow
 
-> `readonly` **shadow**: `"0 2px 8px 0 rgba(0, 0, 0, 0.1)"` = `'0 2px 8px 0 rgba(0, 0, 0, 0.1)'`
+> `readonly` **shadow**: `"0 1px 2px 0 rgba(0, 0, 0, 0.05)"` = `SHADOWS.sm`
 
 Shadow for widget containers
 
 ### sectionGap
 
-> `readonly` **sectionGap**: `"8px"` = `'8px'`
+> `readonly` **sectionGap**: `"16px"` = `SPACING.lg`
 
 Gap between widget sections
 
@@ -48,18 +46,18 @@ Header height
 
 ### headerPadding
 
-> `readonly` **headerPadding**: `"8px"` = `'8px'`
+> `readonly` **headerPadding**: `"12px"` = `SPACING.md`
 
 Header padding
 
 ### contentPadding
 
-> `readonly` **contentPadding**: `"8px"` = `'8px'`
+> `readonly` **contentPadding**: `"16px"` = `SPACING.lg`
 
 Content padding
 
 ### footerPadding
 
-> `readonly` **footerPadding**: `"8px"` = `'8px'`
+> `readonly` **footerPadding**: `"12px"` = `SPACING.md`
 
 Footer padding

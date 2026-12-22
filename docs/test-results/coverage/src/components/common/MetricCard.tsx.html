@@ -44,7 +44,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>17/17</span>
+                <span class='fraction'>15/15</span>
             </div>
         
             
@@ -214,7 +214,8 @@
 <a name='L137'></a><a href='#L137'>137</a>
 <a name='L138'></a><a href='#L138'>138</a>
 <a name='L139'></a><a href='#L139'>139</a>
-<a name='L140'></a><a href='#L140'>140</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -273,7 +274,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">180x</span>
+<span class="cline-any cline-yes">164x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -312,9 +313,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">180x</span>
+<span class="cline-any cline-yes">164x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">180x</span>
+<span class="cline-any cline-yes">164x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -423,31 +425,31 @@ export const MetricCard: React.FC&lt;MetricCardProps&gt; = ({
       container: 'border-primary-light dark:border-primary-dark bg-primary-light/10 dark:bg-primary-dark/20',
       value: 'text-primary-dark dark:text-primary-light',
       label: 'text-primary-dark dark:text-primary-light',
-      description: 'text-primary-dark/70 dark:text-primary-light/70',
+      description: 'text-primary-dark dark:text-primary-light',
     },
     success: {
       container: 'border-green-300 dark:border-green-700 bg-green-50 dark:bg-green-900/20',
-      value: 'text-green-700 dark:text-green-300',
-      label: 'text-green-700 dark:text-green-300',
-      description: 'text-green-600 dark:text-green-400',
+      value: 'text-green-800 dark:text-green-300',
+      label: 'text-green-800 dark:text-green-300',
+      description: 'text-green-800 dark:text-green-400',
     },
     warning: {
       container: 'border-yellow-300 dark:border-yellow-700 bg-yellow-50 dark:bg-yellow-900/20',
-      value: 'text-yellow-700 dark:text-yellow-300',
-      label: 'text-yellow-700 dark:text-yellow-300',
-      description: 'text-yellow-600 dark:text-yellow-400',
+      value: 'text-yellow-800 dark:text-yellow-300',
+      label: 'text-yellow-800 dark:text-yellow-300',
+      description: 'text-yellow-800 dark:text-yellow-400',
     },
     error: {
       container: 'border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-900/20',
-      value: 'text-red-700 dark:text-red-300',
-      label: 'text-red-700 dark:text-red-300',
-      description: 'text-red-600 dark:text-red-400',
+      value: 'text-red-800 dark:text-red-300',
+      label: 'text-red-800 dark:text-red-300',
+      description: 'text-red-800 dark:text-red-400',
     },
     info: {
       container: 'border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/20',
-      value: 'text-blue-700 dark:text-blue-300',
-      label: 'text-blue-700 dark:text-blue-300',
-      description: 'text-blue-600 dark:text-blue-400',
+      value: 'text-blue-800 dark:text-blue-300',
+      label: 'text-blue-800 dark:text-blue-300',
+      description: 'text-blue-800 dark:text-blue-400',
     },
   };
 &nbsp;
@@ -455,33 +457,34 @@ export const MetricCard: React.FC&lt;MetricCardProps&gt; = ({
 &nbsp;
   return (
     &lt;div
-      className={`p-sm border rounded-md ${colors.container} ${className}`}
+      className={`min-w-0 p-md border rounded-md ${colors.container} ${className}`}
       data-testid={testId}
+      role="group"
       aria-label={ariaLabel || `${label}: ${value}${unit || ''}`}
     &gt;
-      &lt;div className={`flex items-center ${icon ? 'justify-between' : 'justify-end'} mb-sm`}&gt;
+      &lt;div className="flex items-start gap-xs"&gt;
         {icon &amp;&amp; (
-          &lt;span className="text-body" aria-hidden="true"&gt;
+          &lt;span className="text-caption" aria-hidden="true"&gt;
             {icon}
           &lt;/span&gt;
         )}
-        &lt;span
-          className={`text-heading font-bold leading-none ${colors.value}`}
-          data-testid={`${testId}-value`}
+        &lt;p
+          className={`text-caption font-medium ${colors.label}`}
+          data-testid={`${testId}-label`}
         &gt;
-          {value}
-          {unit &amp;&amp; &lt;span className={unit.startsWith(' ') ? '' : 'ml-1'}&gt;{unit}&lt;/span&gt;}
-        &lt;/span&gt;
+          {label}
+        &lt;/p&gt;
       &lt;/div&gt;
       &lt;p
-        className={`text-caption font-medium ${colors.label}`}
-        data-testid={`${testId}-label`}
+        className={`mt-xs text-subheading font-bold leading-tight wrap-break-word ${colors.value}`}
+        data-testid={`${testId}-value`}
       &gt;
-        {label}
+        {value}
+        {unit &amp;&amp; &lt;span className={unit.startsWith(' ') ? '' : 'ml-1'}&gt;{unit}&lt;/span&gt;}
       &lt;/p&gt;
       {description &amp;&amp; (
         &lt;p
-          className={`text-xs mt-sm ${colors.description}`}
+          className={`text-caption mt-xs ${colors.description}`}
           data-testid={`${testId}-description`}
         &gt;
           {description}
@@ -499,7 +502,7 @@ export default MetricCard;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-22T20:19:21.002Z
+                at 2026-12-22T22:20:04.804Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

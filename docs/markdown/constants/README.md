@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../README.md)
 
 ***
 
@@ -7,12 +7,6 @@
 # constants
 
 ## References
-
-### UI\_DISPLAY\_LIMITS
-
-Re-exports [UI_DISPLAY_LIMITS](uiConstants/variables/UI_DISPLAY_LIMITS.md)
-
-***
 
 ### SecurityLevelKey
 

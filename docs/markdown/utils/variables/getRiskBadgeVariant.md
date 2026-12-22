@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../README.md)
 
 ***
 
@@ -6,9 +6,9 @@
 
 # Variable: getRiskBadgeVariant
 
-> **getRiskBadgeVariant**: (`riskLevel`) => `"success"` \| `"info"` \| `"warning"` \| `"error"` \| `"neutral"`
+> **getRiskBadgeVariant**: (`riskLevel`) => `"error"` \| `"success"` \| `"warning"` \| `"info"` \| `"neutral"`
 
-Defined in: [utils/index.ts:106](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/utils/index.ts#L106)
+Defined in: [utils/index.ts:106](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/utils/index.ts#L106)
 
 Get badge variant for risk level
 
@@ -22,6 +22,6 @@ Risk level string
 
 ## Returns
 
-`"success"` \| `"info"` \| `"warning"` \| `"error"` \| `"neutral"`
+`"error"` \| `"success"` \| `"warning"` \| `"info"` \| `"neutral"`
 
 Badge variant

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../README.md)
 
 ***
 
@@ -16,6 +16,10 @@ enabling consistent behavior across the application. 🔄
 
 ## Technical Perspective
 Centralized hook exports simplify imports and promote hook reuse.
+
+## Functions
+
+- [useWideWidget](functions/useWideWidget.md)
 
 ## References
 

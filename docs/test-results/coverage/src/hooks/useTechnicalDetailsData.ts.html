@@ -35,30 +35,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">70.49% </span>
+                <span class="strong">81.96% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>43/61</span>
+                <span class='fraction'>50/61</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">58.33% </span>
+                <span class="strong">70.83% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>14/24</span>
+                <span class='fraction'>17/24</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">76.92% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>10/13</span>
+                <span class='fraction'>13/13</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">70.49% </span>
+                <span class="strong">81.96% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>43/61</span>
+                <span class='fraction'>50/61</span>
             </div>
         
             
@@ -73,7 +73,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line medium'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -498,7 +498,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -512,7 +512,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -526,17 +526,17 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -735,11 +735,11 @@ export function useTechnicalDetailsData(
    * @param level - The security level
    * @returns Technologies description
    */
-  const <span class="fstat-no" title="function not covered" >getTechnologies = (</span>
+  const getTechnologies = (
     component: CIAComponent,
     level: SecurityLevel
   ): string =&gt; {
-<span class="cstat-no" title="statement not covered" >    return getDefaultTechnologies(component, level);</span>
+    return getDefaultTechnologies(component, level);
   };
 &nbsp;
   /**
@@ -749,11 +749,11 @@ export function useTechnicalDetailsData(
    * @param level - The security level
    * @returns Configurations description
    */
-  const <span class="fstat-no" title="function not covered" >getConfigurations = (</span>
+  const getConfigurations = (
     component: CIAComponent,
     level: SecurityLevel
   ): string =&gt; {
-<span class="cstat-no" title="statement not covered" >    return getDefaultConfigurations(component, level);</span>
+    return getDefaultConfigurations(component, level);
   };
 &nbsp;
   /**
@@ -763,21 +763,21 @@ export function useTechnicalDetailsData(
    * @param level - The security level
    * @returns Array of expertise requirements
    */
-  const <span class="fstat-no" title="function not covered" >getExpertiseRequired = (</span>
+  const getExpertiseRequired = (
     component: CIAComponent,
     level: SecurityLevel
   ): string[] =&gt; {
-<span class="cstat-no" title="statement not covered" >    try {</span>
-<span class="cstat-no" title="statement not covered" >      if (!isNullish(ciaContentService)) {</span>
-        const expertise = (<span class="cstat-no" title="statement not covered" >ciaContentService as CIAContentService).getRequiredExpertise?.(</span>
+    try {
+      <span class="missing-if-branch" title="else path not taken" >E</span>if (!isNullish(ciaContentService)) {
+        const expertise = (ciaContentService as CIAContentService).getRequiredExpertise?.(
           component,
           level
         );
-<span class="cstat-no" title="statement not covered" >        if (Array.isArray(expertise) &amp;&amp; expertise.length &gt; 0) {</span>
+        <span class="missing-if-branch" title="if path not taken" >I</span>if (Array.isArray(expertise) &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >expertise.length &gt; 0)</span> {
 <span class="cstat-no" title="statement not covered" >          return expertise;</span>
         }
       }
-<span class="cstat-no" title="statement not covered" >      return getDefaultExpertise(component, level);</span>
+      return getDefaultExpertise(component, level);
     } catch (err) {
 <span class="cstat-no" title="statement not covered" >      console.error(`Error getting ${component} expertise requirements:`, err);</span>
 <span class="cstat-no" title="statement not covered" >      return getDefaultExpertise(component, level);</span>
@@ -805,7 +805,7 @@ export function useTechnicalDetailsData(
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-22T20:19:21.002Z
+                at 2026-12-22T22:20:04.804Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

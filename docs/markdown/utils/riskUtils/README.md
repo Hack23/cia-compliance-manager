@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../README.md)
 
 ***
 
@@ -14,6 +14,7 @@
 
 - [getDefaultBusinessImpact](functions/getDefaultBusinessImpact.md)
 - [getRiskLevelFromSecurityLevel](functions/getRiskLevelFromSecurityLevel.md)
+- [getOverallRiskLevel](functions/getOverallRiskLevel.md)
 - [formatRiskLevel](functions/formatRiskLevel.md)
 - [getRiskLevelFromImpactLevel](functions/getRiskLevelFromImpactLevel.md)
 - [getStatusBadgeForRiskLevel](functions/getStatusBadgeForRiskLevel.md)

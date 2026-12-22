@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getShadow**(`depth`): `string`
 
-Defined in: [constants/designTokens.ts:273](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/constants/designTokens.ts#L273)
+Defined in: [constants/designTokens.ts:276](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/constants/designTokens.ts#L276)
 
 Helper function to get shadow value
 
@@ -16,7 +16,7 @@ Helper function to get shadow value
 
 ### depth
 
-`"none"` \| `"sm"` \| `"md"` \| `"lg"` \| `"xl"` \| `"xxl"`
+`"sm"` \| `"md"` \| `"lg"` \| `"none"` \| `"xl"` \| `"xxl"`
 
 Shadow depth
 

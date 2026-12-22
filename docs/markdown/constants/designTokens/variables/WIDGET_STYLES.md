@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > `const` **WIDGET\_STYLES**: `object`
 
-Defined in: [constants/designTokens.ts:295](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/constants/designTokens.ts#L295)
+Defined in: [constants/designTokens.ts:298](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/constants/designTokens.ts#L298)
 
 Widget-specific styling utilities
 These helpers generate consistent className strings for common widget patterns
@@ -114,7 +114,7 @@ Get badge classes
 
 ##### variant?
 
-`"success"` \| `"info"` \| `"warning"` \| `"error"` \| `"neutral"` \| `"primary"` = `'neutral'`
+`"error"` \| `"success"` \| `"warning"` \| `"info"` \| `"neutral"` \| `"primary"` = `'neutral'`
 
 Color variant (primary, success, warning, error, info, neutral)
 

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > `const` **WidgetClasses**: `object`
 
-Defined in: [utils/tailwindClassHelpers.ts:34](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/utils/tailwindClassHelpers.ts#L34)
+Defined in: [utils/tailwindClassHelpers.ts:34](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/utils/tailwindClassHelpers.ts#L34)
 
 Standard class patterns for consistent widget styling
 
@@ -47,35 +47,35 @@ Use for emphasized or highlighted sections
 
 ### heading
 
-> `readonly` **heading**: `"text-subheading font-semibold text-gray-800 dark:text-gray-100 mb-md"` = `'text-subheading font-semibold text-gray-800 dark:text-gray-100 mb-md'`
+> `readonly` **heading**: `"text-subheading font-semibold text-gray-800 dark:text-gray-100 mb-sm"` = `'text-subheading font-semibold text-gray-800 dark:text-gray-100 mb-sm'`
 
 Primary heading style for widget titles
 Uses design token typography and semantic colors
 
 ### subheading
 
-> `readonly` **subheading**: `"text-body-lg font-medium text-gray-700 dark:text-gray-200 mb-sm"` = `'text-body-lg font-medium text-gray-700 dark:text-gray-200 mb-sm'`
+> `readonly` **subheading**: `"text-body font-semibold text-gray-800 dark:text-gray-100 mb-sm"` = `'text-body font-semibold text-gray-800 dark:text-gray-100 mb-sm'`
 
 Secondary heading for subsections
 Smaller and medium weight for content hierarchy
 
 ### body
 
-> `readonly` **body**: `"text-body text-gray-600 dark:text-gray-400"` = `'text-body text-gray-600 dark:text-gray-400'`
+> `readonly` **body**: `"text-body text-gray-600 dark:text-gray-300"` = `'text-body text-gray-600 dark:text-gray-300'`
 
 Standard body text style
 Use for primary content and descriptions
 
 ### label
 
-> `readonly` **label**: `"text-caption font-medium text-gray-500 dark:text-gray-500 uppercase tracking-wide"` = `'text-caption font-medium text-gray-500 dark:text-gray-500 uppercase tracking-wide'`
+> `readonly` **label**: `"text-caption font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide"` = `'text-caption font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide'`
 
 Small label text for form labels and metadata
 Uppercase with tracking for emphasis
 
 ### labelNormal
 
-> `readonly` **labelNormal**: `"text-caption font-medium text-gray-500 dark:text-gray-500 tracking-wide"` = `'text-caption font-medium text-gray-500 dark:text-gray-500 tracking-wide'`
+> `readonly` **labelNormal**: `"text-caption font-medium text-gray-600 dark:text-gray-400 tracking-wide"` = `'text-caption font-medium text-gray-600 dark:text-gray-400 tracking-wide'`
 
 Small label text for form labels and metadata in normal case
 Use this when label text should preserve its original casing
@@ -83,14 +83,14 @@ instead of being forced to uppercase.
 
 ### card
 
-> `readonly` **card**: `"rounded-md border border-gray-200 dark:border-gray-600 p-md bg-gray-50 dark:bg-gray-700"` = `'rounded-md border border-gray-200 dark:border-gray-600 p-md bg-gray-50 dark:bg-gray-700'`
+> `readonly` **card**: `"min-w-0 rounded-md border border-gray-200 dark:border-gray-700 p-md bg-gray-50 dark:bg-gray-800"` = `'min-w-0 rounded-md border border-gray-200 dark:border-gray-700 p-md bg-gray-50 dark:bg-gray-800'`
 
 Standard card container for nested content
 Lighter background to distinguish from main container
 
 ### cardWhite
 
-> `readonly` **cardWhite**: `"rounded-lg border border-gray-100 dark:border-gray-700 p-sm bg-white dark:bg-gray-800"` = `'rounded-lg border border-gray-100 dark:border-gray-700 p-sm bg-white dark:bg-gray-800'`
+> `readonly` **cardWhite**: `"min-w-0 rounded-md border border-gray-200 dark:border-gray-700 p-md bg-white dark:bg-gray-800"` = `'min-w-0 rounded-md border border-gray-200 dark:border-gray-700 p-md bg-white dark:bg-gray-800'`
 
 White card container with clean appearance
 Use for primary content cards and widget sections
@@ -118,14 +118,14 @@ Lower contrast for alternative actions
 
 ### grid2Cols
 
-> `readonly` **grid2Cols**: `"grid grid-cols-1 md:grid-cols-2 gap-md"` = `'grid grid-cols-1 md:grid-cols-2 gap-md'`
+> `readonly` **grid2Cols**: `"grid grid-cols-1 @md:grid-cols-2 gap-sm"` = `'grid grid-cols-1 @md:grid-cols-2 gap-sm'`
 
 Two-column grid layout
 Stacks on mobile, 2 columns on medium+ screens
 
 ### grid3Cols
 
-> `readonly` **grid3Cols**: `"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md"` = `'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md'`
+> `readonly` **grid3Cols**: `"grid grid-cols-1 @sm:grid-cols-3 gap-sm"` = `'grid grid-cols-1 @sm:grid-cols-3 gap-sm'`
 
 Three-column grid layout
 Stacks on mobile, 2 columns on tablet, 3 columns on desktop

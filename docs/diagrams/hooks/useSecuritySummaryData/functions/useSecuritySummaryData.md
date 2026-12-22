@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **useSecuritySummaryData**(`availabilityLevel`, `integrityLevel`, `confidentialityLevel`, `ciaContentService`, `complianceService`): `object`
 
-Defined in: [hooks/useSecuritySummaryData.ts:32](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/hooks/useSecuritySummaryData.ts#L32)
+Defined in: [hooks/useSecuritySummaryData.ts:30](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/hooks/useSecuritySummaryData.ts#L30)
 
 Custom hook for SecuritySummaryWidget data calculations
 Extracts all data transformation logic for better testability and reusability
@@ -69,10 +69,6 @@ Computed security summary data and helper functions
 
 > **securityClassification**: `string`
 
-### dataClassification
-
-> **dataClassification**: `string`
-
 ### implementationComplexity
 
 > **implementationComplexity**: `string`
@@ -84,10 +80,6 @@ Computed security summary data and helper functions
 ### businessMaturityLevel
 
 > **businessMaturityLevel**: `string`
-
-### businessMaturityDescription
-
-> **businessMaturityDescription**: `string`
 
 ### costDetails
 
@@ -167,43 +159,4 @@ getStatusVariant('unknown')    // 'neutral' (gray)
 <StatusBadge variant={getStatusVariant(securityLevel)}>
   {securityLevel}
 </StatusBadge>
-```
-
-### getRiskColorClass
-
-> **getRiskColorClass**: (`risk`) => `string`
-
-Gets the appropriate Tailwind CSS color class for a risk level
-
-Provides Tailwind CSS color classes for risk level text styling with
-dark mode support. Colors semantically represent risk severity using
-industry-standard color conventions.
-
-#### Parameters
-
-##### risk
-
-`string`
-
-The risk level string (e.g., "Low Risk", "Critical Risk")
-
-#### Returns
-
-`string`
-
-Tailwind CSS class string for text color with dark mode support
-
-#### Example
-
-```typescript
-getRiskColorClass('Low Risk')      // 'text-green-600 dark:text-green-400'
-getRiskColorClass('Medium Risk')   // 'text-yellow-600 dark:text-yellow-400'
-getRiskColorClass('High Risk')     // 'text-orange-600 dark:text-orange-400'
-getRiskColorClass('Critical Risk') // 'text-red-600 dark:text-red-400'
-getRiskColorClass('Unknown')       // 'text-gray-600 dark:text-gray-400'
-
-// Usage in component
-<span className={getRiskColorClass(riskLevel)}>
-  Risk Level: {riskLevel}
-</span>
 ```

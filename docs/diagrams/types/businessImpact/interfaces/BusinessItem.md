@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: BusinessItem
 
-Defined in: [types/businessImpact.ts:309](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/businessImpact.ts#L309)
+Defined in: [types/businessImpact.ts:309](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/businessImpact.ts#L309)
 
 Business consideration or benefit item
 
@@ -16,7 +16,7 @@ Business consideration or benefit item
 
 > `optional` **title?**: `string`
 
-Defined in: [types/businessImpact.ts:313](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/businessImpact.ts#L313)
+Defined in: [types/businessImpact.ts:313](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/businessImpact.ts#L313)
 
 Title of the consideration or benefit
 
@@ -26,7 +26,7 @@ Title of the consideration or benefit
 
 > **description**: `string`
 
-Defined in: [types/businessImpact.ts:318](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/businessImpact.ts#L318)
+Defined in: [types/businessImpact.ts:318](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/businessImpact.ts#L318)
 
 Description of the consideration or benefit
 
@@ -36,7 +36,7 @@ Description of the consideration or benefit
 
 > `optional` **category?**: `string`
 
-Defined in: [types/businessImpact.ts:323](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/businessImpact.ts#L323)
+Defined in: [types/businessImpact.ts:323](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/businessImpact.ts#L323)
 
 Category of the consideration or benefit (e.g., "financial", "operational")
 
@@ -46,7 +46,7 @@ Category of the consideration or benefit (e.g., "financial", "operational")
 
 > `optional` **priority?**: `number`
 
-Defined in: [types/businessImpact.ts:328](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/businessImpact.ts#L328)
+Defined in: [types/businessImpact.ts:328](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/businessImpact.ts#L328)
 
 Priority or importance (1-5)
 
@@ -56,6 +56,6 @@ Priority or importance (1-5)
 
 > `optional` **icon?**: `string`
 
-Defined in: [types/businessImpact.ts:333](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/businessImpact.ts#L333)
+Defined in: [types/businessImpact.ts:333](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/businessImpact.ts#L333)
 
 Icon representation

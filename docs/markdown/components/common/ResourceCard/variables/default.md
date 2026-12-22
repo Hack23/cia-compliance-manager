@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../../README.md)
 
 ***
 
@@ -6,15 +6,11 @@
 
 # Variable: default
 
-> `const` **default**: `React.FC`\<`ResourceCardProps`\>
+> `const` **default**: `React.FC`\<[`ResourceCardProps`](../interfaces/ResourceCardProps.md)\>
 
-Defined in: [components/common/ResourceCard.tsx:65](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/components/common/ResourceCard.tsx#L65)
+Defined in: [components/common/ResourceCard.tsx:64](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/common/ResourceCard.tsx#L64)
 
-Compact, color-coded resource card.
+Link to an external security resource, opened in a new tab.
 
-Densely packed dashboards forced us to constrain card content:
-- Title is clamped to 2 lines (no horizontal overflow on long titles).
-- Type badge is constrained in width and clipped with ellipsis.
-- Description is truncated to ≤100 chars (preserved for existing test).
-- Tags are limited to 3 visible tags with a "+N" indicator for the rest.
-- A left accent border encodes the CIA component (purple / green / blue).
+A left accent encodes the CIA component. Text wraps instead of being cut
+short, and only the first three tags are shown.

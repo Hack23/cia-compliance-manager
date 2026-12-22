@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../README.md)
 
 ***
 
@@ -8,12 +8,10 @@
 
 ## Variables
 
-- [WIDGET\_ICONS](variables/WIDGET_ICONS.md)
 - [BUSINESS\_IMPACT\_ICONS](variables/BUSINESS_IMPACT_ICONS.md)
 - [CIA\_COMPONENT\_ICONS](variables/CIA_COMPONENT_ICONS.md)
 - [SECURITY\_ICONS](variables/SECURITY_ICONS.md)
 - [SECURITY\_LEVEL\_COLORS](variables/SECURITY_LEVEL_COLORS.md)
-- [UI\_DISPLAY\_LIMITS](variables/UI_DISPLAY_LIMITS.md)
 
 ## Functions
 

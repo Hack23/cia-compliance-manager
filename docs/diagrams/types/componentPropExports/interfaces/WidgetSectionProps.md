@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: WidgetSectionProps
 
-Defined in: [types/componentPropExports.ts:391](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L391)
+Defined in: [types/componentPropExports.ts:385](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L385)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [types/componentPropExports.ts:391](https://github.com/Hack23/cia-co
 
 > **title**: `string`
 
-Defined in: [types/componentPropExports.ts:395](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L395)
+Defined in: [types/componentPropExports.ts:389](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L389)
 
 Section title
 
@@ -24,7 +24,7 @@ Section title
 
 > **children**: `ReactNode`
 
-Defined in: [types/componentPropExports.ts:400](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L400)
+Defined in: [types/componentPropExports.ts:394](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L394)
 
 Section content
 
@@ -34,7 +34,7 @@ Section content
 
 > `optional` **subtitle?**: `string`
 
-Defined in: [types/componentPropExports.ts:405](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L405)
+Defined in: [types/componentPropExports.ts:399](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L399)
 
 Optional subtitle
 
@@ -44,7 +44,7 @@ Optional subtitle
 
 > `optional` **icon?**: `ReactNode`
 
-Defined in: [types/componentPropExports.ts:410](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L410)
+Defined in: [types/componentPropExports.ts:404](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L404)
 
 Optional icon
 
@@ -54,7 +54,7 @@ Optional icon
 
 > `optional` **className?**: `string`
 
-Defined in: [types/componentPropExports.ts:415](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L415)
+Defined in: [types/componentPropExports.ts:409](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L409)
 
 Optional CSS class
 
@@ -64,7 +64,7 @@ Optional CSS class
 
 > `optional` **testId?**: `string`
 
-Defined in: [types/componentPropExports.ts:420](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L420)
+Defined in: [types/componentPropExports.ts:414](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L414)
 
 Test ID
 
@@ -74,7 +74,7 @@ Test ID
 
 > `optional` **ariaLabelledBy?**: `string`
 
-Defined in: [types/componentPropExports.ts:425](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L425)
+Defined in: [types/componentPropExports.ts:419](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L419)
 
 Optional aria-labelledby for accessibility
 
@@ -82,8 +82,8 @@ Optional aria-labelledby for accessibility
 
 ### variant?
 
-> `optional` **variant?**: `"success"` \| `"info"` \| `"warning"` \| `"error"` \| `"primary"` \| `"default"`
+> `optional` **variant?**: `"error"` \| `"success"` \| `"warning"` \| `"info"` \| `"default"` \| `"primary"`
 
-Defined in: [types/componentPropExports.ts:430](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/types/componentPropExports.ts#L430)
+Defined in: [types/componentPropExports.ts:424](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L424)
 
 Section background color variant

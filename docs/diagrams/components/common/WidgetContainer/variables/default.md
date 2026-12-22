@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > `const` **default**: `React.FC`\<[`WidgetContainerProps`](../interfaces/WidgetContainerProps.md)\>
 
-Defined in: [components/common/WidgetContainer.tsx:25](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/components/common/WidgetContainer.tsx#L25)
+Defined in: [components/common/WidgetContainer.tsx:38](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/common/WidgetContainer.tsx#L38)
 
 Container component for dashboard widgets
 
@@ -17,3 +17,8 @@ Container component for dashboard widgets
 This component provides a consistent presentation for all security dashboard
 widgets, with standardized loading, error states, and styling. Consistency
 in presentation helps users navigate security information more effectively. 🎨
+
+## Accessibility
+
+Each widget is a landmark region named by its own `h2` title. The body is
+focusable so keyboard users can scroll it when its content overflows.

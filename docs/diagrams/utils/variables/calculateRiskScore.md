@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../README.md)
 
 ***
 
@@ -8,9 +8,12 @@
 
 > **calculateRiskScore**: (`availabilityLevel`, `integrityLevel`, `confidentialityLevel`) => `number`
 
-Defined in: [utils/index.ts:104](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/utils/index.ts#L104)
+Defined in: [utils/index.ts:104](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/utils/index.ts#L104)
 
-Calculate risk score from security levels
+Calculate the combined security score from the three security levels.
+
+Despite the name, a higher score means stronger controls and lower risk.
+Unknown levels count as "None".
 
 ## Parameters
 

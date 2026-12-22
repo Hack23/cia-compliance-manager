@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../README.md)
 
 ***
 
@@ -15,10 +15,7 @@ consistency across all widgets and components.
 ## Example
 
 ```typescript
-import { WIDGET_ICONS, CIA_LABELS, SECURITY_LEVELS } from './constants/coreConstants';
-
-// Using widget icons
-const icon = WIDGET_ICONS.COMPLIANCE_STATUS; // "⚖️"
+import { CIA_LABELS, SECURITY_LEVELS } from './constants/coreConstants';
 
 // Using CIA component labels
 const label = CIA_LABELS.AVAILABILITY; // "Availability"
@@ -34,7 +31,6 @@ const level = SECURITY_LEVELS.HIGH; // "High"
 
 ## Variables
 
-- [WIDGET\_ICONS](variables/WIDGET_ICONS.md)
 - [CIA\_COMPONENT\_ICONS](variables/CIA_COMPONENT_ICONS.md)
 - [CIA\_LABELS](variables/CIA_LABELS.md)
 - [SECURITY\_LEVEL\_COLORS](variables/SECURITY_LEVEL_COLORS.md)

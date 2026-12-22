@@ -527,6 +527,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/api/functions/hooks.useWideWidget.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/api/functions/services_businessImpactService.createBusinessImpactService.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -1061,6 +1067,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/api/functions/utils_formatUtils.formatDataLabel.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/api/functions/utils_formatUtils.formatDate.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -1302,6 +1314,12 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/api/functions/utils_riskUtils.getImplementationComplexity.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/api/functions/utils_riskUtils.getOverallRiskLevel.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -2016,6 +2034,12 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/api/interfaces/components_common_LoadingSpinner.LoadingSpinnerProps.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/api/interfaces/components_common_ResourceCard.ResourceCardProps.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4199,12 +4223,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ciacompliancemanager.com/api/types/types_componentPropExports.CIAComponentColor.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://ciacompliancemanager.com/api/types/types_componentPropExports.SkeletonVariant.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -4493,6 +4511,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/api/variables/components.CIAComponentCard.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/api/variables/components.ComplianceStatusWidget.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -4511,7 +4535,25 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/api/variables/components.Disclosure.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/api/variables/components.IntegrityImpactWidget.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/api/variables/components.Pagination.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/api/variables/components.ProgressBar.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4530,6 +4572,12 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/api/variables/components.SecurityLevelBadge.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/api/variables/components.SecurityLevelControl.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -5459,18 +5507,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ciacompliancemanager.com/api/variables/constants_uiConstants.UI_DISPLAY_LIMITS.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ciacompliancemanager.com/api/variables/constants_uiConstants.WIDGET_ICONS.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://ciacompliancemanager.com/api/variables/contexts_ErrorContext.ErrorProvider.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -5616,12 +5652,6 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/api/variables/coreConstants.UI_TEXT.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ciacompliancemanager.com/api/variables/coreConstants.WIDGET_ICONS.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -5874,6 +5904,18 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/api/variables/utils_accessibility.ARIA_ROLES.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/api/variables/utils_ciaColorUtils.CIA_COMPONENT_LABELS.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/api/variables/utils_ciaColorUtils.CIA_COMPONENTS.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -6567,7 +6609,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/components/common/CIAComponentCard.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/components/common/CodeBlock.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/components/common/Disclosure.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -6621,6 +6675,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/components/common/Pagination.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/components/common/ProgressBar.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/components/common/ResourceCard.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -6634,6 +6700,12 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/components/common/SecurityLevelBadge.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/components/common/SecurityLevelControl.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -6927,7 +6999,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/data/businessImpactNarratives.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/data/ciaOptionsData.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/data/componentFallbacks.ts.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -7102,6 +7186,12 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/hooks/useTechnicalDetailsData.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/coverage/lcov-report/src/hooks/useWideWidget.ts.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -7521,7 +7611,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/coverage/src/components/common/CIAComponentCard.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/coverage/src/components/common/CodeBlock.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/coverage/src/components/common/Disclosure.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -7575,6 +7677,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/coverage/src/components/common/Pagination.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/coverage/src/components/common/ProgressBar.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/coverage/src/components/common/ResourceCard.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -7588,6 +7702,12 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/coverage/src/components/common/SecurityLevelBadge.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/coverage/src/components/common/SecurityLevelControl.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -7881,7 +8001,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/coverage/src/data/businessImpactNarratives.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/coverage/src/data/ciaOptionsData.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/coverage/src/data/componentFallbacks.ts.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -8056,6 +8188,12 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/coverage/src/hooks/useTechnicalDetailsData.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/coverage/src/hooks/useWideWidget.ts.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -8447,12 +8585,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/App.css.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/App.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -8489,7 +8621,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/components/common/CIAComponentCard.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/components/common/CodeBlock.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/components/common/Disclosure.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -8543,6 +8687,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/components/common/Pagination.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/components/common/ProgressBar.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/components/common/ResourceCard.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -8556,6 +8712,12 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/components/common/SecurityLevelBadge.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/components/common/SecurityLevelControl.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -8849,7 +9011,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/data/businessImpactNarratives.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/data/ciaOptionsData.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/data/componentFallbacks.ts.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -9024,6 +9198,12 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/hooks/useTechnicalDetailsData.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/lcov-report/src/hooks/useWideWidget.ts.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -9395,12 +9575,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ciacompliancemanager.com/test-results/coverage/src/App.css.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/src/App.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -9437,7 +9611,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/src/components/common/CIAComponentCard.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/src/components/common/CodeBlock.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/src/components/common/Disclosure.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -9491,6 +9677,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/src/components/common/Pagination.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/src/components/common/ProgressBar.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/src/components/common/ResourceCard.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -9504,6 +9702,12 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/src/components/common/SecurityLevelBadge.tsx.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/src/components/common/SecurityLevelControl.tsx.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -9797,7 +10001,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/src/data/businessImpactNarratives.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/src/data/ciaOptionsData.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/src/data/componentFallbacks.ts.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -9972,6 +10188,12 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/test-results/coverage/src/hooks/useTechnicalDetailsData.ts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/test-results/coverage/src/hooks/useWideWidget.ts.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -39458,6 +39680,156 @@
   </url>
   <url>
     <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_201816.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221155.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221233.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221247.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221348.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221406.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221422.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221430.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221437.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221445.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221538.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221608.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221619.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221631.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221704.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221716.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221727.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221752.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221803.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221814.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221825.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221837.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221848.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221859.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221911.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ciacompliancemanager.com/cypress/mochawesome/mochawesome_12222026_221922.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

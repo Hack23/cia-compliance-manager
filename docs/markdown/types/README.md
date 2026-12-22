@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../README.md)
 
 ***
 
@@ -328,12 +328,6 @@ Re-exports [BusinessImpactSectionProps](componentPropExports/interfaces/Business
 ### BusinessRiskDisplayProps
 
 Re-exports [BusinessRiskDisplayProps](componentPropExports/interfaces/BusinessRiskDisplayProps.md)
-
-***
-
-### CIAComponentColor
-
-Re-exports [CIAComponentColor](componentPropExports/type-aliases/CIAComponentColor.md)
 
 ***
 

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../README.md)
 
 ***
 
@@ -20,3 +20,4 @@
 - [formatDate](functions/formatDate.md)
 - [formatLargeNumber](functions/formatLargeNumber.md)
 - [formatTimeframe](functions/formatTimeframe.md)
+- [formatDataLabel](functions/formatDataLabel.md)

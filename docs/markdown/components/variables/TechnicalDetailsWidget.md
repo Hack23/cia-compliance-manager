@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > `const` **TechnicalDetailsWidget**: `React.FC`\<[`TechnicalDetailsWidgetProps`](../../types/widget-props/type-aliases/TechnicalDetailsWidgetProps.md)\>
 
-Defined in: [components/widgets/implementationguide/TechnicalDetailsWidget.tsx:28](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/components/widgets/implementationguide/TechnicalDetailsWidget.tsx#L28)
+Defined in: [components/widgets/implementationguide/TechnicalDetailsWidget.tsx:35](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/implementationguide/TechnicalDetailsWidget.tsx#L35)
 
 Widget that displays detailed technical implementation requirements
 
@@ -17,4 +17,4 @@ Widget that displays detailed technical implementation requirements
 This widget provides technical teams with specific implementation details
 for achieving the selected security levels. It helps bridge the gap between
 security requirements and technical implementation by providing concrete
-guidance on controls, configurations, and technologies. \uD83D\uDEE0\uFE0F
+guidance on controls, configurations, and technologies. 🛠️
