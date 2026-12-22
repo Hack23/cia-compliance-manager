@@ -204,7 +204,7 @@
     "cypress-wait-until": "3.0.2",
     "dependency-cruiser": "18.9.1",
     "eslint": "10.17.0",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "jsdom": "31.3.0",
     "knip": "6.57.0",
     "license-compliance": "4.0.0",
@@ -224,7 +224,7 @@
     "typedoc-plugin-mermaid": "1.12.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-7": "npm:typescript@7.0.2",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vite": "8.4.5",
     "vitest": "5.1.2"
   },
