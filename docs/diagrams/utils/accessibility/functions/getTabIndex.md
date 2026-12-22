@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.173**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.174**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getTabIndex**(`isInteractive`, `isDisabled?`): `number` \| `undefined`
 
-Defined in: [utils/accessibility.ts:429](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/utils/accessibility.ts#L429)
+Defined in: [utils/accessibility.ts:429](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/utils/accessibility.ts#L429)
 
 Check if an element should be keyboard focusable
 

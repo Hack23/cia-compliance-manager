@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.173**](../../../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > `const` **SecurityOverviewTab**: `React.FC`\<[`SecurityOverviewTabProps`](../interfaces/SecurityOverviewTabProps.md)\>
 
-Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:32](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L32)
+Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:32](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L32)
 
 Overview tab component for SecuritySummaryWidget
 Displays security profile radar chart and key metrics

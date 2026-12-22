@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.173**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.174**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **shouldIgnoreKeyboardEvent**(`event`): `boolean`
 
-Defined in: [utils/keyboardUtils.ts:343](https://github.com/Hack23/cia-compliance-manager/blob/563a7f59df686ccc7efc315d1297ffc60671cd7f/src/utils/keyboardUtils.ts#L343)
+Defined in: [utils/keyboardUtils.ts:343](https://github.com/Hack23/cia-compliance-manager/blob/e9c87bd243725bea53591d83463637708e8c20b0/src/utils/keyboardUtils.ts#L343)
 
 Check if keyboard event should be ignored for shortcuts
 
