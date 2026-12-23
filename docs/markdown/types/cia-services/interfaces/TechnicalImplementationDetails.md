@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.176**](../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: TechnicalImplementationDetails
 
-Defined in: [types/cia-services.ts:147](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/cia-services.ts#L147)
+Defined in: [types/cia-services.ts:147](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/cia-services.ts#L147)
 
 Technical implementation details
 
@@ -20,7 +20,7 @@ Technical implementation details
 
 > **description**: `string`
 
-Defined in: [types/cia-services.ts:148](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/cia-services.ts#L148)
+Defined in: [types/cia-services.ts:148](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/cia-services.ts#L148)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [types/cia-services.ts:148](https://github.com/Hack23/cia-compliance
 
 > **implementationSteps**: `string`[]
 
-Defined in: [types/cia-services.ts:149](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/cia-services.ts#L149)
+Defined in: [types/cia-services.ts:149](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/cia-services.ts#L149)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [types/cia-services.ts:149](https://github.com/Hack23/cia-compliance
 
 > **effort**: `object`
 
-Defined in: [types/cia-services.ts:150](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/cia-services.ts#L150)
+Defined in: [types/cia-services.ts:150](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/cia-services.ts#L150)
 
 #### development
 
@@ -56,7 +56,7 @@ Defined in: [types/cia-services.ts:150](https://github.com/Hack23/cia-compliance
 
 > `optional` **validationMethod?**: `string`
 
-Defined in: [types/cia-services.ts:155](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/cia-services.ts#L155)
+Defined in: [types/cia-services.ts:155](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/cia-services.ts#L155)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [types/cia-services.ts:155](https://github.com/Hack23/cia-compliance
 
 > `optional` **protectionMethod?**: `string`
 
-Defined in: [types/cia-services.ts:156](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/cia-services.ts#L156)
+Defined in: [types/cia-services.ts:156](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/cia-services.ts#L156)
 
 ***
 
@@ -72,7 +72,7 @@ Defined in: [types/cia-services.ts:156](https://github.com/Hack23/cia-compliance
 
 > `optional` **recoveryMethod?**: `string`
 
-Defined in: [types/cia-services.ts:157](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/cia-services.ts#L157)
+Defined in: [types/cia-services.ts:157](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/cia-services.ts#L157)
 
 ***
 
@@ -80,7 +80,7 @@ Defined in: [types/cia-services.ts:157](https://github.com/Hack23/cia-compliance
 
 > `optional` **expertiseLevel?**: `string`
 
-Defined in: [types/cia-services.ts:158](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/cia-services.ts#L158)
+Defined in: [types/cia-services.ts:158](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/cia-services.ts#L158)
 
 ***
 
@@ -88,4 +88,4 @@ Defined in: [types/cia-services.ts:158](https://github.com/Hack23/cia-compliance
 
 > `optional` **developmentEffort?**: `string`
 
-Defined in: [types/cia-services.ts:159](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/cia-services.ts#L159)
+Defined in: [types/cia-services.ts:159](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/cia-services.ts#L159)

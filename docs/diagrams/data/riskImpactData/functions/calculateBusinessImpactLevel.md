@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.176**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **calculateBusinessImpactLevel**(`availabilityLevel`, `integrityLevel`, `confidentialityLevel`): [`RiskImpactLevel`](../type-aliases/RiskImpactLevel.md)
 
-Defined in: [data/riskImpactData.ts:456](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/data/riskImpactData.ts#L456)
+Defined in: [data/riskImpactData.ts:456](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/data/riskImpactData.ts#L456)
 
 Calculate the overall business impact level based on security levels
 

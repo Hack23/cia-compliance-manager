@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.176**](../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: WidgetActionButtonProps
 
-Defined in: [types/componentPropExports.ts:207](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L207)
+Defined in: [types/componentPropExports.ts:207](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/componentPropExports.ts#L207)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [types/componentPropExports.ts:207](https://github.com/Hack23/cia-co
 
 > **icon**: `string`
 
-Defined in: [types/componentPropExports.ts:208](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L208)
+Defined in: [types/componentPropExports.ts:208](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/componentPropExports.ts#L208)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [types/componentPropExports.ts:208](https://github.com/Hack23/cia-co
 
 > **onClick**: () => `void`
 
-Defined in: [types/componentPropExports.ts:209](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L209)
+Defined in: [types/componentPropExports.ts:209](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/componentPropExports.ts#L209)
 
 #### Returns
 
@@ -34,7 +34,7 @@ Defined in: [types/componentPropExports.ts:209](https://github.com/Hack23/cia-co
 
 > **label**: `string`
 
-Defined in: [types/componentPropExports.ts:210](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L210)
+Defined in: [types/componentPropExports.ts:210](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/componentPropExports.ts#L210)
 
 ***
 
@@ -42,4 +42,4 @@ Defined in: [types/componentPropExports.ts:210](https://github.com/Hack23/cia-co
 
 > `optional` **testId?**: `string`
 
-Defined in: [types/componentPropExports.ts:211](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L211)
+Defined in: [types/componentPropExports.ts:211](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/componentPropExports.ts#L211)

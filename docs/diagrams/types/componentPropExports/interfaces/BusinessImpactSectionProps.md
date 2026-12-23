@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.176**](../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: BusinessImpactSectionProps
 
-Defined in: [types/componentPropExports.ts:25](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L25)
+Defined in: [types/componentPropExports.ts:25](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/componentPropExports.ts#L25)
 
 Props for the BusinessImpactSection component
 
@@ -16,7 +16,7 @@ Props for the BusinessImpactSection component
 
 > **impact**: [`BusinessImpactDetails`](../../cia-services/interfaces/BusinessImpactDetails.md)
 
-Defined in: [types/componentPropExports.ts:26](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L26)
+Defined in: [types/componentPropExports.ts:26](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/componentPropExports.ts#L26)
 
 Business impact data to display
 
@@ -26,7 +26,7 @@ Business impact data to display
 
 > **component**: [`CIAComponent`](../../cia/type-aliases/CIAComponent.md)
 
-Defined in: [types/componentPropExports.ts:27](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L27)
+Defined in: [types/componentPropExports.ts:27](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/componentPropExports.ts#L27)
 
 CIA component that sets the color theme
 
@@ -36,6 +36,6 @@ CIA component that sets the color theme
 
 > `optional` **testId?**: `string`
 
-Defined in: [types/componentPropExports.ts:28](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/types/componentPropExports.ts#L28)
+Defined in: [types/componentPropExports.ts:28](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/componentPropExports.ts#L28)
 
 Optional test ID for testing purposes

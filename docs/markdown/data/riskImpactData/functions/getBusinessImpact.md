@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.176**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getBusinessImpact**(`component`, `level`): [`BusinessImpactDetail`](../../../types/cia-services/interfaces/BusinessImpactDetail.md)
 
-Defined in: [data/riskImpactData.ts:394](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/data/riskImpactData.ts#L394)
+Defined in: [data/riskImpactData.ts:394](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/data/riskImpactData.ts#L394)
 
 Get business impact details for a specific component and security level
 

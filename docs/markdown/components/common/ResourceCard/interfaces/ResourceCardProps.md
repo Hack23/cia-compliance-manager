@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.176**](../../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: ResourceCardProps
 
-Defined in: [components/common/ResourceCard.tsx:9](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/common/ResourceCard.tsx#L9)
+Defined in: [components/common/ResourceCard.tsx:9](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/common/ResourceCard.tsx#L9)
 
 Props for the [ResourceCard](../variables/default.md) component.
 
@@ -16,7 +16,7 @@ Props for the [ResourceCard](../variables/default.md) component.
 
 > **resource**: [`SecurityResource`](../../../../types/securityResources/interfaces/SecurityResource.md)
 
-Defined in: [components/common/ResourceCard.tsx:11](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/common/ResourceCard.tsx#L11)
+Defined in: [components/common/ResourceCard.tsx:11](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/common/ResourceCard.tsx#L11)
 
 Resource to link to
 
@@ -26,7 +26,7 @@ Resource to link to
 
 > `optional` **className?**: `string`
 
-Defined in: [components/common/ResourceCard.tsx:13](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/common/ResourceCard.tsx#L13)
+Defined in: [components/common/ResourceCard.tsx:13](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/common/ResourceCard.tsx#L13)
 
 Additional CSS classes
 
@@ -36,6 +36,6 @@ Additional CSS classes
 
 > `optional` **testId?**: `string`
 
-Defined in: [components/common/ResourceCard.tsx:15](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/common/ResourceCard.tsx#L15)
+Defined in: [components/common/ResourceCard.tsx:15](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/common/ResourceCard.tsx#L15)
 
 Test ID for automated testing

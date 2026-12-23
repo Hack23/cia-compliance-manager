@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.175**](../../../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.176**](../../../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: SecurityOverviewTabProps
 
-Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:26](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L26)
+Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:26](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L26)
 
 Props for SecurityOverviewTab component
 
@@ -16,7 +16,7 @@ Props for SecurityOverviewTab component
 
 > **availabilityLevel**: [`SecurityLevel`](../../../../../types/cia/type-aliases/SecurityLevel.md)
 
-Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:27](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L27)
+Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:27](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L27)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:27](htt
 
 > **integrityLevel**: [`SecurityLevel`](../../../../../types/cia/type-aliases/SecurityLevel.md)
 
-Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:28](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L28)
+Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:28](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L28)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:28](htt
 
 > **confidentialityLevel**: [`SecurityLevel`](../../../../../types/cia/type-aliases/SecurityLevel.md)
 
-Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:29](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L29)
+Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:29](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L29)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:29](htt
 
 > **implementationComplexity**: `string`
 
-Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:30](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L30)
+Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:30](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L30)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:30](htt
 
 > **businessMaturityLevel**: `string`
 
-Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:31](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L31)
+Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:31](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L31)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:31](htt
 
 > **securityScore**: `number`
 
-Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:32](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L32)
+Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:32](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L32)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:32](htt
 
 > `optional` **complianceScore?**: `number`
 
-Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:33](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L33)
+Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:33](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L33)
 
 ***
 
@@ -72,7 +72,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:33](htt
 
 > **testId**: `string`
 
-Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:34](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L34)
+Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:34](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L34)
 
 ***
 
@@ -80,7 +80,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:34](htt
 
 > **getStatusVariant**: (`level`) => [`StatusType`](../../../../../types/common/StatusTypes/type-aliases/StatusType.md)
 
-Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:35](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L35)
+Defined in: [components/widgets/assessmentcenter/SecurityOverviewTab.tsx:35](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityOverviewTab.tsx#L35)
 
 #### Parameters
 

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.176**](../../../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: SecurityComplianceTabProps
 
-Defined in: [components/widgets/assessmentcenter/SecurityComplianceTab.tsx:12](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityComplianceTab.tsx#L12)
+Defined in: [components/widgets/assessmentcenter/SecurityComplianceTab.tsx:12](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityComplianceTab.tsx#L12)
 
 Props for SecurityComplianceTab component
 
@@ -16,7 +16,7 @@ Props for SecurityComplianceTab component
 
 > **securityScore**: `number`
 
-Defined in: [components/widgets/assessmentcenter/SecurityComplianceTab.tsx:14](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityComplianceTab.tsx#L14)
+Defined in: [components/widgets/assessmentcenter/SecurityComplianceTab.tsx:14](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityComplianceTab.tsx#L14)
 
 Shown instead of the compliance score while none is available
 
@@ -26,7 +26,7 @@ Shown instead of the compliance score while none is available
 
 > **complianceStatus**: [`ComplianceStatusType`](../../../../../types/compliance/interfaces/ComplianceStatusType.md) \| `null`
 
-Defined in: [components/widgets/assessmentcenter/SecurityComplianceTab.tsx:15](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityComplianceTab.tsx#L15)
+Defined in: [components/widgets/assessmentcenter/SecurityComplianceTab.tsx:15](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityComplianceTab.tsx#L15)
 
 ***
 
@@ -34,4 +34,4 @@ Defined in: [components/widgets/assessmentcenter/SecurityComplianceTab.tsx:15](h
 
 > **testId**: `string`
 
-Defined in: [components/widgets/assessmentcenter/SecurityComplianceTab.tsx:16](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityComplianceTab.tsx#L16)
+Defined in: [components/widgets/assessmentcenter/SecurityComplianceTab.tsx:16](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityComplianceTab.tsx#L16)

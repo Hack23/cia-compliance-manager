@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.175**](../../../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.176**](../../../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: SecurityImplementationTabProps
 
-Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:15](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L15)
+Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:15](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L15)
 
 Props for SecurityImplementationTab component
 
@@ -16,7 +16,7 @@ Props for SecurityImplementationTab component
 
 > **availabilityLevel**: [`SecurityLevel`](../../../../../types/cia/type-aliases/SecurityLevel.md)
 
-Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:16](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L16)
+Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:16](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L16)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:1
 
 > **integrityLevel**: [`SecurityLevel`](../../../../../types/cia/type-aliases/SecurityLevel.md)
 
-Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:17](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L17)
+Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:17](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L17)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:1
 
 > **confidentialityLevel**: [`SecurityLevel`](../../../../../types/cia/type-aliases/SecurityLevel.md)
 
-Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:18](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L18)
+Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:18](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L18)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:1
 
 > **implementationComplexity**: `string`
 
-Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:19](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L19)
+Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:19](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L19)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:1
 
 > **testId**: `string`
 
-Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:20](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L20)
+Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:20](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L20)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:2
 
 > **implementationTime**: `string`
 
-Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:21](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L21)
+Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:21](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L21)
 
 ***
 
@@ -64,4 +64,4 @@ Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:2
 
 > **requiredResources**: `string`
 
-Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:22](https://github.com/Hack23/cia-compliance-manager/blob/bc027cbf03b7c4bdce030fe083ca41028f2e0abd/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L22)
+Defined in: [components/widgets/assessmentcenter/SecurityImplementationTab.tsx:22](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/components/widgets/assessmentcenter/SecurityImplementationTab.tsx#L22)
