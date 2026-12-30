@@ -146,10 +146,10 @@ template: |
 
   ## 📊 Release Metrics & Evidence
 
-  [![Test Coverage](https://img.shields.io/badge/Coverage-Reports-green?logo=vitest&style=for-the-badge)](https://ciacompliancemanager.com/docs/coverage/)
-  [![API Documentation](https://img.shields.io/badge/API-Documentation-blue?logo=typescript&style=for-the-badge)](https://ciacompliancemanager.com/docs/api/)
-  [![E2E Tests](https://img.shields.io/badge/E2E-Cypress_Reports-green?logo=cypress&style=for-the-badge)](https://ciacompliancemanager.com/docs/cypress/mochawesome/)
-  [![Unit Tests](https://img.shields.io/badge/Unit%20Tests-Reports-green?logo=vitest&style=for-the-badge)](https://ciacompliancemanager.com/docs/test-results/)
+  [![Test Coverage](https://img.shields.io/badge/Coverage-Reports-green?logo=vitest&style=for-the-badge)](https://ciacompliancemanager.com/coverage/)
+  [![API Documentation](https://img.shields.io/badge/API-Documentation-blue?logo=typescript&style=for-the-badge)](https://ciacompliancemanager.com/api/)
+  [![E2E Tests](https://img.shields.io/badge/E2E-Cypress_Reports-green?logo=cypress&style=for-the-badge)](https://ciacompliancemanager.com/cypress/mochawesome/)
+  [![Unit Tests](https://img.shields.io/badge/Unit%20Tests-Reports-green?logo=vitest&style=for-the-badge)](https://ciacompliancemanager.com/test-results/)
 
   All test reports, coverage metrics, and API documentation are generated during build and available in the [Documentation Hub](https://ciacompliancemanager.com/docs/).
 
@@ -243,7 +243,7 @@ template: |
   ## 🚀 Deployment & Links
 
   - **Live Application**: https://ciacompliancemanager.com
-  - **API Documentation**: https://ciacompliancemanager.com/docs/api/
+  - **API Documentation**: https://ciacompliancemanager.com/api/
   - **npm Package**: https://www.npmjs.com/package/cia-compliance-manager
   - **GitHub Repository**: https://github.com/Hack23/cia-compliance-manager
 
@@ -252,7 +252,7 @@ template: |
   | Project | Live Site | API Docs |
   |---------|-----------|----------|
   | [CIA Platform](https://github.com/Hack23/cia) | — | — |
-  | [CIA Compliance Manager](https://github.com/Hack23/cia-compliance-manager) | [ciacompliancemanager.com](https://ciacompliancemanager.com) | [API Docs](https://ciacompliancemanager.com/docs/api/) |
+  | [CIA Compliance Manager](https://github.com/Hack23/cia-compliance-manager) | [ciacompliancemanager.com](https://ciacompliancemanager.com) | [API Docs](https://ciacompliancemanager.com/api/) |
   | [Riksdagsmonitor](https://github.com/Hack23/riksdagsmonitor) | [riksdagsmonitor.com](https://riksdagsmonitor.com) | [API Docs](https://riksdagsmonitor.com/docs/api/) |
   | [EU Parliament Monitor](https://github.com/Hack23/European-Parliament-MCP-Server) | [euparliamentmonitor.com](https://euparliamentmonitor.com) | [API Docs](https://euparliamentmonitor.com/docs/api/) |
   | [Black Trigram](https://github.com/Hack23/blacktrigram) | [blacktrigram.com](https://blacktrigram.com) | [API Docs](https://blacktrigram.com/api/) |
