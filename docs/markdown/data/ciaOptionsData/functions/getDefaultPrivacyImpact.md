@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.176**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getDefaultPrivacyImpact**(`level`): `string`
 
-Defined in: [data/ciaOptionsData.ts:457](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/data/ciaOptionsData.ts#L457)
+Defined in: [data/ciaOptionsData.ts:457](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/data/ciaOptionsData.ts#L457)
 
 Get default privacy impact for a security level
 

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.176**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **toErrorObject**(`err`): `Error`
 
-Defined in: [utils/errorUtils.ts:60](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/utils/errorUtils.ts#L60)
+Defined in: [utils/errorUtils.ts:60](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/utils/errorUtils.ts#L60)
 
 Converts any error value to an Error object
 

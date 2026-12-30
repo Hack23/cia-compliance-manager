@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.176**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **safeAccess**\<`T`\>(`obj`, `path`, `defaultValue?`): `T`
 
-Defined in: [utils/typeGuards.ts:163](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/utils/typeGuards.ts#L163)
+Defined in: [utils/typeGuards.ts:163](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/utils/typeGuards.ts#L163)
 
 Safely access a nested property in an object using a dot notation path
 

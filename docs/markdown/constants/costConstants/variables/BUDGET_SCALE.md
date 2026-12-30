@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.176**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > `const` **BUDGET\_SCALE**: `object`
 
-Defined in: [constants/costConstants.ts:141](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/constants/costConstants.ts#L141)
+Defined in: [constants/costConstants.ts:141](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/constants/costConstants.ts#L141)
 
 Budget scale for cost calculations
 Higher numbers mean higher cost multiplier

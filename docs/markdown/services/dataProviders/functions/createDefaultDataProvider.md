@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.176**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **createDefaultDataProvider**(): [`CIADataProvider`](../../../types/cia-services/interfaces/CIADataProvider.md)
 
-Defined in: [services/dataProviders.ts:8](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/services/dataProviders.ts#L8)
+Defined in: [services/dataProviders.ts:8](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/dataProviders.ts#L8)
 
 Creates a default data provider with mock data
 

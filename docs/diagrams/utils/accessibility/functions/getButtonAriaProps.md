@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.176**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getButtonAriaProps**(`label`, `options?`): `object`
 
-Defined in: [utils/accessibility.ts:245](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/utils/accessibility.ts#L245)
+Defined in: [utils/accessibility.ts:245](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/utils/accessibility.ts#L245)
 
 Generate ARIA props for a button
 

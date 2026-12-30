@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.176**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../../README.md)
 
 ***
 
@@ -8,6 +8,6 @@
 
 > **ShortcutMap** = `Record`\<`string`, [`KeyboardShortcut`](../interfaces/KeyboardShortcut.md)\>
 
-Defined in: [types/keyboard.ts:56](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/types/keyboard.ts#L56)
+Defined in: [types/keyboard.ts:56](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/types/keyboard.ts#L56)
 
 Keyboard shortcut map for registration

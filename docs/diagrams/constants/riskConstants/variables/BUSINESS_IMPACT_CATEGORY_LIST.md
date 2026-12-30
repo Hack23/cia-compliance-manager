@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.176**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
 
 ***
 
@@ -8,6 +8,6 @@
 
 > `const` **BUSINESS\_IMPACT\_CATEGORY\_LIST**: `string`[]
 
-Defined in: [constants/riskConstants.ts:33](https://github.com/Hack23/cia-compliance-manager/blob/e54e5adaedc9a20f23871c3755e331c7b3f804df/src/constants/riskConstants.ts#L33)
+Defined in: [constants/riskConstants.ts:33](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/constants/riskConstants.ts#L33)
 
 Business impact category list for iteration

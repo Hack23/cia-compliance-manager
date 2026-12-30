@@ -1,8 +1,8 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.176**](README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.177**](README.md)
 
 ***
 
-# CIA Compliance Manager — Markdown Documentation v1.1.176
+# CIA Compliance Manager — Markdown Documentation v1.1.177
 
 ## Modules
 
