@@ -40,6 +40,11 @@ export default defineConfig(({ mode }) => ({
       "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com; font-src 'self' data: https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
       "X-Content-Type-Options": "nosniff",
       "X-Frame-Options": "DENY",
+      // COOP/COEP are HTTP-header-only policies: browsers ignore the
+      // <meta http-equiv> forms, so headers are the only effective delivery
+      // (dev/preview here; CloudFront response headers in production).
+      "Cross-Origin-Opener-Policy": "same-origin",
+      "Cross-Origin-Embedder-Policy": "require-corp",
       "Referrer-Policy": "strict-origin-when-cross-origin",
     },
   },
