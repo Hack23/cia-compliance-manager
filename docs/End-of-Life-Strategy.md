@@ -11,12 +11,12 @@
 
 <p align="center">
   <a href="#"><img src="https://img.shields.io/badge/Owner-CEO-0A66C2?style=for-the-badge" alt="Owner"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/Version-2.2-555?style=for-the-badge" alt="Version"/></a>
+  <a href="#"><img src="https://img.shields.io/badge/Version-2.3-555?style=for-the-badge" alt="Version"/></a>
   <a href="#"><img src="https://img.shields.io/badge/Effective-2026--07--08-success?style=for-the-badge" alt="Effective Date"/></a>
   <a href="#"><img src="https://img.shields.io/badge/Review-Annual-orange?style=for-the-badge" alt="Review Cycle"/></a>
 </p>
 
-**📋 Document Owner:** CEO | **📄 Version:** 2.2 | **📅 Last Updated:** 2026-07-08 (UTC)  
+**📋 Document Owner:** CEO | **📄 Version:** 2.3 | **📅 Last Updated:** 2026-12-31 (UTC)  
 **🔄 Review Cycle:** Annual | **⏰ Next Review:** 2027-07-08  
 **🏷️ Classification:** Public (Open Source Security Compliance Platform)
 
@@ -63,37 +63,37 @@ mindmap
         ⏰ EOL: N/A (Auto-update)
         🔄 ES2025+ Support
     (⚛️ Frontend Framework)
-      📦 React 19.2.7
+      📦 React 19.3.1
         📅 Current: Latest
         ⏰ EOL: ~2027-2028
         🔄 Concurrent Features
-      📝 TypeScript 6.0.2 compatibility package + TypeScript 7.0.1-rc via the dedicated `typescript-7` alias
+      📝 TypeScript 7.1.2 (build compiler, via `typescript-7` alias) + TypeScript 6.0.3 for tooling
         📅 Current: Latest
         ⏰ EOL: Active (quarterly cadence, majors ~yearly)
         🔄 Strict Mode Enabled
-      ⚡ Vite 8.1.3
+      ⚡ Vite 8.4.6
         📅 Current: Latest
         ⏰ EOL: Active (yearly)
         🔄 OXC/Rolldown Integration
     (🧪 Testing & Quality)
-      🧪 Vitest 4.1.10
+      🧪 Vitest 5.1.2
         📅 Current: Latest
         ⏰ EOL: Active
         🔄 Native ESM Support
-      🔧 Cypress 15.18.1
+      🔧 Cypress 16.7.0
         📅 Current: Latest
         ⏰ EOL: Active
         🔄 E2E Testing
-      🔍 ESLint 10.6.0
-        📅 Current: Latest
+      🔍 ESLint 9.39.5
+        📌 Pinned to 9.x (React plugins pending ESLint 10 support)
         ⏰ EOL: Active
         🔄 Flat Config System
     (📊 Visualization & UI)
-      📊 Chart.js 4.5.1
+      📊 Chart.js 4.6.4
         📅 Current: Latest
         ⏰ EOL: Long-term stable
         🔄 Security Assessment Charts
-      🎨 TailwindCSS 4.3.2
+      🎨 TailwindCSS 4.3.5
         📅 Current: Latest
         ⏰ EOL: Active development
         🔄 Utility-First CSS
@@ -114,19 +114,19 @@ mindmap
 
 ### **🔄 TypeScript 7 Migration Status**
 
-The project has started a controlled migration to TypeScript 7 by adopting the Microsoft-recommended side-by-side setup in `package.json`: the default `typescript` dependency remains the 6.0.2 compatibility package for tooling compatibility, while the TypeScript 7.0.1-rc compiler is invoked explicitly through the dedicated `typescript-7` alias. The migration is tracked as a compatibility-first transition rather than a hard cutover, with lint, build, and tests validated against the new toolchain.
+The migration to TypeScript 7 is complete: the production build and library build are compiled with TypeScript **7.1.2**, invoked explicitly through the dedicated `typescript-7` alias (`npm:typescript@7.1.2`) in the `build` and `build:lib` scripts. The default `typescript` dependency remains at 6.0.3 purely for tooling compatibility (e.g. `@typescript-eslint` 8.79.0 type-aware linting and editor tooling). The side-by-side setup in `package.json` is the steady state, with lint, build, and tests validated against the TypeScript 7 compiler.
 
 ### **📊 Technology Lifecycle Overview**
 
 | **Technology Category** | **Current Version**       | **Release Model**               | **EOL Timeline**   | **Migration Complexity**                                                                                                                                |
 | ----------------------- | ------------------------- | ------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **⚛️ React Framework**  | 19.2.7 (Latest)           | Major annually, Minor quarterly | ~2027-2028         | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
-| **📝 TypeScript**       | 7.0.1-rc via `typescript-7` + 6.0.2 compatibility package (migration started) | Major annually, minor quarterly | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
-| **⚡ Vite Build Tool**  | 8.1.3 (Latest)            | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
+| **⚛️ React Framework**  | 19.3.1 (Latest)           | Major annually, Minor quarterly | ~2027-2028         | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
+| **📝 TypeScript**       | 7.1.2 via `typescript-7` (build compiler) + 6.0.3 (tooling) | Major annually, minor quarterly | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
+| **⚡ Vite Build Tool**  | 8.4.6 (Latest)            | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
 | **☕ Node.js Runtime**  | 26.x (Production)         | New: 1 major/year from 27.x    | Current → LTS Oct 2026, EOL Apr 2029 | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)     |
-| **🧪 Testing Stack**    | Vitest 4.x + Cypress 15.x | Major annually                  | Active development | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
-| **📊 Chart.js**         | 4.5.1 (Latest)            | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
-| **🎨 TailwindCSS**      | 4.3.2 (Latest)           | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
+| **🧪 Testing Stack**    | Vitest 5.x + Cypress 16.x | Major annually                  | Active development | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
+| **📊 Chart.js**         | 4.6.4 (Latest)            | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
+| **🎨 TailwindCSS**      | 4.3.5 (Latest)           | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
 | **🖥️ GitHub Runner**   | ubuntu-26.04             | Ubuntu LTS cadence              | Canonical managed  | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
 
 ---
@@ -311,26 +311,26 @@ Microsoft publishes TypeScript on a roughly quarterly schedule:
 
 - **Major versions** (e.g., 5.0 → 6.0) ship approximately once per year with breaking changes
 - **Minor versions** (e.g., 6.0 → 6.1) ship every 2–3 months with new features
-- **Patch versions** (e.g., 6.0.2 → 6.0.3) ship as needed for bug fixes
+- **Patch versions** (e.g., 7.1.2 → 7.1.3) ship as needed for bug fixes
 
 ### TypeScript Lifecycle Status
 
 | TypeScript | Release Date | Status | Support Until |
 |-----------|-------------|--------|---------------|
-| **6.0.2 compatibility package + 7.0.1-rc** | Mar 2026 | ✅ **Active — in use** | Until 7.0 release (~12 months) |
+| **7.1.2 (build, via `typescript-7`) + 6.0.3 (tooling)** | 2026 | ✅ **Active — in use** | Follow quarterly releases |
 | 5.9.x | Feb 2026 | Previous stable | Limited — security patches only |
 | 5.8.x | Dec 2025 | End of life | ❌ No support |
 
-> **Note:** The project now uses a side-by-side TypeScript setup for compatibility-first migration: `typescript` resolves to `typescript@7.0.1-rc` for the main compiler, while `typescript-6` provides `@typescript/typescript6@6.0.2` for compatibility. The current linting stack remains on `@typescript-eslint 8.63.0` while the TypeScript 7 RC toolchain is validated through the main `tsc` binary.
+> **Note:** The project uses a side-by-side TypeScript setup: the production and library builds are compiled with TypeScript 7.1.2 via the dedicated `typescript-7` alias (`npm:typescript@7.1.2`), while the default `typescript` dependency provides 6.0.3 for tooling compatibility (including `@typescript-eslint` 8.79.0 type-aware linting).
 
 ### TypeScript & Toolchain Version Matrix
 
 | Tool | Current Version | Peer Constraint | Upgrade Path |
 |------|----------------|-----------------|--------------|
-| TypeScript | **7.0.1-rc (main) + 6.0.2 compatibility package** | — | Follow quarterly releases |
-| @typescript-eslint | **8.63.0** | `typescript >=4.8.4 <6.1.0` | Must update before TS 6.1 |
-| Vite | **8.1.3** | — | Follow major releases |
-| Vitest | **4.1.10** | — | Keep aligned with Vite |
+| TypeScript | **7.1.2 (build, via `typescript-7`) + 6.0.3 (tooling)** | — | Follow quarterly releases |
+| @typescript-eslint | **8.79.0** | `typescript >=4.8.4 <6.1.0` | Must update before TS 6.1 |
+| Vite | **8.4.6** | — | Follow major releases |
+| Vitest | **5.1.2** | — | Keep aligned with Vite |
 
 ### TypeScript Upgrade Policy
 
@@ -343,7 +343,7 @@ Microsoft publishes TypeScript on a roughly quarterly schedule:
 
 | Trigger | Action | Timeline |
 |---------|--------|----------|
-| New patch release (e.g., 6.0.2 / 7.0.1-rc) | Update `package.json`, run full CI | Within 1 week |
+| New patch release (e.g., 7.1.2 / 6.0.3) | Update `package.json`, run full CI | Within 1 week |
 | New minor release (e.g., 6.1.0) | Verify `@typescript-eslint` compatibility first | Within 2 weeks |
 | New major release (e.g., 7.0.0) | Full compatibility assessment, dedicated PR | Within 1 month |
 | `@typescript-eslint` drops support | Upgrade `@typescript-eslint` or pin TypeScript | Within 24 hours |
@@ -387,8 +387,8 @@ gantt
     TailwindCSS 4.x           :active, tailwind4, 2025-01-01, 2027-01-01
 
     section Testing
-    Vitest 4.x                :active, vitest4, 2025-06-01, 2026-12-31
-    Cypress 15.x              :active, cypress15, 2025-01-01, 2026-06-01
+    Vitest 5.x                :active, vitest5, 2026-01-01, 2027-12-31
+    Cypress 16.x              :active, cypress16, 2026-01-01, 2027-06-01
 
     section Critical Milestones
     Node.js 25 EOL/Node 26 Release :milestone, node25eol, 2026-04-21, 0d
@@ -710,20 +710,20 @@ flowchart LR
 graph TB
     subgraph HEALTH["🏥 Technology Health Dashboard"]
         subgraph CORE["⚛️ Core Technologies"]
-            REACT["📊 React Health<br/>Version: 19.2.7<br/>EOL: ~2027<br/>Status: ✅ Healthy"]
-            TS["📊 TypeScript Health<br/>Version: 6.0.2 compatibility package + 7.0.1-rc<br/>EOL: Active<br/>Status: ✅ Healthy"]
+            REACT["📊 React Health<br/>Version: 19.3.1<br/>EOL: ~2027<br/>Status: ✅ Healthy"]
+            TS["📊 TypeScript Health<br/>Version: 7.1.2 (build) + 6.0.3 (tooling)<br/>EOL: Active<br/>Status: ✅ Healthy"]
             NODE["📊 Node.js Health<br/>Version: 25.x<br/>Current EOL: Apr 2026<br/>Status: ⚠️ Plan →26.x"]
         end
         
         subgraph TOOLS["🛠️ Build & Testing"]
-            VITE["📊 Vite Health<br/>Version: 8.1.3<br/>EOL: Active<br/>Status: ✅ Healthy"]
-            VITEST["📊 Vitest Health<br/>Version: 4.1.10<br/>EOL: Active<br/>Status: ✅ Healthy"]
-            CYPRESS["📊 Cypress Health<br/>Version: 15.18.1<br/>EOL: Active<br/>Status: ✅ Healthy"]
+            VITE["📊 Vite Health<br/>Version: 8.4.6<br/>EOL: Active<br/>Status: ✅ Healthy"]
+            VITEST["📊 Vitest Health<br/>Version: 5.1.2<br/>EOL: Active<br/>Status: ✅ Healthy"]
+            CYPRESS["📊 Cypress Health<br/>Version: 16.7.0<br/>EOL: Active<br/>Status: ✅ Healthy"]
         end
         
         subgraph DEPS["📦 Dependencies"]
-            CHART["📊 Chart.js Health<br/>Version: 4.5.1<br/>EOL: Stable<br/>Status: ✅ Healthy"]
-            TAILWIND["📊 TailwindCSS Health<br/>Version: 4.3.2<br/>EOL: Active<br/>Status: ✅ Healthy"]
+            CHART["📊 Chart.js Health<br/>Version: 4.6.4<br/>EOL: Stable<br/>Status: ✅ Healthy"]
+            TAILWIND["📊 TailwindCSS Health<br/>Version: 4.3.5<br/>EOL: Active<br/>Status: ✅ Healthy"]
             OTHER["📊 Other Dependencies<br/>Count: 50+<br/>Vulnerabilities: 0<br/>Status: ✅ Healthy"]
         end
     end

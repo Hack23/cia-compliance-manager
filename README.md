@@ -88,7 +88,7 @@ CIA Compliance Manager is both a live assessment platform **and** a reusable npm
     </td>
     <td>
       <strong><a href="https://ciacompliancemanager.com">🌐 Live Assessment Platform</a></strong><br>
-      Interactive web application for performing CIA triad security assessments, generating compliance reports, estimating implementation costs (CAPEX/OPEX), and quantifying business impact across ISO 27001, NIST 800-53, GDPR, HIPAA, SOC 2, PCI DSS, and EU CRA frameworks. Features real-time dashboards, STRIDE threat modeling, Porter's Five Forces strategic analysis, and professional data classification tools. Built with React 19.x, TypeScript 7.0.1-rc via the dedicated `typescript-7` alias plus the TypeScript 6.0.2 compatibility package for tooling, Vite 8.x, and Tailwind 4.x — demonstrating Hack23's commitment to transparency and security by design.
+      Interactive web application for performing CIA triad security assessments, generating compliance reports, estimating implementation costs (CAPEX/OPEX), and quantifying business impact across ISO 27001, NIST 800-53, GDPR, HIPAA, SOC 2, PCI DSS, and EU CRA frameworks. Features real-time dashboards, STRIDE threat modeling, Porter's Five Forces strategic analysis, and professional data classification tools. Built with React 19.x, TypeScript 7.1.2 via the dedicated `typescript-7` alias plus TypeScript 6.0.3 for tooling, Vite 8.x, and Tailwind 4.x — demonstrating Hack23's commitment to transparency and security by design.
     </td>
   </tr>
   <tr>
@@ -97,7 +97,7 @@ CIA Compliance Manager is both a live assessment platform **and** a reusable npm
     </td>
     <td>
       <strong><a href="https://www.npmjs.com/package/cia-compliance-manager">📦 npm Library — cia-compliance-manager@1.1.103</a></strong><br>
-      Tree-shakeable ES module package with 10 subpath exports (<code>types</code>, <code>services</code>, <code>hooks</code>, <code>utils</code>, <code>components</code>, <code>components/widgets</code>, <code>constants</code>, <code>data</code>, <code>contexts</code>, plus root). Provides React components, hooks, and services for building security assessment and compliance management features into your own applications. Fully typed with TypeScript, peer-dependency-light (React 18.2+ or 19.x, optional Chart.js 4.x), and SLSA 3 provenance-signed. Suitable for embedding CIA triad assessments, compliance dashboards, threat modeling, or business impact analysis into enterprise portals, GRC platforms, or security operations consoles.
+      Tree-shakeable ES module package with 10 subpath exports (<code>types</code>, <code>services</code>, <code>hooks</code>, <code>utils</code>, <code>components</code>, <code>components/widgets</code>, <code>constants</code>, <code>data</code>, <code>contexts</code>, plus root). Provides React components, hooks, and services for building security assessment and compliance management features into your own applications. Fully typed with TypeScript, peer-dependency-light (React 18.2+ or 19.x; Chart.js 4.x included as a dependency), and SLSA 3 provenance-signed. Suitable for embedding CIA triad assessments, compliance dashboards, threat modeling, or business impact analysis into enterprise portals, GRC platforms, or security operations consoles.
     </td>
   </tr>
   <tr>
@@ -496,7 +496,7 @@ import { ErrorProvider, KeyboardShortcutProvider } from 'cia-compliance-manager/
 
 **Technology Stack:**
 - **Runtime:** Node ≥26.0.0, npm ≥10.0.0
-- **Language:** TypeScript 6.0.3 (ES2025 target)
+- **Language:** TypeScript 7.1.2 (production/lib builds via the `typescript-7` alias) + TypeScript 6.0.3 for tooling (ES2025 target)
 - **Framework:** React 19.3.1 + React DOM 19.3.1
 - **Build:** Vite 8.4.6 (ES module bundler)
 - **Styling:** Tailwind CSS 4.3.5
