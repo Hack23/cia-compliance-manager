@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { mockWidgetProps } from "../../../utils/testUtils";
+import { mockWidgetProps } from "../../../tests/widgetTestUtils";
 import SecurityVisualizationWidget from "./SecurityVisualizationWidget"; // Fixed import syntax
 
 describe("SecurityVisualizationWidget", () => {

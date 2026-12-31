@@ -1,4 +1,4 @@
-import { SecurityLevel } from "../types/cia";
+import { SecurityLevel, SECURITY_LEVEL_VALUES } from "../types/cia";
 
 /**
  * Cost-related constants for CIA Compliance Management
@@ -25,25 +25,29 @@ export const DEFAULT_COST_PARAMS = {
 export const ORGANIZATION_SIZE_MULTIPLIERS = {
   small: 0.5,
   medium: 1.0,
-  large: 2.0,
-  enterprise: 4.0,
+  large: 2.5,
+  enterprise: 5.0,
 };
 
 /**
  * Industry-specific cost factors that adjust implementation costs
  */
 export const INDUSTRY_COST_FACTORS = {
-  healthcare: 1.5,
-  finance: 1.7,
-  government: 1.3,
-  retail: 1.1,
-  technology: 1.0,
-  manufacturing: 0.9,
   general: 1.0,
+  financial: 1.5,
+  healthcare: 1.7,
+  government: 1.3,
+  retail: 1.2,
+  technology: 1.4,
+  manufacturing: 1.1,
 };
 
 /**
- * Base implementation costs (in USD) for each security level
+ * Canonical base implementation costs (in USD) for each security level.
+ *
+ * This table is the single cost model for the whole codebase: the cost
+ * calculation utilities in utils/costCalculationUtils and every
+ * CIADetails.capex/opex value in the data providers derive from it.
  */
 export const BASE_IMPLEMENTATION_COSTS = {
   None: {
@@ -52,23 +56,23 @@ export const BASE_IMPLEMENTATION_COSTS = {
     fte: 0,
   },
   Low: {
-    capex: 25000,
-    opex: 10000,
+    capex: 5000,
+    opex: 2000,
     fte: 0.25,
   },
   Moderate: {
-    capex: 100000,
-    opex: 50000,
+    capex: 15000,
+    opex: 5000,
     fte: 1,
   },
   High: {
-    capex: 250000,
-    opex: 125000,
+    capex: 50000,
+    opex: 15000,
     fte: 2,
   },
   "Very High": {
-    capex: 500000,
-    opex: 250000,
+    capex: 200000,
+    opex: 50000,
     fte: 4,
   },
 };
@@ -171,50 +175,33 @@ export const COST_COMPONENTS = {
 };
 
 /**
- * CAPEX cost ratio for each security level
- * Used for calculating implementation costs
+ * CAPEX in USD for each security level, derived from BASE_IMPLEMENTATION_COSTS
  */
 export const SECURITY_LEVEL_CAPEX: Record<SecurityLevel, number> = {
-  None: 0,
-  Low: 5,
-  Moderate: 10,
-  High: 15,
-  "Very High": 20,
+  None: BASE_IMPLEMENTATION_COSTS.None.capex,
+  Low: BASE_IMPLEMENTATION_COSTS.Low.capex,
+  Moderate: BASE_IMPLEMENTATION_COSTS.Moderate.capex,
+  High: BASE_IMPLEMENTATION_COSTS.High.capex,
+  "Very High": BASE_IMPLEMENTATION_COSTS["Very High"].capex,
 };
 
 /**
- * OPEX cost ratio for each security level
- * Used for calculating ongoing maintenance costs
+ * Annual OPEX in USD for each security level, derived from BASE_IMPLEMENTATION_COSTS
  */
 export const SECURITY_LEVEL_OPEX: Record<SecurityLevel, number> = {
-  None: 0,
-  Low: 2,
-  Moderate: 5,
-  High: 8,
-  "Very High": 10,
+  None: BASE_IMPLEMENTATION_COSTS.None.opex,
+  Low: BASE_IMPLEMENTATION_COSTS.Low.opex,
+  Moderate: BASE_IMPLEMENTATION_COSTS.Moderate.opex,
+  High: BASE_IMPLEMENTATION_COSTS.High.opex,
+  "Very High": BASE_IMPLEMENTATION_COSTS["Very High"].opex,
 };
 
-/**
- * Implementation time (in months) for each security level
- */
-export const IMPLEMENTATION_TIME: Record<SecurityLevel, number> = {
-  None: 0,
-  Low: 1,
-  Moderate: 2.5,
-  High: 4,
-  "Very High": 6,
-};
 
 /**
- * Resource requirement scaling factor for each security level
+ * Resource requirement scaling factor for each security level.
+ * Alias of the canonical SECURITY_LEVEL_VALUES map in types/cia.
  */
-export const RESOURCE_SCALE: Record<SecurityLevel, number> = {
-  None: 0,
-  Low: 1,
-  Moderate: 2,
-  High: 3,
-  "Very High": 4,
-};
+export const RESOURCE_SCALE: Record<SecurityLevel, number> = SECURITY_LEVEL_VALUES;
 
 /**
  * Calculation constants

@@ -15,7 +15,6 @@ export {
   BUSINESS_VALUE_METRICS,
 } from "./businessConstants";
 
-export {} from "./complianceConstants";
 
 export * from "./riskConstants";
 

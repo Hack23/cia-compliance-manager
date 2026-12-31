@@ -77,7 +77,6 @@ describe('Security Summary Widget - Enhanced', () => {
           
           // Test keyboard navigation
           cy.get('[role="tab"]').first().focus();
-          cy.wait(200);
           
           // Verify first tab is selected
           cy.get('[role="tab"]').first()
@@ -85,7 +84,6 @@ describe('Security Summary Widget - Enhanced', () => {
           
           // Navigate with arrow key
           cy.focused().type('{rightarrow}');
-          cy.wait(200);
           
           cy.log('✓ Tab keyboard navigation working');
         } else {
@@ -101,7 +99,8 @@ describe('Security Summary Widget - Enhanced', () => {
         if (tabs.length > 1) {
           // Click first tab
           cy.wrap(tabs.first()).click();
-          cy.wait(300);
+          // Retryable guard instead of a fixed wait
+          cy.wrap(tabs.first()).should('have.attr', 'aria-selected', 'true');
           
           // Get first tab content
           let firstTabContent: string;
@@ -110,7 +109,6 @@ describe('Security Summary Widget - Enhanced', () => {
             
             // Click second tab
             cy.wrap(tabs.eq(1)).click();
-            cy.wait(300);
             
             // Verify content changed
             cy.get('[role="tabpanel"]').invoke('text')
@@ -125,36 +123,36 @@ describe('Security Summary Widget - Enhanced', () => {
     });
 
     it('should support Home/End key navigation if tabs present', () => {
-      cy.get('body').then($body => {
-        const tabs = $body.find('[role="tab"]');
-        
+      // Scope every query to the Security Summary widget root: the page
+      // hosts several tabbed widgets, so page-wide [role="tab"] queries
+      // (first/last) are ambiguous and were the root cause of flakiness.
+      cy.get(securitySummaryWidget.root).then($root => {
+        const tabs = $root.find('[role="tab"]');
+
         if (tabs.length > 2) {
-          // Focus first tab
-          cy.wrap(tabs.first()).focus();
-          cy.wait(200);
-          
-          // Press End to go to last tab
+          const firstTestId = tabs.first().attr('data-testid');
+          const lastTestId = tabs.last().attr('data-testid');
+
+          // Focus the first tab of THIS widget
+          cy.get(securitySummaryWidget.root)
+            .find('[role="tab"]')
+            .first()
+            .focus();
+
+          // useTabs performs AUTOMATIC activation: End selects the last
+          // tab (aria-selected=true) and moves focus to it.
           cy.focused().type('{end}');
-          cy.wait(300); // Increased wait time for tab activation
-          
-          // Check if last tab is selected (may not work if keyboard nav not implemented)
-          cy.get('[role="tab"]').last().then($lastTab => {
-            const isSelected = $lastTab.attr('aria-selected') === 'true';
-            if (isSelected) {
-              cy.log('✓ End key navigation working');
-              
-              // Press Home to go back to first tab
-              cy.focused().type('{home}');
-              cy.wait(300);
-              
-              cy.get('[role="tab"]').first()
-                .should('have.attr', 'aria-selected', 'true');
-              
-              cy.log('✓ Home key navigation working');
-            } else {
-              cy.log('Home/End key navigation not implemented');
-            }
-          });
+          cy.focused().should('have.attr', 'data-testid', lastTestId);
+          cy.get(securitySummaryWidget.root)
+            .find(`[data-testid="${lastTestId}"]`)
+            .should('have.attr', 'aria-selected', 'true');
+
+          // Home selects the first tab again and focuses it
+          cy.focused().type('{home}');
+          cy.focused().should('have.attr', 'data-testid', firstTestId);
+          cy.get(securitySummaryWidget.root)
+            .find(`[data-testid="${firstTestId}"]`)
+            .should('have.attr', 'aria-selected', 'true');
         } else {
           cy.log('Not enough tabs for Home/End key test');
         }
@@ -169,7 +167,6 @@ describe('Security Summary Widget - Enhanced', () => {
         if (tabs.length > 1) {
           // Select second tab
           cy.wrap(tabs.eq(1)).click();
-          cy.wait(300);
           
           // Verify second tab is active
           cy.wrap(tabs.eq(1)).should('have.attr', 'aria-selected', 'true');
@@ -177,7 +174,6 @@ describe('Security Summary Widget - Enhanced', () => {
           // Change security level
           cy.get(securityLevelWidget.availabilitySelect)
             .select(SECURITY_LEVELS.HIGH, { force: true });
-          cy.wait(500);
           
           // Verify second tab is still active
           cy.get('[role="tab"]').eq(1)
@@ -195,11 +191,11 @@ describe('Security Summary Widget - Enhanced', () => {
     it('should update summary when security levels change', () => {
       // Set low security levels
       cy.get(securityLevelWidget.availabilitySelect).select(SECURITY_LEVELS.LOW, { force: true });
-      cy.wait(200);
       cy.get(securityLevelWidget.integritySelect).select(SECURITY_LEVELS.LOW, { force: true });
-      cy.wait(200);
       cy.get(securityLevelWidget.confidentialitySelect).select(SECURITY_LEVELS.LOW, { force: true });
-      cy.wait(500);
+      // Retryable guard before capturing: controlled select values reflect
+      // app state, so the summary widget has re-rendered once this holds
+      cy.get(securityLevelWidget.confidentialitySelect).should('have.value', SECURITY_LEVELS.LOW);
       
       // Capture content
       let lowContent: string;
@@ -208,11 +204,9 @@ describe('Security Summary Widget - Enhanced', () => {
         
         // Change to high security
         cy.get(securityLevelWidget.availabilitySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-        cy.wait(200);
         cy.get(securityLevelWidget.integritySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-        cy.wait(200);
         cy.get(securityLevelWidget.confidentialitySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-        cy.wait(500);
+        cy.get(securityLevelWidget.confidentialitySelect).should('have.value', SECURITY_LEVELS.HIGH);
         
         // Verify content changed
         cy.get(securitySummaryWidget.root).invoke('text')
@@ -226,11 +220,8 @@ describe('Security Summary Widget - Enhanced', () => {
     it('should reflect individual CIA level changes', () => {
       // Set mixed security levels
       cy.get(securityLevelWidget.availabilitySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-      cy.wait(200);
       cy.get(securityLevelWidget.integritySelect).select(SECURITY_LEVELS.LOW, { force: true });
-      cy.wait(200);
       cy.get(securityLevelWidget.confidentialitySelect).select(SECURITY_LEVELS.MODERATE, { force: true });
-      cy.wait(500);
       
       // Widget should show mixed levels
       cy.get(securitySummaryWidget.root).should('be.visible');
@@ -275,7 +266,6 @@ describe('Security Summary Widget - Enhanced', () => {
   describe('Responsive Design', () => {
     it('should adapt to mobile viewport', () => {
       cy.viewport('iphone-x');
-      cy.wait(500);
       
       cy.get(securitySummaryWidget.root)
         .should('be.visible');
@@ -290,7 +280,6 @@ describe('Security Summary Widget - Enhanced', () => {
 
     it('should adapt to tablet viewport', () => {
       cy.viewport('ipad-2');
-      cy.wait(500);
       
       cy.get(securitySummaryWidget.root)
         .should('be.visible');
@@ -298,7 +287,6 @@ describe('Security Summary Widget - Enhanced', () => {
 
     it('should display properly on desktop', () => {
       cy.viewport('macbook-15');
-      cy.wait(500);
       
       cy.get(securitySummaryWidget.root)
         .should('be.visible');
@@ -367,7 +355,6 @@ describe('Security Summary Widget - Enhanced', () => {
     it('should have readable text in all themes', () => {
       // Test light mode
       cy.get('html').invoke('removeClass', 'dark');
-      cy.wait(200);
       
       cy.get(securitySummaryWidget.root).within(() => {
         cy.get('h1, h2, h3, p, span').first().should('be.visible');
@@ -375,7 +362,6 @@ describe('Security Summary Widget - Enhanced', () => {
       
       // Test dark mode
       cy.get('html').invoke('addClass', 'dark');
-      cy.wait(200);
       
       cy.get(securitySummaryWidget.root).within(() => {
         cy.get('h1, h2, h3, p, span').first().should('be.visible');
@@ -425,7 +411,7 @@ describe('Security Summary Widget - Enhanced', () => {
     it('should fit within 3.5 viewport heights', () => {
       // Set standard viewport
       cy.viewport(1280, 800);
-      cy.wait(300);
+      cy.get(securitySummaryWidget.root).should('be.visible');
 
       cy.get(securitySummaryWidget.root).then(($widget) => {
         if ($widget.length === 0) {
@@ -484,7 +470,6 @@ describe('Security Summary Widget - Enhanced', () => {
     it('should apply dark theme classes correctly', () => {
       // Toggle to dark mode
       cy.get('html').invoke('addClass', 'dark');
-      cy.wait(300);
 
       cy.get(securitySummaryWidget.root).then(($widget) => {
         if ($widget.length === 0) {
@@ -503,7 +488,6 @@ describe('Security Summary Widget - Enhanced', () => {
 
     it('should maintain readability in dark mode', () => {
       cy.get('html').invoke('addClass', 'dark');
-      cy.wait(300);
 
       cy.get(securitySummaryWidget.root).within(() => {
         // Text should be visible
@@ -519,19 +503,16 @@ describe('Security Summary Widget - Enhanced', () => {
     it('should switch between light and dark seamlessly', () => {
       // Start in light mode
       cy.get('html').invoke('removeClass', 'dark');
-      cy.wait(200);
       
       cy.get(securitySummaryWidget.root).should('be.visible');
 
       // Switch to dark
       cy.get('html').invoke('addClass', 'dark');
-      cy.wait(200);
       
       cy.get(securitySummaryWidget.root).should('be.visible');
 
       // Switch back to light
       cy.get('html').invoke('removeClass', 'dark');
-      cy.wait(200);
       
       cy.get(securitySummaryWidget.root).should('be.visible');
       
@@ -547,7 +528,6 @@ describe('Security Summary Widget - Enhanced', () => {
         } else {
           cy.get('html').invoke('removeClass', 'dark');
         }
-        cy.wait(200);
 
         cy.get(securitySummaryWidget.root).within(() => {
           cy.get('button, select').first().then(($el) => {

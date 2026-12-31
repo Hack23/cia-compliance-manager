@@ -6,9 +6,9 @@ import SecurityLevelWidget from "../components/widgets/assessmentcenter/Security
 import { APP_TEST_IDS, UI_TEXT } from "../constants";
 import { KEYBOARD_SHORTCUTS } from "../constants/keyboardShortcuts";
 import { useKeyboardShortcutContext } from "../contexts/KeyboardShortcutContext";
-import { useSecurityLevelState, useLocalStorage, SecurityLevelState } from "../hooks";
+import { useLocalStorage, SecurityLevelState, isSecurityLevelState } from "../hooks";
 import { useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts";
-import type { SecurityLevel } from "../types/cia";
+import type { CIAComponent, SecurityLevel } from "../types/cia";
 import type { ShortcutMap } from "../types/keyboard";
 import logger from "../utils/logger";
 import { cn } from "../utils/tailwindClassHelpers";
@@ -168,21 +168,36 @@ const DashboardCell: React.FC<DashboardCellProps> = ({ id, name, children }) => 
  * across the application, ensuring consistent security posture visualization
  * and providing a unified user experience for security professionals. 🔒
  */
+const DEFAULT_SECURITY_LEVELS: SecurityLevelState = {
+  availability: "Moderate",
+  integrity: "Moderate",
+  confidentiality: "Moderate",
+};
+
 const CIAClassificationApp: React.FC = () => {
   const { showHelp, setShowHelp } = useKeyboardShortcutContext();
 
-  const defaultLevels: SecurityLevelState = {
-    availability: "Moderate",
-    integrity: "Moderate",
-    confidentiality: "Moderate",
-  };
-  const [savedLevels, setSavedLevels] = useLocalStorage("securityLevels", defaultLevels);
+  // Single source of truth for security levels: useLocalStorage owns the
+  // state and handles persistence + cross-tab storage events itself.
+  //
+  // (Previously the app mirrored this state in a second hook and synced the
+  // pair with two effects — persist levels->savedLevels and adopt
+  // savedLevels->levels. That formed a feedback loop: on any change, the
+  // adopt effect fired with the not-yet-updated savedLevels and reverted
+  // the in-flight change, then the persist effect echoed back, oscillating
+  // until one side won. Rapid successive select changes lost updates.)
+  const [levels, setStoredLevels] = useLocalStorage(
+    "securityLevels",
+    DEFAULT_SECURITY_LEVELS,
+    isSecurityLevelState
+  );
 
-  const { levels, setLevel } = useSecurityLevelState(savedLevels);
-
-  useEffect(() => {
-    setSavedLevels(levels);
-  }, [levels, setSavedLevels]);
+  const setLevel = useCallback(
+    (component: CIAComponent, level: SecurityLevel) => {
+      setStoredLevels((prev) => ({ ...prev, [component]: level }));
+    },
+    [setStoredLevels]
+  );
 
   const defaultDarkMode =
     window.matchMedia &&

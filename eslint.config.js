@@ -1,6 +1,9 @@
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import globals from 'globals';
+import react from 'eslint-plugin-react';
+import reactHooks from 'eslint-plugin-react-hooks';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
 import { createRequire } from 'module';
 
 // Load custom local rules
@@ -29,8 +32,18 @@ export default [
       },
     },
     rules: {
-      // Base rules for all files
-      '@typescript-eslint/no-unused-vars': 'off',
+      // Base rules for all files. Unused vars are reported everywhere;
+      // narrower blocks below relax this for known idiomatic patterns
+      // (hook/widget props destructuring), and test blocks turn it off.
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          ignoreRestSiblings: true,
+        },
+      ],
       '@typescript-eslint/no-explicit-any': 'warn',
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       // Custom rule: enforce test ID constants
@@ -186,6 +199,33 @@ export default [
       'no-console': 'off',
       // Allow hardcoded test IDs in Cypress tests
       'local/no-hardcoded-testid': 'off',
+    },
+  },
+
+  // React ecosystem: hooks correctness, React best practices, a11y.
+  // jsx-a11y rules surface real widget issues (interactive elements,
+  // labels); they stay at the recommended severity so regressions fail
+  // lint in CI once the current backlog is fixed.
+  {
+    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    plugins: {
+      react,
+      'react-hooks': reactHooks,
+      'jsx-a11y': jsxA11y,
+    },
+    settings: {
+      react: {
+        version: 'detect',
+      },
+    },
+    rules: {
+      ...react.configs.flat.recommended.rules,
+      ...jsxA11y.flatConfigs.recommended.rules,
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
+      // Modern JSX transform: no React import needed, no prop-types in TS.
+      'react/react-in-jsx-scope': 'off',
+      'react/prop-types': 'off',
     },
   },
 

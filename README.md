@@ -88,7 +88,7 @@ CIA Compliance Manager is both a live assessment platform **and** a reusable npm
     </td>
     <td>
       <strong><a href="https://ciacompliancemanager.com">🌐 Live Assessment Platform</a></strong><br>
-      Interactive web application for performing CIA triad security assessments, generating compliance reports, estimating implementation costs (CAPEX/OPEX), and quantifying business impact across ISO 27001, NIST 800-53, GDPR, HIPAA, SOC 2, PCI DSS, and EU CRA frameworks. Features real-time dashboards, STRIDE threat modeling, Porter's Five Forces strategic analysis, and professional data classification tools. Built with React 19.x, TypeScript 7.0.1-rc via the dedicated `typescript-7` alias plus the TypeScript 6.0.2 compatibility package for tooling, Vite 8.x, and Tailwind 4.x — demonstrating Hack23's commitment to transparency and security by design.
+      Interactive web application for performing CIA triad security assessments, generating compliance reports, estimating implementation costs (CAPEX/OPEX), and quantifying business impact across ISO 27001, NIST 800-53, GDPR, HIPAA, SOC 2, PCI DSS, and EU CRA frameworks. Features real-time dashboards, STRIDE threat modeling, Porter's Five Forces strategic analysis, and professional data classification tools. Built with React 19.x, TypeScript 7.1.2 via the dedicated `typescript-7` alias plus TypeScript 6.0.3 for tooling, Vite 8.x, and Tailwind 4.x — demonstrating Hack23's commitment to transparency and security by design.
     </td>
   </tr>
   <tr>
@@ -97,7 +97,7 @@ CIA Compliance Manager is both a live assessment platform **and** a reusable npm
     </td>
     <td>
       <strong><a href="https://www.npmjs.com/package/cia-compliance-manager">📦 npm Library — cia-compliance-manager@1.1.103</a></strong><br>
-      Tree-shakeable ES module package with 10 subpath exports (<code>types</code>, <code>services</code>, <code>hooks</code>, <code>utils</code>, <code>components</code>, <code>components/widgets</code>, <code>constants</code>, <code>data</code>, <code>contexts</code>, plus root). Provides React components, hooks, and services for building security assessment and compliance management features into your own applications. Fully typed with TypeScript, peer-dependency-light (React 18.2+ or 19.x, optional Chart.js 4.x), and SLSA 3 provenance-signed. Suitable for embedding CIA triad assessments, compliance dashboards, threat modeling, or business impact analysis into enterprise portals, GRC platforms, or security operations consoles.
+      Tree-shakeable ES module package with 10 subpath exports (<code>types</code>, <code>services</code>, <code>hooks</code>, <code>utils</code>, <code>components</code>, <code>components/widgets</code>, <code>constants</code>, <code>data</code>, <code>contexts</code>, plus root). Provides React components, hooks, and services for building security assessment and compliance management features into your own applications. Fully typed with TypeScript, peer-dependency-light (React 18.2+ or 19.x; Chart.js 4.x included as a dependency), and SLSA 3 provenance-signed. Suitable for embedding CIA triad assessments, compliance dashboards, threat modeling, or business impact analysis into enterprise portals, GRC platforms, or security operations consoles.
     </td>
   </tr>
   <tr>
@@ -482,28 +482,28 @@ Expert analysis and thought leadership from [Hack23's cybersecurity blog](https:
 
 **Package Layout (10 Subpath Exports):**
 ```typescript
-import { SecurityProfile, ComplianceFramework } from 'cia-compliance-manager';                  // root
-import { CIALevel, SecurityControlMapping } from 'cia-compliance-manager/types';               // types
-import { AssessmentService, ComplianceService } from 'cia-compliance-manager/services';        // services
-import { useSecurityProfile, useCompliance } from 'cia-compliance-manager/hooks';              // hooks
-import { formatCurrency, calculateROI } from 'cia-compliance-manager/utils';                   // utils
-import { SecurityDashboard, ComplianceMatrix } from 'cia-compliance-manager/components';       // components
-import { BusinessImpactWidget, ThreatModelWidget } from 'cia-compliance-manager/components/widgets'; // widgets
+import { CIAClassificationApp } from 'cia-compliance-manager';                                  // root (application component + types)
+import { SecurityLevel, SecurityProfile } from 'cia-compliance-manager/types';                 // types
+import { createCIAContentService, createComplianceService } from 'cia-compliance-manager/services'; // service factories
+import { useCIAContentService, useLocalStorage } from 'cia-compliance-manager/hooks';          // hooks
+import { formatCurrency } from 'cia-compliance-manager/utils';                                 // utils
+import { SecurityLevelWidget, CostEstimationWidget } from 'cia-compliance-manager/components'; // components
+import { ComplianceStatusWidget, ValueCreationWidget } from 'cia-compliance-manager/components/widgets'; // widgets
 import { SECURITY_LEVELS, COMPLIANCE_FRAMEWORKS } from 'cia-compliance-manager/constants';     // constants
-import { controlData, frameworkMappings } from 'cia-compliance-manager/data';                  // data
-import { SecurityProfileProvider, ComplianceContext } from 'cia-compliance-manager/contexts';  // contexts
+import { securityResourcesData } from 'cia-compliance-manager/data';                           // data
+import { ErrorProvider, KeyboardShortcutProvider } from 'cia-compliance-manager/contexts';    // contexts
 ```
 
 **Technology Stack:**
 - **Runtime:** Node ≥26.0.0, npm ≥10.0.0
-- **Language:** TypeScript 7.0.1-rc via the dedicated `typescript-7` alias, while the default `typescript` dependency stays on the 6.0.2 compatibility package for tooling compatibility (ES2025 target)
-- **Framework:** React 19.2.7 + React DOM 19.2.7
-- **Build:** Vite 8.1.3 (ES module bundler)
-- **Styling:** Tailwind CSS 4.3.2
-- **Testing:** Vitest 4.1.10, @vitest/coverage-v8 4.1.10, Cypress 15.18.1
-- **Linting:** ESLint 10.6.0 + TypeScript ESLint 8.63.0
-- **Documentation:** TypeDoc 0.28.19 + typedoc-plugin-mermaid 1.12.0
-- **Code Quality:** Knip 6.7.0 (unused exports detection)
+- **Language:** TypeScript 7.1.2 (production/lib builds via the `typescript-7` alias) + TypeScript 6.0.3 for tooling (ES2025 target)
+- **Framework:** React 19.3.1 + React DOM 19.3.1
+- **Build:** Vite 8.4.6 (ES module bundler)
+- **Styling:** Tailwind CSS 4.3.5
+- **Testing:** Vitest 5.1.2, @vitest/coverage-v8 5.1.2, Cypress 16.7.0
+- **Linting:** ESLint 9.39.5 + TypeScript ESLint 8.79.0 (React hooks/a11y plugins enabled)
+- **Documentation:** TypeDoc 0.28.20 + typedoc-plugin-mermaid 1.12.0
+- **Code Quality:** Knip 6.59.0 (unused exports detection)
 
 ---
 
@@ -740,23 +740,53 @@ pnpm add cia-compliance-manager
 
 ### Quick Start (Library Usage)
 
-```typescript
-import { SecurityProfile, AssessmentService } from 'cia-compliance-manager';
-import { CIALevel } from 'cia-compliance-manager/types';
+Security levels are string unions (`'None' | 'Low' | 'Moderate' | 'High' | 'Very High'`),
+and `SecurityProfile` requires all four fields (the three component levels plus the overall level):
 
-// Create a security profile
+```typescript
+import { createCIAContentService } from 'cia-compliance-manager/services';
+import type { SecurityProfile } from 'cia-compliance-manager/types';
+
 const profile: SecurityProfile = {
-  confidentialityLevel: CIALevel.HIGH,
-  integrityLevel: CIALevel.MEDIUM,
-  availabilityLevel: CIALevel.HIGH
+  availabilityLevel: 'High',
+  integrityLevel: 'Moderate',
+  confidentialityLevel: 'High',
+  securityLevel: 'High', // overall level (typically the highest component level)
 };
 
-// Generate compliance mapping
-const assessment = AssessmentService.generateAssessment(profile);
+// Create the content service (defaults to the shared data provider)
+const service = createCIAContentService();
 
-console.log(`Compliance Frameworks: ${assessment.frameworks.join(', ')}`);
-console.log(`Total Controls: ${assessment.controls.length}`);
-console.log(`Estimated Cost: $${assessment.estimatedCost.toLocaleString()}`);
+// Implementation details and costs for one component at one level
+const details = service.getComponentDetails('availability', profile.availabilityLevel);
+console.log(details?.description);
+console.log(`CAPEX (USD): $${details?.capex?.toLocaleString() ?? 0}`);
+
+// Compliance status across all frameworks for the full profile
+const status = service.getComplianceStatus(
+  profile.availabilityLevel,
+  profile.integrityLevel,
+  profile.confidentialityLevel
+);
+console.log(`Compliant frameworks: ${status.compliantFrameworks.join(', ')}`);
+console.log(`Compliance score: ${status.complianceScore}/100`);
+```
+
+To embed the full dashboard application in your own React app:
+
+```tsx
+import { CIAClassificationApp } from 'cia-compliance-manager';
+import { ErrorProvider, KeyboardShortcutProvider } from 'cia-compliance-manager/contexts';
+
+export default function App() {
+  return (
+    <ErrorProvider>
+      <KeyboardShortcutProvider>
+        <CIAClassificationApp />
+      </KeyboardShortcutProvider>
+    </ErrorProvider>
+  );
+}
 ```
 
 ### Quick Start (Development)
@@ -790,35 +820,36 @@ npm run docs:bundle
 CIA Compliance Manager provides 10 subpath exports for tree-shaking and selective imports:
 
 ```typescript
-// Root export (all public symbols)
-import { SecurityProfile } from 'cia-compliance-manager';
+// Root export: the dashboard application component and core types
+import { CIAClassificationApp } from 'cia-compliance-manager';
+import type { SecurityLevel, SecurityProfile } from 'cia-compliance-manager';
 
-// Type definitions
-import { CIALevel, ComplianceFramework } from 'cia-compliance-manager/types';
+// Type definitions (security levels, profiles, service contracts)
+import type { CIADetails } from 'cia-compliance-manager/types';
 
-// Services (assessment, compliance, cost estimation)
-import { AssessmentService, ComplianceService } from 'cia-compliance-manager/services';
+// Services (content, compliance, business impact, metrics) via factories
+import { createCIAContentService, createComplianceService } from 'cia-compliance-manager/services';
 
 // React hooks
-import { useSecurityProfile, useCompliance } from 'cia-compliance-manager/hooks';
+import { useCIAContentService, useLocalStorage } from 'cia-compliance-manager/hooks';
 
-// Utility functions
-import { formatCurrency, calculateROI } from 'cia-compliance-manager/utils';
+// Utility functions (formatting, level/cost calculations, guards)
+import { formatCurrency, getSecurityLevelValue } from 'cia-compliance-manager/utils';
 
 // React components
-import { SecurityDashboard, ComplianceMatrix } from 'cia-compliance-manager/components';
+import { SecurityLevelWidget, CostEstimationWidget } from 'cia-compliance-manager/components';
 
 // Dashboard widgets
-import { BusinessImpactWidget, ThreatModelWidget } from 'cia-compliance-manager/components/widgets';
+import { ComplianceStatusWidget, ValueCreationWidget } from 'cia-compliance-manager/components/widgets';
 
 // Constants
 import { SECURITY_LEVELS, COMPLIANCE_FRAMEWORKS } from 'cia-compliance-manager/constants';
 
-// Data (control mappings, framework definitions)
-import { controlData, frameworkMappings } from 'cia-compliance-manager/data';
+// Data (security-level options, resources, risk impacts)
+import { securityResourcesData } from 'cia-compliance-manager/data';
 
 // React contexts
-import { SecurityProfileProvider, ComplianceContext } from 'cia-compliance-manager/contexts';
+import { ErrorProvider, KeyboardShortcutProvider } from 'cia-compliance-manager/contexts';
 ```
 
 ---

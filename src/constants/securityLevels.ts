@@ -1,4 +1,6 @@
-import { SecurityLevel } from "../types/cia";
+import { SecurityLevel, getSecurityLevelFromValue } from "../types/cia";
+
+export { SECURITY_LEVEL_VALUES, getSecurityLevelValue } from "../types/cia";
 import { SecurityLevelColorPair } from "./colorConstants";
 
 /**
@@ -16,13 +18,6 @@ export const SECURITY_LEVELS = {
  * Maps security levels to integers for calculations
  * Higher number = higher security
  */
-export const SECURITY_LEVEL_VALUES: Record<SecurityLevel, number> = {
-  None: 0,
-  Low: 1,
-  Moderate: 2,
-  High: 3,
-  "Very High": 4,
-};
 
 /**
  * Maps integer values back to security levels
@@ -109,7 +104,7 @@ export const ALL_SECURITY_LEVELS: SecurityLevel[] = [
  * @returns Security level or None if invalid
  */
 export function getSecurityLevelByValue(value: number): SecurityLevel {
-  return SECURITY_LEVEL_FROM_VALUE[value] || SECURITY_LEVELS.NONE;
+  return getSecurityLevelFromValue(value);
 }
 
 /**
@@ -118,9 +113,6 @@ export function getSecurityLevelByValue(value: number): SecurityLevel {
  * @param level - Security level
  * @returns Numerical value (0-4)
  */
-export function getSecurityLevelValue(level: SecurityLevel): number {
-  return SECURITY_LEVEL_VALUES[level] || 0;
-}
 
 /**
  * Mapping from security levels to risk levels
@@ -146,5 +138,5 @@ export const riskLevelMappings: Record<SecurityLevel, string> = {
  * @returns Risk level string
  */
 export function getRiskLevelForSecurity(level: SecurityLevel): string {
-  return riskLevelMappings[level] || "Unknown";
+  return riskLevelMappings[level];
 }

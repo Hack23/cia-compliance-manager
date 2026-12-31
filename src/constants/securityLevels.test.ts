@@ -177,10 +177,10 @@ describe("securityLevels", () => {
       expect(getSecurityLevelByValue(4)).toBe("Very High");
     });
 
-    it("returns None for invalid values", () => {
-      expect(getSecurityLevelByValue(-1)).toBe(SECURITY_LEVELS.NONE);
-      expect(getSecurityLevelByValue(5)).toBe(SECURITY_LEVELS.NONE);
-      expect(getSecurityLevelByValue(100)).toBe(SECURITY_LEVELS.NONE);
+    it("throws for invalid values", () => {
+      expect(() => getSecurityLevelByValue(-1)).toThrow(RangeError);
+      expect(() => getSecurityLevelByValue(5)).toThrow(RangeError);
+      expect(() => getSecurityLevelByValue(100)).toThrow(RangeError);
     });
 
     it("handles boundary values", () => {
@@ -188,10 +188,10 @@ describe("securityLevels", () => {
       expect(getSecurityLevelByValue(4)).toBe("Very High");
     });
 
-    it("returns None for undefined/null values", () => {
-      expect(getSecurityLevelByValue(undefined as unknown as number)).toBe(
-        SECURITY_LEVELS.NONE
-      );
+    it("throws for undefined/null values", () => {
+      expect(() =>
+        getSecurityLevelByValue(undefined as unknown as number)
+      ).toThrow(RangeError);
     });
   });
 
@@ -204,8 +204,10 @@ describe("securityLevels", () => {
       expect(getSecurityLevelValue("Very High")).toBe(4);
     });
 
-    it("returns 0 for invalid security levels", () => {
-      expect(getSecurityLevelValue("Invalid" as SecurityLevel)).toBe(0);
+    it("throws for invalid security levels", () => {
+      expect(() =>
+        getSecurityLevelValue("Invalid" as SecurityLevel)
+      ).toThrow(RangeError);
     });
 
     it("handles all valid security levels consistently", () => {
@@ -262,8 +264,8 @@ describe("securityLevels", () => {
       expect(getRiskLevelForSecurity("Very High")).toBe("Minimal");
     });
 
-    it("returns Unknown for invalid security levels", () => {
-      expect(getRiskLevelForSecurity("Invalid" as SecurityLevel)).toBe("Unknown");
+    it("returns undefined for invalid security levels", () => {
+      expect(getRiskLevelForSecurity("Invalid" as SecurityLevel)).toBeUndefined();
     });
 
     it("handles all valid security levels", () => {

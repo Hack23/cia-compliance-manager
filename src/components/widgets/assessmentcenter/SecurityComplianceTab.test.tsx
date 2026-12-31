@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { SecurityLevel } from "../../../types/cia";
 import { ComplianceStatusType } from "../../../types/compliance";
-import { mockWidgetProps } from "../../../utils/testUtils";
+import { mockWidgetProps } from "../../../tests/widgetTestUtils";
 import {
   SecurityComplianceTab,
   SecurityComplianceTabProps,

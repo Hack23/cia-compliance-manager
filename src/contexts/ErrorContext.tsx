@@ -17,7 +17,7 @@
  * @packageDocumentation
  */
 
-import React, { createContext, useContext, useState, useCallback, useMemo, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState, useCallback, useMemo, ReactNode } from 'react';
 import { errorService } from '../services/errorService';
 import ErrorToast, { ToastPosition } from '../components/common/ErrorToast';
 
@@ -139,6 +139,7 @@ export const ErrorProvider: React.FC<ErrorProviderProps> = ({
   const [errors, setErrors] = useState<ErrorEntry[]>([]);
   const [toastConfig, setToastConfig] = useState<ToastConfig | null>(null);
   const [isToastVisible, setIsToastVisible] = useState(false);
+  const hideToastTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   /**
    * Generate unique error ID
@@ -186,6 +187,10 @@ export const ErrorProvider: React.FC<ErrorProviderProps> = ({
    * Show a toast notification
    */
   const showToast = useCallback((config: ToastConfig) => {
+    if (hideToastTimerRef.current !== undefined) {
+      clearTimeout(hideToastTimerRef.current);
+      hideToastTimerRef.current = undefined;
+    }
     setToastConfig(config);
     setIsToastVisible(true);
   }, []);
@@ -195,9 +200,23 @@ export const ErrorProvider: React.FC<ErrorProviderProps> = ({
    */
   const hideToast = useCallback(() => {
     setIsToastVisible(false);
-    setTimeout(() => {
+    if (hideToastTimerRef.current !== undefined) {
+      clearTimeout(hideToastTimerRef.current);
+    }
+    hideToastTimerRef.current = setTimeout(() => {
       setToastConfig(null);
+      hideToastTimerRef.current = undefined;
     }, 300);
+  }, []);
+
+  // Clear any pending hide timer on unmount so no state update lands on an
+  // unmounted provider.
+  useEffect(() => {
+    return () => {
+      if (hideToastTimerRef.current !== undefined) {
+        clearTimeout(hideToastTimerRef.current);
+      }
+    };
   }, []);
 
   /**

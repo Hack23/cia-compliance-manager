@@ -195,7 +195,9 @@ const securityResources: SecurityResource[] = [
 ];
 
 /**
- * Sample security resources for development and testing
+ * Curated security resources linking to canonical publisher guidance
+ * (NIST, OWASP, AWS, CSA, ISO). Placeholder URLs are forbidden
+ * here - see securityResources.test.ts.
  */
 const securityResourcesData: SecurityResource[] = [
   {
@@ -203,7 +205,7 @@ const securityResourcesData: SecurityResource[] = [
     title: "High Availability Architecture Patterns",
     description:
       "Best practices for designing highly available system architectures with redundancy and failover capabilities.",
-    url: "https://example.com/high-availability-patterns",
+    url: "https://cloudsecurityalliance.org/artifacts/",
     type: "Documentation",
     source: "Cloud Security Alliance",
     tags: ["architecture", "redundancy", "failover", "cloud"],
@@ -217,7 +219,7 @@ const securityResourcesData: SecurityResource[] = [
     title: "Disaster Recovery Planning Template",
     description:
       "A comprehensive template for creating disaster recovery plans with RTO and RPO considerations.",
-    url: "https://example.com/dr-template",
+    url: "https://csrc.nist.gov/publications/detail/sp/800-34/rev-1/final",
     type: "Template",
     source: "NIST",
     tags: ["disaster recovery", "planning", "business continuity"],
@@ -231,7 +233,7 @@ const securityResourcesData: SecurityResource[] = [
     title: "Load Balancing Implementation Guide",
     description:
       "Step-by-step instructions for implementing load balancing across multiple servers.",
-    url: "https://example.com/load-balancing",
+    url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
     type: "Guide",
     source: "AWS",
     tags: ["load balancing", "scalability", "performance"],
@@ -245,7 +247,7 @@ const securityResourcesData: SecurityResource[] = [
     title: "Data Integrity Validation Framework",
     description:
       "A framework for implementing data validation, checksums, and cryptographic verification.",
-    url: "https://example.com/data-integrity",
+    url: "https://cheatsheetseries.owasp.org/",
     type: "Documentation",
     source: "OWASP",
     tags: ["data validation", "checksums", "cryptography"],
@@ -259,9 +261,9 @@ const securityResourcesData: SecurityResource[] = [
     title: "Database Transaction Integrity Course",
     description:
       "Online course on ensuring database transaction integrity and ACID compliance.",
-    url: "https://example.com/database-integrity",
+    url: "https://www.postgresql.org/docs/current/tutorial-transactions.html",
     type: "Training",
-    source: "Database Security Consortium",
+    source: "PostgreSQL Documentation",
     tags: ["database", "transactions", "ACID"],
     components: ["integrity"],
     securityLevels: ["Moderate", "High"],
@@ -274,9 +276,9 @@ const securityResourcesData: SecurityResource[] = [
     title: "SHA-256 Hash Verification Tool",
     description:
       "Tool for generating and verifying SHA-256 hashes to ensure file integrity.",
-    url: "https://example.com/hash-tool",
+    url: "https://csrc.nist.gov/publications/detail/fips/180/4/final",
     type: "Tool",
-    source: "Security Tools Foundation",
+    source: "NIST",
     tags: ["hash", "verification", "SHA-256"],
     components: ["integrity"],
     securityLevels: ["Low", "Moderate", "High"],
@@ -288,7 +290,7 @@ const securityResourcesData: SecurityResource[] = [
     title: "Data Classification Policy Template",
     description:
       "Template for creating a comprehensive data classification policy for your organization.",
-    url: "https://example.com/data-classification",
+    url: "https://www.iso.org/standard/27001",
     type: "Template",
     source: "ISO 27001",
     tags: ["data classification", "policy", "compliance"],
@@ -302,7 +304,7 @@ const securityResourcesData: SecurityResource[] = [
     title: "Encryption Implementation Guide",
     description:
       "Detailed guide on implementing encryption at rest and in transit.",
-    url: "https://example.com/encryption-guide",
+    url: "https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final",
     type: "Guide",
     source: "NIST",
     tags: ["encryption", "cryptography", "data protection"],
@@ -316,9 +318,9 @@ const securityResourcesData: SecurityResource[] = [
     title: "Access Control Models Comparison",
     description:
       "Comparison of different access control models (RBAC, ABAC, DAC, MAC) with implementation considerations.",
-    url: "https://example.com/access-control",
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
     type: "Documentation",
-    source: "Security Patterns Institute",
+    source: "OWASP",
     tags: ["access control", "RBAC", "authorization"],
     components: ["confidentiality"],
     securityLevels: ["Moderate", "High"],
@@ -330,7 +332,7 @@ const securityResourcesData: SecurityResource[] = [
     title: "NIST Cybersecurity Framework Implementation Guide",
     description:
       "Comprehensive guide to implementing the NIST Cybersecurity Framework across your organization.",
-    url: "https://example.com/nist-csf",
+    url: "https://www.nist.gov/cyberframework",
     type: "Guide",
     source: "NIST",
     tags: ["compliance", "framework", "governance"],
@@ -344,7 +346,7 @@ const securityResourcesData: SecurityResource[] = [
     title: "Security Architecture Review Checklist",
     description:
       "Checklist for reviewing security architecture across all CIA components.",
-    url: "https://example.com/arch-review",
+    url: "https://cloudsecurityalliance.org/artifacts/",
     type: "Template",
     source: "Cloud Security Alliance",
     tags: ["architecture", "assessment", "review"],
@@ -358,9 +360,9 @@ const securityResourcesData: SecurityResource[] = [
     title: "Security Metrics Dashboard Template",
     description:
       "Dashboard template for tracking security metrics across availability, integrity, and confidentiality.",
-    url: "https://example.com/security-metrics",
+    url: "https://csrc.nist.gov/publications/detail/sp/800-55/rev-2/final",
     type: "Tool",
-    source: "Security Measurement Consortium",
+    source: "NIST",
     tags: ["metrics", "dashboard", "monitoring"],
     components: ["availability", "integrity", "confidentiality"],
     securityLevels: ["Moderate", "High"],

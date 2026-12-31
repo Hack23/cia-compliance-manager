@@ -131,24 +131,6 @@ export function getSecurityLevelTextColor(level: SecurityLevel): string {
   return getSecurityLevelColorPair(level).text;
 }
 
-/**
- * Get color for risk level
- *
- * @param riskLevel - Risk level string
- * @returns Color corresponding to the risk level
- */
-export function getRiskLevelColor(riskLevel: string): string {
-  const riskColorMap: Record<string, string> = {
-    Critical: "#d32f2f", // Dark red
-    High: "#f57c00", // Orange
-    Medium: "#fbc02d", // Amber
-    Low: "#4caf50", // Green
-    Minimal: "#2196f3", // Blue
-    Unknown: "#9e9e9e", // Gray
-  };
-
-  return riskColorMap[riskLevel] || riskColorMap["Unknown"];
-}
 
 /**
  * Get hex color for a security level based on current theme

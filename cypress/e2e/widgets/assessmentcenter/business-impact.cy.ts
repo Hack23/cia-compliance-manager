@@ -66,7 +66,7 @@ const additionalTests = () => {
       SECURITY_LEVELS.HIGH,
       SECURITY_LEVELS.HIGH
     );
-    cy.wait(500); // Reduced wait time
+    cy.get("@currentWidget").should("be.visible");
 
     // Get current widget
     cy.get("@currentWidget").then(($widget) => {

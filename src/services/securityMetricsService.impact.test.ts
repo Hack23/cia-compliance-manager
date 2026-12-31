@@ -3,10 +3,7 @@ import {
   TEST_SECURITY_LEVELS,
   createMockDataProvider,
 } from "../tests/testMocks/mockTypes";
-import {
-  createSecurityMetricsService,
-  getSecurityMetrics,
-} from "./securityMetricsService";
+import { createSecurityMetricsService } from "./securityMetricsService";
 
 describe("SecurityMetricsService Impact Metrics", () => {
   // Create a test service for all tests
@@ -123,14 +120,4 @@ describe("SecurityMetricsService Impact Metrics", () => {
     });
   });
 
-  describe("global API functions", () => {
-    it("getSecurityMetrics creates a service and returns metrics", async () => {
-      // Fix: Use the imported function instead of accessing it from the global object
-      const metrics = await getSecurityMetrics("Low", "Low", "Low");
-
-      expect(metrics).toBeDefined();
-      expect(metrics.overallScore).toBeDefined();
-      expect(metrics.impactMetrics).toBeDefined();
-    });
-  });
 });

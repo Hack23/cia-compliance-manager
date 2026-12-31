@@ -29,7 +29,7 @@ This End-to-End (E2E) Test Plan provides comprehensive testing coverage for the 
 **Individual Tests:** 30+ test scenarios validating critical functionality  
 **Coverage:** 100% of production widgets, 87.5% critical path coverage (14/16 tests)  
 **Browsers:** Chrome, Firefox, Edge  
-**Framework:** Cypress 15.7.0 with Mochawesome reporting  
+**Framework:** Cypress 16.7.0 with Mochawesome reporting  
 **TypeScript:** Native TypeScript support with enhanced type checking
 
 **Latest Enhancements:**
@@ -159,14 +159,14 @@ Scenario: Validate NIST 800-53 control mapping
 
 ## 🧪 Test Implementation with Cypress
 
-### 🆕 Cypress 15.x Migration & Features
+### 🆕 Cypress 16.x Migration & Features
 
-The CIA Compliance Manager project uses **Cypress 15.7.0** (latest stable version) for end-to-end testing, leveraging the newest features and improvements in the Cypress ecosystem.
+The CIA Compliance Manager project uses **Cypress 16.7.0** (latest stable version) for end-to-end testing, leveraging the newest features and improvements in the Cypress ecosystem.
 
-#### Key Cypress 15.x Features
+#### Key Cypress 16.x Features
 
 **1. Enhanced TypeScript Support**
-- **Built-in TypeScript compilation**: Cypress 15.x includes native TypeScript support without requiring additional preprocessors
+- **Built-in TypeScript compilation**: Cypress 16.x includes native TypeScript support without requiring additional preprocessors
 - **Improved type definitions**: Better IntelliSense and type checking for Cypress commands
 - **Type-safe custom commands**: Enhanced typing for custom command definitions
 
@@ -265,7 +265,7 @@ cy.window().then((win) => {
 
 #### Migration from Previous Versions
 
-**Breaking Changes in Cypress 15.x:**
+**Breaking Changes in Cypress 16.x:**
 
 1. **Configuration Changes**
    - Legacy `pluginsFile` and `supportFile` options removed
@@ -278,7 +278,7 @@ module.exports = (on, config) => {
   return config;
 };
 
-// New (Cypress 15.x)
+// New (Cypress 16.x)
 export default defineConfig({
   e2e: {
     setupNodeEvents(on, config) {
@@ -305,9 +305,9 @@ export default defineConfig({
 - ✅ Update TypeScript custom command declarations
 - ✅ Keep `manageBrowserMemory` enabled (default) for better performance
 - ✅ Review and update retry logic (`retries` configuration)
-- ✅ Update CI/CD workflows for Cypress 15.x compatibility
+- ✅ Update CI/CD workflows for Cypress 16.x compatibility
 
-#### Best Practices for Cypress 15.x
+#### Best Practices for Cypress 16.x
 
 **1. Use Data-TestId Selectors**
 ```typescript
@@ -374,9 +374,9 @@ beforeEach(() => {
 });
 ```
 
-#### Component Testing with Cypress 15.x
+#### Component Testing with Cypress 16.x
 
-While our current focus is on E2E testing, Cypress 15.x offers powerful component testing capabilities:
+While our current focus is on E2E testing, Cypress 16.x offers powerful component testing capabilities:
 
 ```typescript
 // Example: Component test for SecurityLevelWidget
@@ -953,12 +953,12 @@ describe("Security Level Transitions", () => {
 
 ### 🛠️ Custom Cypress Commands
 
-The test suite includes custom commands optimized for Cypress 15.x:
+The test suite includes custom commands optimized for Cypress 16.x:
 
 ```typescript
 // cypress/support/commands.ts
 
-// Type declarations for Cypress 15.x
+// Type declarations for Cypress 16.x
 declare global {
   namespace Cypress {
     interface Chainable {
@@ -1169,7 +1169,7 @@ Cypress.Commands.add('captureEntireWidget', (widgetName: string) => {
 })
 ```
 
-#### Enhanced Error Handling (Cypress 15.x)
+#### Enhanced Error Handling (Cypress 16.x)
 
 ```typescript
 // Automatic failure diagnostics
@@ -1561,7 +1561,7 @@ gh run view <run-id> --log
 
 E2E tests run automatically on every PR and merge to main:
 
-#### GitHub Actions Workflow (Cypress 15.x Optimized)
+#### GitHub Actions Workflow (Cypress 16.x Optimized)
 
 ```yaml
 # .github/workflows/test-and-report.yml
@@ -1612,7 +1612,7 @@ e2e-tests:
           build/cypress
 ```
 
-#### Cypress 15.x CI Optimizations
+#### Cypress 16.x CI Optimizations
 
 **1. Display Configuration**
 ```yaml
@@ -1941,7 +1941,7 @@ npm run generate:test-data
 npm run clean:test-data
 ```
 
-## 🔧 Cypress 15.x Troubleshooting
+## 🔧 Cypress 16.x Troubleshooting
 
 ### Common Issues and Solutions
 
@@ -2106,7 +2106,7 @@ export default defineConfig({
 });
 ```
 
-### Debugging Techniques for Cypress 15.x
+### Debugging Techniques for Cypress 16.x
 
 **1. Enhanced Logging**
 ```typescript
@@ -2160,7 +2160,7 @@ cy.intercept('GET', '/api/**', (req) => {
 cy.wait('@apiCalls').its('response.statusCode').should('eq', 200);
 ```
 
-### Performance Optimization for Cypress 15.x
+### Performance Optimization for Cypress 16.x
 
 **1. Reduce Test Execution Time**
 ```typescript
@@ -2197,10 +2197,10 @@ npx cypress run --spec "cypress/e2e/integration/**/*.cy.ts"
     key: cypress-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
 ```
 
-### Cypress 15.x Resources
+### Cypress 16.x Resources
 
 **Official Documentation:**
-- 📚 [Cypress 15.x Release Notes](https://docs.cypress.io/guides/references/changelog)
+- 📚 [Cypress 16.x Release Notes](https://docs.cypress.io/guides/references/changelog)
 - 🔧 [TypeScript Support](https://docs.cypress.io/guides/tooling/typescript-support)
 - 🧪 [Component Testing](https://docs.cypress.io/guides/component-testing/overview)
 - 🎯 [Best Practices](https://docs.cypress.io/guides/references/best-practices)

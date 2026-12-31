@@ -39,8 +39,6 @@ import {
   formatSecurityMetric,
   formatTimeframe,
   formatUptime,
-  getColorForRiskLevel,
-  getComplianceStatusColor,
   getFormattedRiskLevel,
   getNormalizedSecurityValue,
   getNumericSecurityLevelValue,
@@ -148,21 +146,6 @@ describe("Utils Index - Color Utilities", () => {
     });
   });
 
-  describe("getColorForRiskLevel", () => {
-    it("returns a color class string", () => {
-      const result = getColorForRiskLevel("High");
-      expect(typeof result).toBe("string");
-      expect(result).toContain("text-");
-    });
-  });
-
-  describe("getComplianceStatusColor", () => {
-    it("returns a color class string", () => {
-      const result = getComplianceStatusColor("Compliant");
-      expect(typeof result).toBe("string");
-      expect(result).toContain("text-");
-    });
-  });
 });
 
 describe("Utils Index - Widget Utilities", () => {
@@ -261,8 +244,6 @@ describe("Utils Index - Exported Constants", () => {
 describe("Utils Index - Function Exports", () => {
   it("exports all color utility functions", () => {
     expect(getSecurityLevelColorClass).toBeDefined();
-    expect(getColorForRiskLevel).toBeDefined();
-    expect(getComplianceStatusColor).toBeDefined();
     expect(getProgressColor).toBeDefined();
     expect(getSeverityColor).toBeDefined();
   });

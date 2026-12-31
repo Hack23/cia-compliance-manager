@@ -24,10 +24,6 @@
     "scripts/**/*.{js,mjs,cjs,ts}",
     "*.{ts,js,mjs,cjs}"
   ],
-  "ignore": [
-    "src/constants/complianceConstants.ts",
-    "src/utils/complianceTextUtils.ts"
-  ],
   "ignoreDependencies": [
     "cypress-junit-reporter",
     "cypress-react-selector",
@@ -52,10 +48,17 @@
   ],
   "ignoreExportsUsedInFile": true,
   "eslint": {
-    "config": ["eslint.config.js"]
+    "config": [
+      "eslint.config.js"
+    ]
   },
   "typescript": {
-    "config": ["tsconfig.json", "tsconfig.lib.json", "tsconfig.node.json", "cypress/tsconfig.json"]
+    "config": [
+      "tsconfig.json",
+      "tsconfig.lib.json",
+      "tsconfig.node.json",
+      "cypress/tsconfig.json"
+    ]
   },
   "typedoc": false
 }

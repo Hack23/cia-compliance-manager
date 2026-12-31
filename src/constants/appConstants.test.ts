@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   CIA_DESCRIPTIONS,
   CIA_LABELS,
-  IMPLEMENTATION_COSTS,
   SECURITY_LEVEL_COLORS,
   SECURITY_LEVELS,
   SECURITY_RECOMMENDATIONS,
@@ -84,17 +83,6 @@ describe("Application Constants", () => {
     expect(SECURITY_RECOMMENDATIONS.VERY_HIGH).toBeDefined();
   });
 
-  it("should have defined IMPLEMENTATION_COSTS", () => {
-    expect(IMPLEMENTATION_COSTS).toBeDefined();
-
-    const securityLevels = ["None", "Low", "Moderate", "High", "Very High"];
-    securityLevels.forEach((level) => {
-      expect(IMPLEMENTATION_COSTS[level]).toBeDefined();
-      expect(IMPLEMENTATION_COSTS[level].developmentEffort).toBeDefined();
-      expect(IMPLEMENTATION_COSTS[level].maintenance).toBeDefined();
-      expect(IMPLEMENTATION_COSTS[level].expertise).toBeDefined();
-    });
-  });
 
   it("should have consistent naming conventions across constants", () => {
     // Check widget titles match expected format

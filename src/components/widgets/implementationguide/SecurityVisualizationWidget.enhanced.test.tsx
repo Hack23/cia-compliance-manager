@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import type { Chart } from "chart.js";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setupChartEnvironment } from "../../../tests/testUtils/chartTestUtils";
-import { mockWidgetProps } from "../../../utils/testUtils";
+import { mockWidgetProps } from "../../../tests/widgetTestUtils";
 import SecurityVisualizationWidget from "./SecurityVisualizationWidget";
 
 // Setup test environment

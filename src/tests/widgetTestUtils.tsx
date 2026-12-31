@@ -1,7 +1,7 @@
 import { render, RenderOptions, waitFor, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { expect } from 'vitest';
-import { SecurityLevel } from '../types/cia';
+import { SecurityLevel } from "../types/cia";
 
 /**
  * Common widget test props with standard security levels

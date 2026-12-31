@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import { BusinessImpactDetails } from "../../types/cia-services";
 import BusinessImpactSection from "./BusinessImpactSection";
 

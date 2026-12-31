@@ -39,6 +39,10 @@ We believe in **security through transparency** and **continuous improvement**, 
 
 Hi there! We're thrilled that you'd like to contribute to this project. Your help is essential for keeping it great.
 
+> **Node.js requirement:** This project requires Node.js 26 (see `engines` in
+> `package.json` and `.nvmrc`). Run `nvm use` (or your version manager's
+> equivalent) before installing dependencies; CI runs on Node 26.
+
 Please note that this project is released with a [Contributor Code of Conduct][code-of-conduct]. By participating in this project you agree to abide by its terms.
 
 ## Issues and PRs

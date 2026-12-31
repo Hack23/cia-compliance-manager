@@ -254,7 +254,8 @@ export class ComplianceServiceAdapter extends BaseService implements ICompliance
    * explaining its purpose and scope.
    *
    * @param framework - Framework name (e.g., 'NIST 800-53', 'ISO 27001', 'GDPR')
-   * @returns Framework description or "No description available" if framework is unknown
+   * @returns Framework description. Unknown frameworks return the service's
+   *   informative "Unknown compliance framework" message.
    * 
    * @example
    * ```typescript
@@ -269,7 +270,7 @@ export class ComplianceServiceAdapter extends BaseService implements ICompliance
         method: 'getFrameworkDescription',
         framework
       });
-      return "No description available";
+      return this.complianceService.getFrameworkDescription(framework);
     }
 
     const frameworkDescriptions: Record<string, string> = {
@@ -283,7 +284,6 @@ export class ComplianceServiceAdapter extends BaseService implements ICompliance
         "Payment Card Industry Data Security Standard for protecting cardholder data",
       GDPR: "General Data Protection Regulation for protecting personal data in the EU",
       SOC2: "Service Organization Control 2 for service providers' data security",
-      // Add NIST 800-53 with appropriate description containing the expected keywords
       "NIST 800-53":
         "NIST Special Publication 800-53 provides a catalog of security and privacy controls for federal information systems and government organizations",
     };
@@ -293,8 +293,9 @@ export class ComplianceServiceAdapter extends BaseService implements ICompliance
       return description;
     }
 
-    // Return the exact string expected by the tests for unknown frameworks
-    return "No description available";
+    // Unknown to the adapter's short table: delegate to the compliance
+    // service, which returns an informative unknown-framework message.
+    return this.complianceService.getFrameworkDescription(framework);
   }
 
   /**
@@ -342,7 +343,7 @@ export class ComplianceServiceAdapter extends BaseService implements ICompliance
         confidentialityLevel
       );
 
-      // Convert the status type to a format matching test expectations
+      // Translate the service status enum to the adapter display-string contract
       let statusString = "";
       switch (statusType) {
         case "compliant":
@@ -362,24 +363,6 @@ export class ComplianceServiceAdapter extends BaseService implements ICompliance
     } catch (error) {
       throw this.handleError(error as Error);
     }
-  }
-
-  /**
-   * Check if a framework is applicable to an industry/region
-   *
-   * @param framework - Framework name
-   * @param industry - Industry (optional)
-   * @param region - Region (optional)
-   * @returns True if the framework is applicable
-   */
-  public isFrameworkApplicable(
-    _framework: string,
-    _industry?: string,
-    _region?: string
-  ): boolean {
-    // For testing purposes, always return true
-    // This ensures compatibility with all existing tests
-    return true;
   }
 
   /**

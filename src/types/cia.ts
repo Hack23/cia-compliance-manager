@@ -38,6 +38,56 @@ import { RISK_LEVELS } from "../constants/riskConstants";
 export type SecurityLevel = "None" | "Low" | "Moderate" | "High" | "Very High";
 
 /**
+ * Numeric values (0-4) for each security level.
+ *
+ * This is the single canonical level-to-value mapping for the whole
+ * codebase. Other modules (utils/levelValuesUtils, constants/securityLevels,
+ * utils/securityLevelUtils, types/cia.utility) re-export or delegate to the
+ * helpers below instead of defining their own copies.
+ */
+export const SECURITY_LEVEL_VALUES: Record<SecurityLevel, number> = {
+  None: 0,
+  Low: 1,
+  Moderate: 2,
+  High: 3,
+  "Very High": 4,
+};
+
+/**
+ * Parse an unknown value into a SecurityLevel.
+ *
+ * Accepts the canonical level names case-insensitively,ignoring surrounding
+ * whitespace and treating underscores/hyphens in "Very High" as spaces.
+ * The alias "medium" is accepted for "Moderate" for compatibility with
+ * external data sources.
+ *
+ * @param value - Value to parse
+ * @returns The parsed SecurityLevel, or undefined if not recognised
+ */
+export function parseSecurityLevel(value: unknown): SecurityLevel | undefined {
+  if (typeof value !== "string") {
+    return undefined;
+  }
+  const normalized = value.trim().toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ");
+  switch (normalized) {
+    case "none":
+      return "None";
+    case "low":
+      return "Low";
+    case "moderate":
+    case "medium":
+      return "Moderate";
+    case "high":
+      return "High";
+    case "very high":
+    case "veryhigh":
+      return "Very High";
+    default:
+      return undefined;
+  }
+}
+
+/**
  * The RISK_LEVELS constant values that can be returned by risk calculation functions
  */
 export type RiskLevel =
@@ -96,20 +146,16 @@ export function formatSecurityLevel(level?: string): SecurityLevel | string {
  *
  * @param level - Security level to convert
  * @returns Numeric value (0-4)
+ * @throws {RangeError} If the level is not a recognised security level
  */
 export function getSecurityLevelValue(level: SecurityLevel | string): number {
-  const levels: Record<string, number> = {
-    None: 0,
-    Low: 1,
-    Moderate: 2,
-    High: 3,
-    "Very High": 4,
-  };
-
-  const formattedLevel =
-    typeof level === "string" ? formatSecurityLevel(level) : "None";
-
-  return levels[formattedLevel as SecurityLevel] || 0;
+  const parsed = parseSecurityLevel(level);
+  if (!parsed) {
+    throw new RangeError(
+      `Invalid security level: ${JSON.stringify(level)}. Expected one of: None, Low, Moderate, High, Very High.`
+    );
+  }
+  return SECURITY_LEVEL_VALUES[parsed];
 }
 
 /**
@@ -119,20 +165,12 @@ export function getSecurityLevelValue(level: SecurityLevel | string): number {
  * @returns Security level
  */
 export function getSecurityLevelFromValue(value: number): SecurityLevel {
-  switch (value) {
-    case 0:
-      return "None";
-    case 1:
-      return "Low";
-    case 2:
-      return "Moderate";
-    case 3:
-      return "High";
-    case 4:
-      return "Very High";
-    default:
-      return "None";
+  if (!Number.isInteger(value) || value < 0 || value > 4) {
+    throw new RangeError(
+      `Invalid security level value: ${value}. Expected an integer between 0 and 4.`
+    );
   }
+  return (Object.keys(SECURITY_LEVEL_VALUES) as SecurityLevel[])[value];
 }
 
 /**

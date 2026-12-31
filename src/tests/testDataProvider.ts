@@ -8,7 +8,7 @@ import {
   availabilityOptions,
   confidentialityOptions,
   integrityOptions,
-} from "./ciaOptionsData";
+} from "../data/ciaOptionsData";
 
 /**
  * Create a test data provider for testing

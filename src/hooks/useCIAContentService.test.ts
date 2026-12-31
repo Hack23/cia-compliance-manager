@@ -28,6 +28,8 @@ const mockCIAService = vi.hoisted(() => ({
 // Mock the imports needed by the hook
 vi.mock("../services/ciaContentService", () => ({
   createCIAContentService: vi.fn().mockReturnValue(mockCIAService),
+  // The hook consumes the shared singleton default export synchronously
+  default: mockCIAService,
 }));
 
 // Import the mocks directly to be able to modify their behavior
@@ -90,17 +92,19 @@ describe("useCIAContentService", () => {
   });
 
   it("should handle errors gracefully", async () => {
-    // Mock createCIAContentService to throw an error
-    const mockError = new Error("Service initialization failed");
-
-    // Setup the mock to throw an error
-    mockedModule.createCIAContentService.mockImplementationOnce(() => {
-      throw mockError;
-    });
-
     const { result } = renderHook(() => useCIAContentService());
 
-    // Wait for the hook to finish processing
+    // The singleton is available synchronously; failures surface via
+    // refresh() re-running initialize()
+    expect(result.current.ciaContentService).toBe(mockCIAService);
+
+    const mockError = new Error("Service initialization failed");
+    vi.mocked(mockCIAService.initialize).mockRejectedValueOnce(mockError);
+
+    act(() => {
+      result.current.refresh();
+    });
+
     await vi.waitFor(() => {
       expect(result.current.isLoading).toBe(false);
       expect(result.current.error).toBeInstanceOf(Error);

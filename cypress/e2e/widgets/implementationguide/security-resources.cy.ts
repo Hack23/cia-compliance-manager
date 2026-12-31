@@ -18,7 +18,7 @@ const additionalTests = () => {
       SECURITY_LEVELS.LOW,
       SECURITY_LEVELS.LOW
     );
-    cy.wait(500); // Reduced wait time
+    cy.get("@currentWidget").should("be.visible");
 
     // Get widget reference from test context and save low security content
     cy.get("@currentWidget").then(($widget) => {
@@ -36,17 +36,12 @@ const additionalTests = () => {
         SECURITY_LEVELS.HIGH,
         SECURITY_LEVELS.HIGH
       );
-      cy.wait(500); // Reduced wait time
-
-      // Get content with high security and compare
-      cy.get("@currentWidget").then(($highWidget) => {
-        const highSecurityContent = $highWidget.text();
-
-        // Content should be different between security levels
-        expect(highSecurityContent).not.to.equal(lowSecurityContent);
-
-        cy.log("✓ Security resources high security verified");
+      // Retryable comparison instead of a fixed wait + one-shot snapshot:
+      // polls until the widget text differs from the low-security capture
+      cy.get("@currentWidget").should(($highWidget) => {
+        expect($highWidget.text()).not.to.equal(lowSecurityContent);
       });
+      cy.log("✓ Security resources high security verified");
     });
   });
 

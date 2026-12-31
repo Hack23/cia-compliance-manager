@@ -52,8 +52,10 @@ describe("CIA Utility Functions", () => {
       expect(getSecurityLevelValue("Very High")).toBe(4);
     });
 
-    it("returns 0 for unknown levels", () => {
-      expect(getSecurityLevelValue("Unknown" as SecurityLevel)).toBe(0);
+    it("throws for unknown levels", () => {
+      expect(() =>
+        getSecurityLevelValue("Unknown" as SecurityLevel)
+      ).toThrow(RangeError);
     });
   });
 
@@ -66,9 +68,9 @@ describe("CIA Utility Functions", () => {
       expect(getSecurityLevelFromValue(4)).toBe("Very High");
     });
 
-    it("returns 'None' for out of range values", () => {
-      expect(getSecurityLevelFromValue(-1)).toBe("None");
-      expect(getSecurityLevelFromValue(5)).toBe("None");
+    it("throws for out of range values", () => {
+      expect(() => getSecurityLevelFromValue(-1)).toThrow(RangeError);
+      expect(() => getSecurityLevelFromValue(5)).toThrow(RangeError);
     });
   });
 

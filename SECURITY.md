@@ -115,7 +115,7 @@ GitHub Pages has limited support for custom HTTP headers. Our implementation use
 - **Meta tags in index.html**: Primary method for enforcing security headers (applies to the main document)
 - **Development server headers**: `vite.config.ts` configures headers for local development
 
-**Note:** Some security headers (like HSTS) cannot be set via meta tags and require server-level configuration. These headers are documented but not enforceable on GitHub Pages.
+**Note:** Some security headers (like HSTS) cannot be set via meta tags and require server-level configuration. These headers are documented but not enforceable on GitHub Pages. COOP/COEP are also header-only — browsers ignore their `<meta http-equiv>` forms — so they are delivered as HTTP response headers (`vite.config.ts` locally; CDN response headers in production). This is asserted by `cypress/e2e/security/security-headers.cy.ts`.
 
 #### Testing Security Headers
 

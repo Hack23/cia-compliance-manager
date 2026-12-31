@@ -1,9 +1,11 @@
 import { SECURITY_LEVELS } from "../constants/appConstants";
+import { getRiskLevelFromSecurityLevel as getRiskLevelFromSecurityLevelCanonical } from "../constants/riskConstants";
 import {
-  SECURITY_LEVEL_FROM_VALUE,
-  SECURITY_LEVEL_VALUES,
-} from "../constants/securityLevels";
-import { SecurityLevel } from "../types/cia";
+  SecurityLevel,
+  getSecurityLevelFromValue as getSecurityLevelFromValueCanonical,
+  getSecurityLevelValue as getSecurityLevelValueCanonical,
+  parseSecurityLevel,
+} from "../types/cia";
 import { StatusType } from "../types/common/StatusTypes";
 
 /**
@@ -45,46 +47,31 @@ export const DEFAULT_SECURITY_LEVEL: SecurityLevel = "Moderate";
  * normalizeSecurityLevel('VERY HIGH')   // 'Very High' (case normalization)
  * normalizeSecurityLevel(null)          // 'Moderate' (default)
  * normalizeSecurityLevel(undefined)     // 'Moderate' (default)
- * normalizeSecurityLevel('invalid')     // 'Moderate' (default for invalid input)
+ * normalizeSecurityLevel('invalid')     // throws RangeError
  * normalizeSecurityLevel('High')        // 'High' (already valid)
  * ```
  */
 export function normalizeSecurityLevel(
   level?: string | SecurityLevel | null
 ): SecurityLevel {
-  if (!level) return DEFAULT_SECURITY_LEVEL;
-
-  const validLevels: SecurityLevel[] = [
-    "None",
-    "Low",
-    "Moderate",
-    "High",
-    "Very High",
-  ];
-
-  // Try direct match
-  if (validLevels.includes(level as SecurityLevel)) {
-    return level as SecurityLevel;
+  if (level === null || level === undefined || level === "") {
+    return DEFAULT_SECURITY_LEVEL;
   }
 
-  // Try case-insensitive match
-  const normalized =
-    typeof level === "string"
-      ? level.charAt(0).toUpperCase() + level.slice(1).toLowerCase()
-      : level;
-  if (validLevels.includes(normalized as SecurityLevel)) {
-    return normalized as SecurityLevel;
+  const parsed = parseSecurityLevel(level);
+  if (!parsed) {
+    throw new RangeError(
+      `Invalid security level: ${JSON.stringify(level)}. Expected one of: None, Low, Moderate, High, Very High.`
+    );
   }
-
-  // Default to moderate if no match
-  return DEFAULT_SECURITY_LEVEL;
+  return parsed;
 }
 
 /**
  * Get numeric value for a security level (0-4)
  * 
  * Converts SecurityLevel enum values to numeric scores for comparison,
- * calculation, and sorting operations. Returns 0 for invalid levels.
+ * calculation, and sorting operations. Throws for invalid levels.
  * 
  * @param level - Security level to convert (SecurityLevel or string)
  * @returns Numeric value: None=0, Low=1, Moderate=2, High=3, Very High=4
@@ -96,39 +83,14 @@ export function normalizeSecurityLevel(
  * getSecurityLevelValue('Moderate')     // 2
  * getSecurityLevelValue('High')         // 3
  * getSecurityLevelValue('Very High')    // 4
- * getSecurityLevelValue('invalid')      // 0 (invalid input)
+ * getSecurityLevelValue('invalid')      // throws RangeError
  * 
  * // Use for comparison
  * const isHighEnough = getSecurityLevelValue(currentLevel) >= getSecurityLevelValue('High');
  * ```
  */
 export function getSecurityLevelValue(level: SecurityLevel | string): number {
-  // Special handling for invalid security levels to ensure they return 0
-  if (typeof level === "string") {
-    const validLevels: SecurityLevel[] = [
-      "None",
-      "Low",
-      "Moderate",
-      "High",
-      "Very High",
-    ];
-
-    if (!validLevels.includes(level as SecurityLevel)) {
-      return 0; // Return 0 for invalid security levels to match test expectations
-    }
-  }
-
-  const normalizedLevel = normalizeSecurityLevel(level);
-
-  const levelValues: Record<SecurityLevel, number> = {
-    None: 0,
-    Low: 1,
-    Moderate: 2,
-    High: 3,
-    "Very High": 4,
-  };
-
-  return levelValues[normalizedLevel] ?? 0;
+  return getSecurityLevelValueCanonical(level);
 }
 
 /**
@@ -148,8 +110,8 @@ export function getSecurityLevelValue(level: SecurityLevel | string): number {
  * getSecurityLevelFromValue(2)    // 'Moderate'
  * getSecurityLevelFromValue(3)    // 'High'
  * getSecurityLevelFromValue(4)    // 'Very High'
- * getSecurityLevelFromValue(5)    // 'None' (out of range)
- * getSecurityLevelFromValue(-1)   // 'None' (out of range)
+ * getSecurityLevelFromValue(5)    // throws RangeError (out of range)
+ * getSecurityLevelFromValue(-1)   // throws RangeError (out of range)
  * 
  * // Use with calculated average
  * const avgValue = Math.round((val1 + val2 + val3) / 3);
@@ -157,14 +119,7 @@ export function getSecurityLevelValue(level: SecurityLevel | string): number {
  * ```
  */
 export function getSecurityLevelFromValue(value: number): SecurityLevel {
-  const levels: SecurityLevel[] = [
-    "None",
-    "Low",
-    "Moderate",
-    "High",
-    "Very High",
-  ];
-  return levels[value] || "None";
+  return getSecurityLevelFromValueCanonical(value);
 }
 
 /**
@@ -191,15 +146,7 @@ export function getSecurityLevelFromValue(value: number): SecurityLevel {
  * ```
  */
 export function getRiskLevelFromSecurityLevel(level: SecurityLevel): string {
-  const riskLevels: Record<SecurityLevel, string> = {
-    None: "Critical",
-    Low: "High",
-    Moderate: "Medium",
-    High: "Low",
-    "Very High": "Minimal",
-  };
-
-  return riskLevels[level] || "Unknown";
+  return getRiskLevelFromSecurityLevelCanonical(level);
 }
 
 /**
@@ -238,9 +185,9 @@ export function calculateOverallSecurityLevel(
   confidentialityLevel: SecurityLevel
 ): SecurityLevel {
   // Get numerical values for each level
-  const availabilityValue = SECURITY_LEVEL_VALUES[availabilityLevel] || 0;
-  const integrityValue = SECURITY_LEVEL_VALUES[integrityLevel] || 0;
-  const confidentialityValue = SECURITY_LEVEL_VALUES[confidentialityLevel] || 0;
+  const availabilityValue = getSecurityLevelValueCanonical(availabilityLevel) || 0;
+  const integrityValue = getSecurityLevelValueCanonical(integrityLevel) || 0;
+  const confidentialityValue = getSecurityLevelValueCanonical(confidentialityLevel) || 0;
 
   // Calculate average level with higher weight on confidentiality
   const avgValue =
@@ -250,7 +197,7 @@ export function calculateOverallSecurityLevel(
   const roundedValue = Math.round(avgValue);
 
   // Return the security level corresponding to the calculated value
-  return SECURITY_LEVEL_FROM_VALUE[roundedValue] || "None";
+  return getSecurityLevelFromValueCanonical(roundedValue);
 }
 
 /**
@@ -301,14 +248,14 @@ export function meetsSecurityRequirements(
   minConfidentiality: SecurityLevel
 ): boolean {
   const availabilityMet =
-    SECURITY_LEVEL_VALUES[availabilityLevel] >=
-    SECURITY_LEVEL_VALUES[minAvailability];
+    getSecurityLevelValueCanonical(availabilityLevel) >=
+    getSecurityLevelValueCanonical(minAvailability);
   const integrityMet =
-    SECURITY_LEVEL_VALUES[integrityLevel] >=
-    SECURITY_LEVEL_VALUES[minIntegrity];
+    getSecurityLevelValueCanonical(integrityLevel) >=
+    getSecurityLevelValueCanonical(minIntegrity);
   const confidentialityMet =
-    SECURITY_LEVEL_VALUES[confidentialityLevel] >=
-    SECURITY_LEVEL_VALUES[minConfidentiality];
+    getSecurityLevelValueCanonical(confidentialityLevel) >=
+    getSecurityLevelValueCanonical(minConfidentiality);
 
   return availabilityMet && integrityMet && confidentialityMet;
 }
@@ -344,7 +291,7 @@ export function getSecurityLevelGap(
   requiredLevel: SecurityLevel
 ): number {
   return (
-    SECURITY_LEVEL_VALUES[currentLevel] - SECURITY_LEVEL_VALUES[requiredLevel]
+    getSecurityLevelValueCanonical(currentLevel) - getSecurityLevelValueCanonical(requiredLevel)
   );
 }
 
@@ -373,24 +320,24 @@ export function getRecommendedSecurityLevels(
 } {
   // Use the higher of current or required level for each component
   const availabilityValue = Math.max(
-    SECURITY_LEVEL_VALUES[currentAvailability],
-    SECURITY_LEVEL_VALUES[minAvailability]
+    getSecurityLevelValueCanonical(currentAvailability),
+    getSecurityLevelValueCanonical(minAvailability)
   );
 
   const integrityValue = Math.max(
-    SECURITY_LEVEL_VALUES[currentIntegrity],
-    SECURITY_LEVEL_VALUES[minIntegrity]
+    getSecurityLevelValueCanonical(currentIntegrity),
+    getSecurityLevelValueCanonical(minIntegrity)
   );
 
   const confidentialityValue = Math.max(
-    SECURITY_LEVEL_VALUES[currentConfidentiality],
-    SECURITY_LEVEL_VALUES[minConfidentiality]
+    getSecurityLevelValueCanonical(currentConfidentiality),
+    getSecurityLevelValueCanonical(minConfidentiality)
   );
 
   return {
-    availability: SECURITY_LEVEL_FROM_VALUE[availabilityValue] || "None",
-    integrity: SECURITY_LEVEL_FROM_VALUE[integrityValue] || "None",
-    confidentiality: SECURITY_LEVEL_FROM_VALUE[confidentialityValue] || "None",
+    availability: getSecurityLevelFromValueCanonical(availabilityValue),
+    integrity: getSecurityLevelFromValueCanonical(integrityValue),
+    confidentiality: getSecurityLevelFromValueCanonical(confidentialityValue),
   };
 }
 

@@ -13,7 +13,6 @@ import {
   COST_COMPONENTS,
   SECURITY_LEVEL_CAPEX,
   SECURITY_LEVEL_OPEX,
-  IMPLEMENTATION_TIME,
   RESOURCE_SCALE,
   CALCULATION_CONSTANTS,
   formatCurrency,
@@ -57,7 +56,7 @@ describe("costConstants", () => {
   describe("INDUSTRY_COST_FACTORS", () => {
     it("contains all expected industries", () => {
       expect(INDUSTRY_COST_FACTORS.healthcare).toBeDefined();
-      expect(INDUSTRY_COST_FACTORS.finance).toBeDefined();
+      expect(INDUSTRY_COST_FACTORS.financial).toBeDefined();
       expect(INDUSTRY_COST_FACTORS.government).toBeDefined();
       expect(INDUSTRY_COST_FACTORS.retail).toBeDefined();
       expect(INDUSTRY_COST_FACTORS.technology).toBeDefined();
@@ -242,13 +241,13 @@ describe("costConstants", () => {
     });
   });
 
-  describe("IMPLEMENTATION_TIME", () => {
+  describe("IMPLEMENTATION_TIMEFRAMES", () => {
     it("contains implementation time for all security levels", () => {
       const levels: SecurityLevel[] = ["None", "Low", "Moderate", "High", "Very High"];
-      
+
       levels.forEach((level) => {
-        expect(IMPLEMENTATION_TIME[level]).toBeDefined();
-        expect(typeof IMPLEMENTATION_TIME[level]).toBe("number");
+        expect(IMPLEMENTATION_TIMEFRAMES[level]).toBeDefined();
+        expect(typeof IMPLEMENTATION_TIMEFRAMES[level]).toBe("number");
       });
     });
   });

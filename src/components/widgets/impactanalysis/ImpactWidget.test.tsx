@@ -13,7 +13,7 @@ describe("ImpactWidget", () => {
     it("should render with required props", async () => {
       render(<ImpactWidget {...defaultProps} />);
       await waitFor(() => {
-        expect(screen.getByText(/Availability Impact/i)).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: /Availability Impact/i })).toBeInTheDocument();
       });
     });
 
@@ -29,7 +29,7 @@ describe("ImpactWidget", () => {
     it("should use custom testId", async () => {
       render(<ImpactWidget {...defaultProps} testId="custom-test-id" />);
       await waitFor(() => {
-        expect(screen.getByTestId("widget-container-loading-container-custom-test-id")).toBeInTheDocument();
+        expect(screen.getByTestId("widget-container-custom-test-id")).toBeInTheDocument();
       });
     });
 
@@ -41,7 +41,7 @@ describe("ImpactWidget", () => {
         />
       );
       await waitFor(() => {
-        expect(screen.getByText(/Integrity Impact/i)).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: /Integrity Impact/i })).toBeInTheDocument();
       });
     });
 
@@ -53,7 +53,7 @@ describe("ImpactWidget", () => {
         />
       );
       await waitFor(() => {
-        expect(screen.getByText(/Confidentiality Impact/i)).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: /Confidentiality Impact/i })).toBeInTheDocument();
       });
     });
   });
@@ -127,7 +127,7 @@ describe("ImpactWidget", () => {
         <ImpactWidget component="availability" level="High" />
       );
       await waitFor(() => {
-        expect(screen.getByText(/Availability Impact/i)).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: /Availability Impact/i })).toBeInTheDocument();
       });
       // All components now use consistent styling without overflow constraints
     });
@@ -137,7 +137,7 @@ describe("ImpactWidget", () => {
         <ImpactWidget component="confidentiality" level="High" />
       );
       await waitFor(() => {
-        expect(screen.getByText(/Confidentiality Impact/i)).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: /Confidentiality Impact/i })).toBeInTheDocument();
       });
       // Confidentiality now uses same balanced sizing as other components (no forced scroll)
     });
@@ -150,7 +150,7 @@ describe("ImpactWidget", () => {
       it(`handles ${level} security level correctly`, async () => {
         render(<ImpactWidget component="availability" level={level} />);
         await waitFor(() => {
-          expect(screen.getByText(/Availability Impact/i)).toBeInTheDocument();
+          expect(screen.getByRole("heading", { name: /Availability Impact/i })).toBeInTheDocument();
         });
       });
     });
@@ -160,7 +160,7 @@ describe("ImpactWidget", () => {
     it("should have proper semantic structure", async () => {
       const { container } = render(<ImpactWidget {...defaultProps} />);
       await waitFor(() => {
-        expect(screen.getByText(/Availability Impact/i)).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: /Availability Impact/i })).toBeInTheDocument();
       });
       // Widget should render in a container
       expect(container.firstChild).toBeInTheDocument();

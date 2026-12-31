@@ -1,4 +1,4 @@
-import { COMPLIANCE_FRAMEWORKS, SECURITY_DESCRIPTIONS } from "./coreConstants";
+import { COMPLIANCE_FRAMEWORKS, SECURITY_DESCRIPTIONS } from "./appConstants";
 import { SECURITY_LEVEL_COLORS } from "./index";
 import { BUSINESS_IMPACT_CATEGORIES, RISK_LEVELS } from "./riskConstants";
 

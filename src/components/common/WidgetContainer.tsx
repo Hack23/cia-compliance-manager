@@ -110,7 +110,10 @@ const WidgetContainer: React.FC<WidgetContainerProps> = ({
         </h2>
         {actions && <div className="widget-actions shrink-0">{actions}</div>}
       </div>
-      {/* tabIndex makes the scroll area reachable by keyboard (WCAG 2.1.1). */}
+      {/* tabIndex makes the scroll area reachable by keyboard (WCAG 2.1.1);
+          a scrollable region legitimately needs a focus stop even though
+          it is not itself an interactive widget. */}
+      {/* eslint-disable jsx-a11y/no-noninteractive-tabindex -- keyboard-scrollable region (WCAG 2.1.1) */}
       <div
         className="widget-body"
         tabIndex={0}
@@ -119,6 +122,7 @@ const WidgetContainer: React.FC<WidgetContainerProps> = ({
       >
         {renderBody()}
       </div>
+      {/* eslint-enable jsx-a11y/no-noninteractive-tabindex */}
     </div>
   );
 };

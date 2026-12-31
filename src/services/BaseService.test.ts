@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { TEST_SECURITY_LEVELS } from "../test";
+import { TEST_SECURITY_LEVELS } from "../tests/utils";
 import { createMockDataProvider } from "../tests/testMocks/mockTypes";
 import { SecurityLevel } from "../types/cia";
 import { CIAComponentType } from "../types/cia-services";
@@ -145,9 +145,11 @@ describe("BaseService", () => {
       expect(service.testGetSecurityLevelValue("Very High")).toBe(4);
     });
 
-    it("should return 0 for unknown security level", () => {
+    it("should throw for unknown security level", () => {
       // @ts-expect-error Testing with invalid security level
-      expect(service.testGetSecurityLevelValue("Invalid")).toBe(0);
+      expect(() => service.testGetSecurityLevelValue("Invalid")).toThrow(
+        RangeError
+      );
     });
   });
 

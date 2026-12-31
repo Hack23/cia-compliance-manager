@@ -184,17 +184,28 @@ describe("Security Headers", () => {
     });
   });
 
+  // COOP/COEP are enforced by HTTP response headers only — the HTML
+  // spec defines them as document policy deliverable via headers,
+  // and the <meta http-equiv> forms were removed from index.html
+  // (they never provided protection). Vite dev-server headers in
+  // vite.config.ts define the expected values per environment.
   describe("Cross-Origin Policies", () => {
-    it("should have Cross-Origin-Opener-Policy set to same-origin", () => {
-      cy.get(SECURITY_HEADER_SELECTORS.COOP)
-        .should("exist")
-        .and("have.attr", "content", "same-origin");
+    it("should have Cross-Origin-Opener-Policy set via HTTP response header", () => {
+      cy.request("/").then((response) => {
+        expect(response.headers).to.have.property(
+          "cross-origin-opener-policy",
+          "same-origin"
+        );
+      });
     });
 
-    it("should have Cross-Origin-Embedder-Policy set to require-corp", () => {
-      cy.get(SECURITY_HEADER_SELECTORS.COEP)
-        .should("exist")
-        .and("have.attr", "content", "require-corp");
+    it("should have Cross-Origin-Embedder-Policy set via HTTP response header", () => {
+      cy.request("/").then((response) => {
+        expect(response.headers).to.have.property(
+          "cross-origin-embedder-policy",
+          "require-corp"
+        );
+      });
     });
   });
 
@@ -208,16 +219,27 @@ describe("Security Headers", () => {
 
   describe("Security Headers Comprehensive Check", () => {
     it("should have all required security headers present", () => {
-      const requiredHeaders = [
+      // Meta-delivered headers (checked in the DOM):
+      const requiredMetaHeaders = [
         SECURITY_HEADER_SELECTORS.CSP,
         SECURITY_HEADER_SELECTORS.X_CONTENT_TYPE_OPTIONS,
-        SECURITY_HEADER_SELECTORS.COOP,
-        SECURITY_HEADER_SELECTORS.COEP,
         SECURITY_HEADER_SELECTORS.REFERRER,
       ];
 
-      requiredHeaders.forEach((selector) => {
+      requiredMetaHeaders.forEach((selector) => {
         cy.get(selector).should("exist");
+      });
+
+      // (Referrer-Policy is also delivered as a header by the dev server
+      // and asserted in its own describe block above.)
+      // Header-only policies (checked on the HTTP response):
+      cy.request("/").then((response) => {
+        expect(response.headers).to.have.property(
+          "cross-origin-opener-policy"
+        );
+        expect(response.headers).to.have.property(
+          "cross-origin-embedder-policy"
+        );
       });
     });
 
@@ -242,11 +264,10 @@ describe("Security Headers", () => {
       });
       cy.ensureAppLoaded();
 
-      // Wait a moment for any violations to be reported
-      cy.wait(1000);
-
-      // Verify no violations occurred during page load
-      cy.window().then((win) => {
+      // Verify no violations occurred during page load. The retryable
+      // .should replaces a fixed wait: it re-checks until the assertion
+      // holds or the command timeout expires.
+      cy.window().should((win) => {
         const violations = (
           win as WindowWithCSPViolations
         ).cspViolations();

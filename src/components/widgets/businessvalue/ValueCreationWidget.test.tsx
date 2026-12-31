@@ -3,7 +3,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { SecurityLevel } from "../../../types/cia";
 import { VALUE_CREATION_WIDGET_IDS } from "../../../constants/testIds";
-import { mockWidgetProps, mockLowSecurityProps, mockHighSecurityProps, mockMixedSecurityProps } from "../../../utils/testUtils";
+import { mockWidgetProps, mockLowSecurityProps, mockHighSecurityProps, mockMixedSecurityProps } from "../../../tests/widgetTestUtils";
 import ValueCreationWidget from "./ValueCreationWidget";
 
 // Mock the hooks
@@ -86,10 +86,10 @@ describe("ValueCreationWidget", () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(/value creation|value|roi|return on investment/i, {
+          screen.getAllByText(/value creation|value|roi|return on investment/i, {
             exact: false,
-          })
-        ).toBeInTheDocument();
+          }).length
+        ).toBeGreaterThan(0);
       });
     });
 

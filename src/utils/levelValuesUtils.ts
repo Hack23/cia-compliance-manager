@@ -1,4 +1,14 @@
-import { SecurityLevel } from "../types/cia";
+import {
+  SecurityLevel,
+  getSecurityLevelFromValue,
+  getSecurityLevelValue,
+} from "../types/cia";
+
+export {
+  SECURITY_LEVEL_VALUES,
+  getSecurityLevelFromValue,
+  getSecurityLevelValue,
+} from "../types/cia";
 
 /**
  * Utility functions for security level calculations and conversions
@@ -16,13 +26,6 @@ import { SecurityLevel } from "../types/cia";
 /**
  * Map security levels to numeric values for calculations
  */
-export const SECURITY_LEVEL_VALUES: Record<SecurityLevel, number> = {
-  "None": 0,
-  "Low": 1,
-  "Moderate": 2,
-  "High": 3,
-  "Very High": 4
-};
 
 /**
  * Get numeric value for a security level
@@ -30,19 +33,6 @@ export const SECURITY_LEVEL_VALUES: Record<SecurityLevel, number> = {
  * @param level - Security level or string representation
  * @returns Numeric value (0-4)
  */
-export function getSecurityLevelValue(level: SecurityLevel | string): number {
-  if (typeof level === 'string') {
-    const normalizedLevel = level.trim();
-
-    if (/^none$/i.test(normalizedLevel)) return 0;
-    if (/^low$/i.test(normalizedLevel)) return 1;
-    if (/^(moderate|medium)$/i.test(normalizedLevel)) return 2;
-    if (/^high$/i.test(normalizedLevel)) return 3;
-    if (/^very\s*high$/i.test(normalizedLevel)) return 4;
-  }
-
-  return SECURITY_LEVEL_VALUES[level as SecurityLevel] ?? 0;
-}
 
 /**
  * Get security level from numeric value
@@ -50,10 +40,6 @@ export function getSecurityLevelValue(level: SecurityLevel | string): number {
  * @param value - Numeric value (0-4)
  * @returns Corresponding security level
  */
-export function getSecurityLevelFromValue(value: number): SecurityLevel {
-  const levels: SecurityLevel[] = ["None", "Low", "Moderate", "High", "Very High"];
-  return levels[value] || "None";
-}
 
 /**
  * Calculate overall security level from individual CIA components

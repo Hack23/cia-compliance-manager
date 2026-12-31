@@ -10,60 +10,7 @@ on:
 permissions: read-all
 
 jobs:
-  prepare:
-    runs-on: ubuntu-26.04
-    # Only needs read permissions
-    permissions:
-      contents: read # Required to check out code
-    steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-        with:
-          egress-policy: audit
-
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "26"
-          cache: "npm"
-
-      - name: Cache apt packages
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: /var/cache/apt/archives
-          key: ${{ runner.os }}-apt-${{ hashFiles('.github/workflows/test-and-report.yml') }}
-          restore-keys: |
-            ${{ runner.os }}-apt-
-
-      - name: Setup display and dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y xvfb libgtk2.0-0 libgtk-3-0 libgbm-dev libnotify-dev libnss3 libxss1 libasound2t64 libxtst6 xauth
-          sudo mkdir -p /var/run/dbus
-          sudo dbus-daemon --system --fork
-
-      - name: Cache dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Cache Cypress binary
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/Cypress
-          key: cypress-${{ runner.os }}-${{ hashFiles('**/package.json') }}
-
-      - name: Verify Cypress
-        run: npx cypress verify
-
   build-validation:
-    needs: prepare
     runs-on: ubuntu-26.04
     # Only requires read access to check out code.
     permissions:
@@ -98,15 +45,8 @@ jobs:
       - name: Check licenses
         run: npm run test:licenses
 
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: build-output
-          path: build
-          if-no-files-found: error
-
   unit-tests:
-    needs: [prepare, build-validation]
+    needs: build-validation
     runs-on: ubuntu-26.04
     # Only requires read access to check out code.
     permissions:
@@ -133,13 +73,10 @@ jobs:
             ${{ runner.os }}-node-
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Run unit tests with coverage
         run: xvfb-run --auto-servernum npm run test:ci
-        env:
-          JEST_JUNIT_OUTPUT_DIR: "build/coverage"
-          JEST_JUNIT_OUTPUT_NAME: "junit.xml"
 
       - name: Upload coverage report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -149,7 +86,7 @@ jobs:
           if-no-files-found: error
 
   e2e-tests:
-    needs: [prepare, build-validation]
+    needs: build-validation
     runs-on: ubuntu-26.04
     # Only requires read access to check out code.
     permissions:
@@ -184,7 +121,7 @@ jobs:
             cypress-${{ runner.os }}-
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Start app and run Cypress tests
         run: |
@@ -198,9 +135,10 @@ jobs:
         with:
           name: cypress-results
           path: |
-            cypress/videos
-            cypress/screenshots
-            cypress/results
+            build/cypress/videos
+            build/cypress/screenshots
+            build/cypress/junit
+            build/cypress/mochawesome
 
   report:
     needs: [unit-tests, e2e-tests]
@@ -225,5 +163,5 @@ jobs:
         with:
           name: test-reports
           path: |
-            coverage
+            artifacts/coverage-report
             artifacts/cypress-results

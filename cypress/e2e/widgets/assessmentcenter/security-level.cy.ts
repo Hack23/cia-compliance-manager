@@ -35,7 +35,6 @@ const additionalTests = () => {
           cy.wrap($selects)
             .first()
             .select(SECURITY_LEVELS.HIGH, { force: true });
-          cy.wait(300);
 
           // Verify the selection happened
           cy.wrap($selects).first().should("have.value", SECURITY_LEVELS.HIGH);
@@ -78,7 +77,7 @@ const additionalTests = () => {
 
     viewports.forEach(viewport => {
       cy.viewport(viewport.width, viewport.height);
-      cy.wait(200);
+      cy.get("@currentWidget").should("be.visible");
 
       cy.get("@currentWidget").then(($widget) => {
         if ($widget.length === 0) {

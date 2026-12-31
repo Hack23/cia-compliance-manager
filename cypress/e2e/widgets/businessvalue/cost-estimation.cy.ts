@@ -68,7 +68,6 @@ const additionalTests = () => {
         SECURITY_LEVELS.LOW,
         SECURITY_LEVELS.LOW
       );
-      cy.wait(1000);
 
       let lowSecurityContent = "";
       cy.wrap($widget)
@@ -82,7 +81,6 @@ const additionalTests = () => {
             SECURITY_LEVELS.HIGH,
             SECURITY_LEVELS.HIGH
           );
-          cy.wait(1000);
 
           // Verify content changes with security level
           cy.wrap($widget)

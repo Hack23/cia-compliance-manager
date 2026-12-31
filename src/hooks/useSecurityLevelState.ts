@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { SecurityLevel, CIAComponent } from '../types/cia';
+import { SecurityLevel, CIAComponent, parseSecurityLevel } from '../types/cia';
 
 /**
  * State object containing security levels for all CIA components
@@ -26,6 +26,13 @@ export interface UseSecurityLevelStateReturn {
   
   /** Updates security level for a specific component */
   setLevel: (component: CIAComponent, level: SecurityLevel) => void;
+
+  /**
+   * Replaces all security levels at once (e.g. when adopting values
+   * persisted or changed in another browser tab).
+   * @throws {RangeError} If any value is not a recognised security level
+   */
+  setLevels: (next: SecurityLevelState) => void;
   
   /** Resets all security levels to default */
   resetLevels: (defaultLevel?: SecurityLevel) => void;
@@ -78,18 +85,30 @@ export interface UseSecurityLevelStateReturn {
 export function useSecurityLevelState(
   initialLevels?: Partial<SecurityLevelState>
 ): UseSecurityLevelStateReturn {
-  const [levels, setLevels] = useState<SecurityLevelState>({
+  const [levels, setLevelsState] = useState<SecurityLevelState>({
     availability: initialLevels?.availability ?? 'Moderate',
     integrity: initialLevels?.integrity ?? 'Moderate',
     confidentiality: initialLevels?.confidentiality ?? 'Moderate',
   });
 
   const setLevel = useCallback((component: CIAComponent, level: SecurityLevel) => {
-    setLevels(prev => ({ ...prev, [component]: level }));
+    setLevelsState(prev => ({ ...prev, [component]: level }));
+  }, []);
+
+  const setLevels = useCallback((next: SecurityLevelState) => {
+    const availability = parseSecurityLevel(next.availability);
+    const integrity = parseSecurityLevel(next.integrity);
+    const confidentiality = parseSecurityLevel(next.confidentiality);
+    if (!availability || !integrity || !confidentiality) {
+      throw new RangeError(
+        `Invalid security levels: ${JSON.stringify(next)}. Expected values from: None, Low, Moderate, High, Very High.`
+      );
+    }
+    setLevelsState({ availability, integrity, confidentiality });
   }, []);
 
   const resetLevels = useCallback((defaultLevel: SecurityLevel = 'Moderate') => {
-    setLevels({
+    setLevelsState({
       availability: defaultLevel,
       integrity: defaultLevel,
       confidentiality: defaultLevel,
@@ -100,5 +119,23 @@ export function useSecurityLevelState(
     return levels[component];
   }, [levels]);
 
-  return { levels, setLevel, resetLevels, getLevel };
+  return { levels, setLevel, setLevels, resetLevels, getLevel };
+}
+
+/**
+ * Type guard for a persisted SecurityLevelState value.
+ *
+ * Used to validate localStorage payloads before they are trusted:
+ * every component level must be a recognised security level.
+ */
+export function isSecurityLevelState(value: unknown): value is SecurityLevelState {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const candidate = value as Record<string, unknown>;
+  return (
+    parseSecurityLevel(candidate.availability) !== undefined &&
+    parseSecurityLevel(candidate.integrity) !== undefined &&
+    parseSecurityLevel(candidate.confidentiality) !== undefined
+  );
 }

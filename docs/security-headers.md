@@ -133,13 +133,15 @@ X-Frame-Options: DENY
 
 ### Cross-Origin-Embedder-Policy (COEP)
 
-**Implementation:** Meta tag in `index.html`
+**Implementation:** HTTP response header — `vite.config.ts` (`server.headers`, inherited by `vite preview`) for local development/preview; CDN response headers in production
+
+> **Note:** COOP/COEP cannot be delivered via `<meta http-equiv>` — browsers ignore those forms. Headers are the only effective delivery mechanism.
 
 **Purpose:** Requires cross-origin resources to explicitly grant permission to be loaded, enhancing isolation against Spectre vulnerabilities.
 
 **Configuration:**
-```html
-<meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp" />
+```typescript
+'Cross-Origin-Embedder-Policy': 'require-corp',
 ```
 
 **Values:**

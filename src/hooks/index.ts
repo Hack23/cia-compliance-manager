@@ -32,7 +32,7 @@ export { useResponsiveBreakpoint } from "./useResponsiveBreakpoint";
 export type { Breakpoint } from "./useResponsiveBreakpoint";
 
 // State Management Hooks
-export { useSecurityLevelState } from "./useSecurityLevelState";
+export { useSecurityLevelState, isSecurityLevelState } from "./useSecurityLevelState";
 export type { 
   SecurityLevelState, 
   UseSecurityLevelStateReturn 

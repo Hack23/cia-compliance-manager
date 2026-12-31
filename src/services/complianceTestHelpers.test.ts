@@ -8,7 +8,7 @@ import {
   getComplianceStatusForTest,
   getComplianceStatusTextForTest,
   MockComplianceService,
-} from "./complianceTestHelpers";
+} from "../tests/complianceTestHelpers";
 
 describe("ComplianceTestHelpers", () => {
   describe("createMockComplianceStatus", () => {

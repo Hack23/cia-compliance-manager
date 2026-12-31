@@ -148,21 +148,6 @@ describe("Color Utilities", () => {
     });
   });
 
-  describe("getRiskLevelColor", () => {
-    it("should return correct colors for each risk level", () => {
-      expect(colorUtils.getRiskLevelColor("Critical")).toBe("#d32f2f");
-      expect(colorUtils.getRiskLevelColor("High")).toBe("#f57c00");
-      expect(colorUtils.getRiskLevelColor("Medium")).toBe("#fbc02d");
-      expect(colorUtils.getRiskLevelColor("Low")).toBe("#4caf50");
-      expect(colorUtils.getRiskLevelColor("Minimal")).toBe("#2196f3");
-    });
-
-    it("should return Unknown color for invalid risk levels", () => {
-      expect(colorUtils.getRiskLevelColor("InvalidRisk")).toBe("#9e9e9e");
-      expect(colorUtils.getRiskLevelColor("")).toBe("#9e9e9e");
-      expect(colorUtils.getRiskLevelColor("Unknown")).toBe("#9e9e9e");
-    });
-  });
 
   describe("getSecurityLevelHexColor", () => {
     beforeEach(() => {

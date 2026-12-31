@@ -46,12 +46,6 @@ export const {
 
 export const { getSecurityLevelColorClass } = colorUtils;
 
-export const getColorForRiskLevel =
-  colorUtils.getSecurityLevelColorClass ||
-  ((_level: string) => `text-gray-600`);
-export const getComplianceStatusColor =
-  colorUtils.getSecurityLevelColorClass ||
-  ((_status: string) => `text-gray-600`);
 export const getProgressColor = (progress: number) =>
   progress > 75
     ? "text-green-500"

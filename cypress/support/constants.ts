@@ -3,8 +3,10 @@
  * Re-exports only the constants actually used in Cypress tests
  */
 
-// Only re-export SECURITY_LEVELS as it's the only constant used in e2e tests
-export { SECURITY_LEVELS } from "../../src/constants/coreConstants";
+// Only re-export SECURITY_LEVELS as it's the only constant used in e2e tests.
+// Canonical definition lives in src/constants/securityLevels (the former
+// coreConstants module was deleted as a duplicate in the constants cleanup).
+export { SECURITY_LEVELS } from "../../src/constants/securityLevels";
 
 /**
  * Security header selectors for E2E testing
@@ -33,9 +35,5 @@ export const SECURITY_LAYER_CONFIGS = [
   {
     name: "MIME-Sniffing Protection",
     selector: SECURITY_HEADER_SELECTORS.X_CONTENT_TYPE_OPTIONS,
-  },
-  {
-    name: "Spectre Protection",
-    selector: SECURITY_HEADER_SELECTORS.COOP,
   },
 ] as const;

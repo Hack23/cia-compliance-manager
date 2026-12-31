@@ -17,7 +17,7 @@
  * @packageDocumentation
  */
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 
 /**
  * Toast notification position
@@ -145,14 +145,28 @@ export const ErrorToast: React.FC<ErrorToastProps> = ({
   testId = 'error-toast',
 }) => {
   const [isAnimatingOut, setIsAnimatingOut] = useState(false);
+  const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const handleDismiss = useCallback((): void => {
     setIsAnimatingOut(true);
-    setTimeout(() => {
+    if (dismissTimerRef.current !== undefined) {
+      clearTimeout(dismissTimerRef.current);
+    }
+    dismissTimerRef.current = setTimeout(() => {
       setIsAnimatingOut(false);
       onDismiss();
+      dismissTimerRef.current = undefined;
     }, 300);
   }, [onDismiss]);
+
+  // Cancel any pending dismiss animation timer on unmount.
+  useEffect(() => {
+    return () => {
+      if (dismissTimerRef.current !== undefined) {
+        clearTimeout(dismissTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (isVisible && autoHideDuration > 0) {

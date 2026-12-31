@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
-import {
+import { useCallback, useEffect, useRef, useState } from "react";
+import defaultCIAContentService, {
   CIAContentService,
-  createCIAContentService,
 } from "../services/ciaContentService";
 import { toErrorObject } from "../utils";
 
@@ -149,37 +148,43 @@ export interface UseCIAContentServiceReturn {
  * ```
  */
 export const useCIAContentService = (): UseCIAContentServiceReturn => {
-  const [ciaContentService, setCIAContentService] =
-    useState<CIAContentService | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<Error | null>(null);
-
-  const initService = async () => {
-    try {
-      setIsLoading(true);
-      const service = createCIAContentService();
-      await service.initialize();
-      setCIAContentService(service);
-      setError(null);
-    } catch (err) {
-      setCIAContentService(null);
-      setError(toErrorObject(err));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const refresh = () => {
-    setIsLoading(true);
-    initService();
-  };
+  const isMountedRef = useRef(true);
 
   useEffect(() => {
-    initService();
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
+  // The content service is a stateless, data-only singleton shared by all
+  // consumers (see services/ciaContentService). It is ready synchronously;
+  // refresh() re-runs initialization for callers that need to retry after
+  // an error.
+  const refresh = useCallback(() => {
+    setIsLoading(true);
+    void (async () => {
+      try {
+        await defaultCIAContentService.initialize();
+        if (isMountedRef.current) {
+          setError(null);
+        }
+      } catch (err) {
+        if (isMountedRef.current) {
+          setError(toErrorObject(err));
+        }
+      } finally {
+        if (isMountedRef.current) {
+          setIsLoading(false);
+        }
+      }
+    })();
   }, []);
 
   return {
-    ciaContentService,
+    ciaContentService: defaultCIAContentService,
     isLoading,
     error,
     refresh,

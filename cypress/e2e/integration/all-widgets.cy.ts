@@ -57,11 +57,8 @@ describe('All Widgets Integration', () => {
     it('should update all widgets when security levels change', () => {
       // Change all security levels to High
       cy.get(securityLevelWidget.availabilitySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-      cy.wait(300);
       cy.get(securityLevelWidget.integritySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-      cy.wait(300);
       cy.get(securityLevelWidget.confidentialitySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-      cy.wait(500); // Wait for all widgets to update
 
       // Verify key widgets updated their content
       cy.get(securitySummaryWidget.root)
@@ -87,11 +84,8 @@ describe('All Widgets Integration', () => {
         
         // Set all levels
         cy.get(securityLevelWidget.availabilitySelect).select(level, { force: true });
-        cy.wait(200);
         cy.get(securityLevelWidget.integritySelect).select(level, { force: true });
-        cy.wait(200);
         cy.get(securityLevelWidget.confidentialitySelect).select(level, { force: true });
-        cy.wait(500);
 
         // Verify at least the security summary reflects the change
         cy.get(securitySummaryWidget.root)
@@ -136,7 +130,6 @@ describe('All Widgets Integration', () => {
   describe('Widget Loading States', () => {
     it('should not show loading indicators after initial load', () => {
       // Wait for page to fully load
-      cy.wait(1000);
 
       // Check that loading indicators are not present
       cy.get('[data-testid*="loading"]').should('not.exist');
@@ -237,11 +230,8 @@ describe('All Widgets Integration', () => {
     it('should maintain security levels across widget interactions', () => {
       // Set initial levels
       cy.get(securityLevelWidget.availabilitySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-      cy.wait(200);
       cy.get(securityLevelWidget.integritySelect).select(SECURITY_LEVELS.MODERATE, { force: true });
-      cy.wait(200);
       cy.get(securityLevelWidget.confidentialitySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-      cy.wait(500);
 
       // Verify levels are set
       cy.get(securityLevelWidget.availabilitySelect).should('have.value', SECURITY_LEVELS.HIGH);
@@ -250,7 +240,6 @@ describe('All Widgets Integration', () => {
 
       // Interact with another widget (scroll to it)
       cy.get(costEstimationWidget.root).scrollIntoView();
-      cy.wait(300);
 
       // Verify levels are still set
       cy.get(securityLevelWidget.availabilitySelect).should('have.value', SECURITY_LEVELS.HIGH);
