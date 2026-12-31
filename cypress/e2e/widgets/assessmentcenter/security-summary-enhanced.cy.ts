@@ -123,25 +123,36 @@ describe('Security Summary Widget - Enhanced', () => {
     });
 
     it('should support Home/End key navigation if tabs present', () => {
-      cy.get('body').then($body => {
-        const tabs = $body.find('[role="tab"]');
-        
+      // Scope every query to the Security Summary widget root: the page
+      // hosts several tabbed widgets, so page-wide [role="tab"] queries
+      // (first/last) are ambiguous and were the root cause of flakiness.
+      cy.get(securitySummaryWidget.root).then($root => {
+        const tabs = $root.find('[role="tab"]');
+
         if (tabs.length > 2) {
-          // Focus first tab
-          cy.wrap(tabs.first()).focus();
-          
-          // Press End to go to last tab
+          const firstTestId = tabs.first().attr('data-testid');
+          const lastTestId = tabs.last().attr('data-testid');
+
+          // Focus the first tab of THIS widget
+          cy.get(securitySummaryWidget.root)
+            .find('[role="tab"]')
+            .first()
+            .focus();
+
+          // useTabs performs AUTOMATIC activation: End selects the last
+          // tab (aria-selected=true) and moves focus to it.
           cy.focused().type('{end}');
-          
-          // Retryable assertions instead of fixed waits (Radix tabs support Home/End)
-          cy.get('[role="tab"]').last().should('have.attr', 'aria-selected', 'true');
-          cy.log('✓ End key navigation working');
-          
-          // Press Home to go back to first tab
-          cy.focused().type('{home}');
-          cy.get('[role="tab"]').first()
+          cy.focused().should('have.attr', 'data-testid', lastTestId);
+          cy.get(securitySummaryWidget.root)
+            .find(`[data-testid="${lastTestId}"]`)
             .should('have.attr', 'aria-selected', 'true');
-          cy.log('✓ Home key navigation working');
+
+          // Home selects the first tab again and focuses it
+          cy.focused().type('{home}');
+          cy.focused().should('have.attr', 'data-testid', firstTestId);
+          cy.get(securitySummaryWidget.root)
+            .find(`[data-testid="${firstTestId}"]`)
+            .should('have.attr', 'aria-selected', 'true');
         } else {
           cy.log('Not enough tabs for Home/End key test');
         }

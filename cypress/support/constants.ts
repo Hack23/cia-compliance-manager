@@ -36,8 +36,4 @@ export const SECURITY_LAYER_CONFIGS = [
     name: "MIME-Sniffing Protection",
     selector: SECURITY_HEADER_SELECTORS.X_CONTENT_TYPE_OPTIONS,
   },
-  {
-    name: "Spectre Protection",
-    selector: SECURITY_HEADER_SELECTORS.COOP,
-  },
 ] as const;

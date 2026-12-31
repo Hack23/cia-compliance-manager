@@ -120,7 +120,10 @@ describe("Compliance Status Validation", () => {
       SECURITY_LEVELS.HIGH
     );
     // Look for compliance frameworks section. The retryable .should
-    // re-runs the extraction until the assertion below passes (or times out)
+    // re-runs the extraction until the assertion passes (or times out);
+    // Cypress commands (cy.log) must not be invoked inside the callback,
+    // so the discovered frameworks are stashed and logged afterwards.
+    let discoveredFrameworks: string[] = [];
     cy.get("body").should(($body) => {
       // Define a regex pattern to identify framework elements
       const frameworkPattern = /([A-Z0-9]+\s*[A-Z0-9]*\s*[0-9-]*)/g;
@@ -134,18 +137,12 @@ describe("Compliance Status Validation", () => {
         (f) => /^[A-Z0-9]{2,}/.test(f) && !f.includes("CIA") && f.length > 2
       );
 
-      // Fix the spread argument error by using properly typed arguments
-      const logMessage = `Found ${frameworks.length} compliance frameworks`;
-      cy.log(logMessage);
+      discoveredFrameworks = frameworks;
 
-      // Use typed array for log args
-      const typedLogArgs: [string, ...unknown[]] = [
-        `Frameworks: ${frameworks.join(", ")}`,
-      ];
-      cy.log(...typedLogArgs);
-
-      // Verify we found some frameworks
+      // Verify we found some frameworks (retries until DOM settles)
       expect(frameworks.length).to.be.greaterThan(0);
     });
+    cy.log(`Found ${discoveredFrameworks.length} compliance frameworks`);
+    cy.log(`Frameworks: ${discoveredFrameworks.join(", ")}`);
   });
 });
