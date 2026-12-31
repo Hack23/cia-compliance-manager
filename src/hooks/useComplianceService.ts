@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ComplianceServiceAdapter } from "../services/ComplianceServiceAdapter";
-import { createEmptyCIADetails } from "../utils/serviceUtils";
+import { defaultDataProvider } from "../services/dataProviders";
 
 /**
  * Hook to access compliance service functionality
@@ -27,28 +27,12 @@ export function useComplianceService() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const complianceService = useMemo(() => {
-    const emptySecurityLevelRecord = {
-      None: createEmptyCIADetails(),
-      Low: createEmptyCIADetails(),
-      Moderate: createEmptyCIADetails(),
-      High: createEmptyCIADetails(),
-      "Very High": createEmptyCIADetails(),
-    };
-
-    return new ComplianceServiceAdapter({
-      availabilityOptions: emptySecurityLevelRecord,
-      integrityOptions: emptySecurityLevelRecord,
-      confidentialityOptions: emptySecurityLevelRecord,
-      roiEstimates: {
-        NONE: { returnRate: "0%", description: "No ROI" },
-        LOW: { returnRate: "50%", description: "Low ROI" },
-        MODERATE: { returnRate: "150%", description: "Moderate ROI" },
-        HIGH: { returnRate: "300%", description: "High ROI" },
-        VERY_HIGH: { returnRate: "500%", description: "Very high ROI" },
-      },
-    });
-  }, []);
+  // The adapter reads CAPEX/OPEX/ROI data from the shared default provider,
+  // which is the single canonical cost model (see services/dataProviders).
+  const complianceService = useMemo(
+    () => new ComplianceServiceAdapter(defaultDataProvider),
+    []
+  );
 
   useEffect(() => {
     let isMounted = true;

@@ -225,7 +225,9 @@ export interface CIADetails {
   technical: string;
   businessImpact: string;
 
+  /** Capital expenditure in USD. Canonical values: BASE_IMPLEMENTATION_COSTS in constants/costConstants. */
   capex?: number;
+  /** Annual operational expenditure in USD. Canonical values: BASE_IMPLEMENTATION_COSTS in constants/costConstants. */
   opex?: number;
 
   bg?: string;

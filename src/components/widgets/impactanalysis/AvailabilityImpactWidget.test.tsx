@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { CIAComponentType } from "../../../types/cia-services";
 import { SecurityLevel } from "../../../types/cia";
-import { mockWidgetProps } from "../../../utils/testUtils";
+import { mockWidgetProps } from "../../../tests/widgetTestUtils";
 import AvailabilityImpactWidget from "./AvailabilityImpactWidget";
 
 // Mock useCIAContentService hook

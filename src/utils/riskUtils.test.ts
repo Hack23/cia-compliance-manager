@@ -54,7 +54,7 @@ describe("riskUtils", () => {
   describe("getSecurityLevelColorClass", () => {
     it("should return correct color class for security level", () => {
       expect(getSecurityLevelColorClass("None")).toBe("text-red-600 dark:text-red-400");
-      expect(getSecurityLevelColorClass("Low")).toBe("text-orange-600 dark:text-orange-400");
+      expect(getSecurityLevelColorClass("Low")).toBe("text-yellow-600 dark:text-yellow-400");
       expect(getSecurityLevelColorClass("Moderate")).toBe("text-blue-600 dark:text-blue-400");
       expect(getSecurityLevelColorClass("High")).toBe("text-green-600 dark:text-green-400");
       expect(getSecurityLevelColorClass("Very High")).toBe("text-purple-600 dark:text-purple-400");
@@ -78,8 +78,10 @@ describe("riskUtils", () => {
       expect(calculateRiskScore("None", "High", "Very High")).toBe(58);
     });
 
-    it("should handle unexpected values", () => {
-      expect(calculateRiskScore("Unknown" as SecurityLevel, "Moderate", "High")).toBe(42);
+    it("should throw for unexpected values", () => {
+      expect(() =>
+        calculateRiskScore("Unknown" as SecurityLevel, "Moderate", "High")
+      ).toThrow(RangeError);
     });
   });
 

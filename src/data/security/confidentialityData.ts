@@ -1,4 +1,5 @@
 import { SecurityLevel } from "../../types/cia";
+import { BASE_IMPLEMENTATION_COSTS } from "../../constants/costConstants";
 import { CIADetails } from "../../types/cia-services";
 import { getSecurityLevelColorPair } from "../../utils/colorUtils";
 
@@ -19,8 +20,8 @@ const confidentialityData: Record<SecurityLevel, CIADetails> = {
       "There are no access controls, no encryption measures, and no data classification processes.",
     businessImpact:
       "This exposes the organization to severe reputational damage and regulatory non-compliance, with potential legal penalties if sensitive data is compromised.",
-    capex: 0,
-    opex: 0,
+    capex: BASE_IMPLEMENTATION_COSTS.None.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.None.opex,
     bg: getSecurityLevelColorPair("None").bg,
     text: getSecurityLevelColorPair("None").text,
     recommendations: [
@@ -81,8 +82,8 @@ const confidentialityData: Record<SecurityLevel, CIADetails> = {
       "Relies on password protection, basic role-based access controls, and minimal encryption.",
     businessImpact:
       "Sensitive data is somewhat protected, but the risk of exposure remains high, potentially leading to moderate reputational harm and regulatory challenges.",
-    capex: 5,
-    opex: 3,
+    capex: BASE_IMPLEMENTATION_COSTS.Low.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Low.opex,
     bg: getSecurityLevelColorPair("Low").bg,
     text: getSecurityLevelColorPair("Low").text,
     recommendations: [
@@ -141,8 +142,8 @@ const confidentialityData: Record<SecurityLevel, CIADetails> = {
       "Utilizes strong authentication, role-based access control, and encryption both at rest and in transit.",
     businessImpact:
       "Most unauthorized access attempts are thwarted, reducing the risk of data breaches. However, sophisticated threats might still pose a risk, leading to moderate operational and reputational impacts.",
-    capex: 15,
-    opex: 10,
+    capex: BASE_IMPLEMENTATION_COSTS.Moderate.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Moderate.opex,
     bg: getSecurityLevelColorPair("Moderate").bg,
     text: getSecurityLevelColorPair("Moderate").text,
     recommendations: [
@@ -202,8 +203,8 @@ const confidentialityData: Record<SecurityLevel, CIADetails> = {
       "Employs multi-factor authentication, robust encryption, fine-grained access controls, and continuous security monitoring.",
     businessImpact:
       "Significantly reduces the risk of data breaches, thereby minimizing reputational damage and ensuring compliance with stringent regulatory standards.",
-    capex: 30,
-    opex: 20,
+    capex: BASE_IMPLEMENTATION_COSTS.High.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.High.opex,
     bg: getSecurityLevelColorPair("High").bg,
     text: getSecurityLevelColorPair("High").text,
     recommendations: [
@@ -264,8 +265,8 @@ const confidentialityData: Record<SecurityLevel, CIADetails> = {
       "Utilizes military-grade encryption, hardware security modules, zero-trust architecture, and continuous threat monitoring and response.",
     businessImpact:
       "Provides the highest level of data protection required for regulated industries, government contractors, or organizations handling extremely sensitive data.",
-    capex: 60,
-    opex: 40,
+    capex: BASE_IMPLEMENTATION_COSTS["Very High"].capex,
+    opex: BASE_IMPLEMENTATION_COSTS["Very High"].opex,
     bg: getSecurityLevelColorPair("Very High").bg,
     text: getSecurityLevelColorPair("Very High").text,
     recommendations: [

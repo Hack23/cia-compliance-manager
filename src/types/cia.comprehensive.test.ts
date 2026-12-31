@@ -96,10 +96,13 @@ describe("CIA Types - Comprehensive Coverage", () => {
       expect(getSecurityLevelValue("very high")).toBe(4);
     });
 
-    it("should return 0 for invalid inputs", () => {
-      expect(getSecurityLevelValue("invalid")).toBe(0);
-      expect(getSecurityLevelValue("")).toBe(0);
-      expect(getSecurityLevelValue("medium")).toBe(0);
+    it("should throw for invalid inputs", () => {
+      expect(() => getSecurityLevelValue("invalid")).toThrow(RangeError);
+      expect(() => getSecurityLevelValue("")).toThrow(RangeError);
+    });
+
+    it("should map the medium alias to Moderate", () => {
+      expect(getSecurityLevelValue("medium")).toBe(2);
     });
 
     it("should handle SecurityLevel type inputs", () => {
@@ -117,16 +120,16 @@ describe("CIA Types - Comprehensive Coverage", () => {
       expect(getSecurityLevelFromValue(4)).toBe("Very High");
     });
 
-    it("should return None for invalid numeric values", () => {
-      expect(getSecurityLevelFromValue(-1)).toBe("None");
-      expect(getSecurityLevelFromValue(5)).toBe("None");
-      expect(getSecurityLevelFromValue(100)).toBe("None");
-      expect(getSecurityLevelFromValue(NaN)).toBe("None");
+    it("should throw for invalid numeric values", () => {
+      expect(() => getSecurityLevelFromValue(-1)).toThrow(RangeError);
+      expect(() => getSecurityLevelFromValue(5)).toThrow(RangeError);
+      expect(() => getSecurityLevelFromValue(100)).toThrow(RangeError);
+      expect(() => getSecurityLevelFromValue(NaN)).toThrow(RangeError);
     });
 
-    it("should handle edge case numeric values", () => {
-      expect(getSecurityLevelFromValue(0.5)).toBe("None");
-      expect(getSecurityLevelFromValue(3.9)).toBe("None");
+    it("should throw for non-integer numeric values", () => {
+      expect(() => getSecurityLevelFromValue(0.5)).toThrow(RangeError);
+      expect(() => getSecurityLevelFromValue(3.9)).toThrow(RangeError);
     });
   });
 
@@ -331,8 +334,8 @@ describe("CIA Types - Comprehensive Coverage", () => {
     it("should handle boundary numeric values", () => {
       expect(getSecurityLevelFromValue(0)).toBe("None");
       expect(getSecurityLevelFromValue(4)).toBe("Very High");
-      expect(getSecurityLevelFromValue(-100)).toBe("None");
-      expect(getSecurityLevelFromValue(1000)).toBe("None");
+      expect(() => getSecurityLevelFromValue(-100)).toThrow(RangeError);
+      expect(() => getSecurityLevelFromValue(1000)).toThrow(RangeError);
     });
   });
 });

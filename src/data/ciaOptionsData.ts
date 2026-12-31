@@ -6,6 +6,7 @@ import {
 } from "./security";
 
 import { CIADetails } from "../types/cia-services";
+import { BASE_IMPLEMENTATION_COSTS } from "../constants/costConstants";
 /**
  * Availability options derived from security module.
  * Ensures system availability and uptime.
@@ -45,8 +46,8 @@ const defaultAvailabilityOptions: Record<SecurityLevel, CIADetails> = {
     technical: "No redundancy, backups, or disaster recovery.",
     businessImpact:
       "Critical disruption to business operations during outages.",
-    capex: 0,
-    opex: 0,
+    capex: BASE_IMPLEMENTATION_COSTS.None.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.None.opex,
     bg: "#f8d7da",
     text: "#721c24",
     recommendations: ["Implement basic availability measures"],
@@ -59,8 +60,8 @@ const defaultAvailabilityOptions: Record<SecurityLevel, CIADetails> = {
     description: "Basic uptime with simple recovery mechanisms.",
     technical: "Basic backup procedures with minimal redundancy.",
     businessImpact: "Significant impact to operations during outages.",
-    capex: 5,
-    opex: 2,
+    capex: BASE_IMPLEMENTATION_COSTS.Low.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Low.opex,
     bg: "#fff3cd",
     text: "#856404",
     recommendations: [
@@ -76,8 +77,8 @@ const defaultAvailabilityOptions: Record<SecurityLevel, CIADetails> = {
     description: "Standard uptime with documented recovery procedures.",
     technical: "Regular backups, some redundancy, documented recovery.",
     businessImpact: "Moderate impact to operations during outages.",
-    capex: 10,
-    opex: 5,
+    capex: BASE_IMPLEMENTATION_COSTS.Moderate.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Moderate.opex,
     bg: "#d1ecf1",
     text: "#0c5460",
     recommendations: ["Implement automated failover", "Enhance monitoring"],
@@ -91,8 +92,8 @@ const defaultAvailabilityOptions: Record<SecurityLevel, CIADetails> = {
     technical:
       "Redundant components, automated recovery, proactive monitoring.",
     businessImpact: "Minimal impact to operations during outages.",
-    capex: 15,
-    opex: 8,
+    capex: BASE_IMPLEMENTATION_COSTS.High.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.High.opex,
     bg: "#d4edda",
     text: "#155724",
     recommendations: ["Implement geo-redundancy", "Deploy load balancing"],
@@ -106,8 +107,8 @@ const defaultAvailabilityOptions: Record<SecurityLevel, CIADetails> = {
     technical:
       "Fully redundant architecture, geo-distributed, real-time replication.",
     businessImpact: "Negligible impact to operations during outages.",
-    capex: 20,
-    opex: 10,
+    capex: BASE_IMPLEMENTATION_COSTS["Very High"].capex,
+    opex: BASE_IMPLEMENTATION_COSTS["Very High"].opex,
     bg: "#cce5ff",
     text: "#004085",
     recommendations: [
@@ -129,8 +130,8 @@ const defaultIntegrityOptions: Record<SecurityLevel, CIADetails> = {
     description: "No data integrity controls.",
     technical: "No validation, authentication, or audit trails.",
     businessImpact: "Critical risk of data corruption affecting decisions.",
-    capex: 0,
-    opex: 0,
+    capex: BASE_IMPLEMENTATION_COSTS.None.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.None.opex,
     bg: "#f8d7da",
     text: "#721c24",
     recommendations: ["Implement basic data validation"],
@@ -140,8 +141,8 @@ const defaultIntegrityOptions: Record<SecurityLevel, CIADetails> = {
     description: "Basic data validation with limited audit trails.",
     technical: "Simple input validation, basic error checking.",
     businessImpact: "High risk of data errors affecting operations.",
-    capex: 5,
-    opex: 2,
+    capex: BASE_IMPLEMENTATION_COSTS.Low.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Low.opex,
     bg: "#fff3cd",
     text: "#856404",
     recommendations: ["Implement data checksums", "Create basic audit logging"],
@@ -152,8 +153,8 @@ const defaultIntegrityOptions: Record<SecurityLevel, CIADetails> = {
     technical:
       "Structured validation, integrity checks, comprehensive logging.",
     businessImpact: "Moderate risk of data issues affecting operations.",
-    capex: 10,
-    opex: 5,
+    capex: BASE_IMPLEMENTATION_COSTS.Moderate.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Moderate.opex,
     bg: "#d1ecf1",
     text: "#0c5460",
     recommendations: [
@@ -168,8 +169,8 @@ const defaultIntegrityOptions: Record<SecurityLevel, CIADetails> = {
     technical:
       "Cryptographic verification, digital signatures, tamper detection.",
     businessImpact: "Low risk of data integrity issues.",
-    capex: 15,
-    opex: 8,
+    capex: BASE_IMPLEMENTATION_COSTS.High.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.High.opex,
     bg: "#d4edda",
     text: "#155724",
     recommendations: [
@@ -183,8 +184,8 @@ const defaultIntegrityOptions: Record<SecurityLevel, CIADetails> = {
     technical:
       "Blockchain verification, advanced signatures, immutable audit logs.",
     businessImpact: "Minimal risk of data integrity issues.",
-    capex: 20,
-    opex: 10,
+    capex: BASE_IMPLEMENTATION_COSTS["Very High"].capex,
+    opex: BASE_IMPLEMENTATION_COSTS["Very High"].opex,
     bg: "#cce5ff",
     text: "#004085",
     recommendations: [
@@ -203,8 +204,8 @@ const defaultConfidentialityOptions: Record<SecurityLevel, CIADetails> = {
     description: "No access controls or confidentiality protection.",
     technical: "No encryption, access control, or data classification.",
     businessImpact: "Critical risk of data exposure or theft.",
-    capex: 0,
-    opex: 0,
+    capex: BASE_IMPLEMENTATION_COSTS.None.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.None.opex,
     bg: "#f8d7da",
     text: "#721c24",
     recommendations: [
@@ -217,8 +218,8 @@ const defaultConfidentialityOptions: Record<SecurityLevel, CIADetails> = {
     description: "Basic access controls with minimal encryption.",
     technical: "Simple authorization, basic encryption at rest.",
     businessImpact: "High risk of unauthorized data access.",
-    capex: 5,
-    opex: 2,
+    capex: BASE_IMPLEMENTATION_COSTS.Low.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Low.opex,
     bg: "#fff3cd",
     text: "#856404",
     recommendations: ["Implement role-based access", "Encrypt sensitive data"],
@@ -228,8 +229,8 @@ const defaultConfidentialityOptions: Record<SecurityLevel, CIADetails> = {
     description: "Role-based controls with standard encryption.",
     technical: "Role-based access, strong encryption, secure key management.",
     businessImpact: "Moderate risk of data exposure.",
-    capex: 10,
-    opex: 5,
+    capex: BASE_IMPLEMENTATION_COSTS.Moderate.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Moderate.opex,
     bg: "#d1ecf1",
     text: "#0c5460",
     recommendations: ["Implement MFA", "Add data loss prevention"],
@@ -239,8 +240,8 @@ const defaultConfidentialityOptions: Record<SecurityLevel, CIADetails> = {
     description: "Advanced access controls with strong encryption.",
     technical: "Least privilege, MFA, end-to-end encryption, DLP.",
     businessImpact: "Low risk of data exposure or breach.",
-    capex: 15,
-    opex: 8,
+    capex: BASE_IMPLEMENTATION_COSTS.High.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.High.opex,
     bg: "#d4edda",
     text: "#155724",
     recommendations: ["Implement zero trust architecture", "Add advanced DLP"],
@@ -252,8 +253,8 @@ const defaultConfidentialityOptions: Record<SecurityLevel, CIADetails> = {
     technical:
       "Zero trust, quantum-resistant encryption, strict data governance.",
     businessImpact: "Minimal risk of data exposure or breach.",
-    capex: 20,
-    opex: 10,
+    capex: BASE_IMPLEMENTATION_COSTS["Very High"].capex,
+    opex: BASE_IMPLEMENTATION_COSTS["Very High"].opex,
     bg: "#cce5ff",
     text: "#004085",
     recommendations: [

@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { COMPLIANCE_TEST_IDS } from "../../../constants/testIds";
 import { ComplianceServiceAdapter } from "../../../services/ComplianceServiceAdapter";
-import { mockWidgetProps } from "../../../utils/testUtils";
+import { mockWidgetProps } from "../../../tests/widgetTestUtils";
 import ComplianceStatusWidget from "./ComplianceStatusWidget";
 
 // Define the mock service adapter before vi.mock calls - hoisted to top of file

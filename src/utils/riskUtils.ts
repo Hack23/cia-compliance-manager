@@ -19,6 +19,7 @@ import {
   calculateOverallSecurityLevel,
   getSecurityLevelValue,
 } from "./securityLevelUtils";
+import { getSecurityLevelColorClass as getSecurityLevelColorClassCanonical } from "./colorUtils";
 
 // Re-export the functions from their canonical locations
 export {
@@ -172,7 +173,7 @@ export function getStatusBadgeForRiskLevel(riskLevel: string): StatusType {
     lowercaseRisk.includes("low risk") ||
     lowercaseRisk.includes("minimal")
   ) {
-    // Changed from "info" to "success" to match test expectations
+    // Low/minimal risk is a positive state, so use the success variant
     return "success";
   } else if (lowercaseRisk.includes("none")) {
     return "success";
@@ -187,28 +188,14 @@ export function getStatusBadgeForRiskLevel(riskLevel: string): StatusType {
  * @returns CSS class string for styling
  */
 export function getSecurityLevelColorClass(level: SecurityLevel): string {
-  switch (level) {
-    case "None":
-      return "text-red-600 dark:text-red-400";
-    case "Low":
-      return "text-orange-600 dark:text-orange-400";
-    case "Moderate":
-      return "text-blue-600 dark:text-blue-400";
-    case "High":
-      return "text-green-600 dark:text-green-400";
-    case "Very High":
-      // Changed from blue to purple to match test expectations
-      return "text-purple-600 dark:text-purple-400";
-    default:
-      return "text-gray-600 dark:text-gray-400";
-  }
+  return getSecurityLevelColorClassCanonical(level);
 }
 
 /**
  * Calculate the combined security score from the three security levels.
  *
  * Despite the name, a higher score means stronger controls and lower risk.
- * Unknown levels count as "None".
+ * @throws {RangeError} If any level is not a recognised security level
  *
  * @param availabilityLevel Availability security level
  * @param integrityLevel Integrity security level

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createMockDataProvider } from "../tests/testMocks/mockTypes";
 import { SecurityLevel } from "../types/cia";
-import { ComplianceService, getComplianceStatus } from "./complianceService";
+import { ComplianceService } from "./complianceService";
 
 // This file replaces previous tests that were trying to import private functions
 describe("ComplianceService Internal Functions", () => {
@@ -16,21 +16,17 @@ describe("ComplianceService Internal Functions", () => {
   });
 
   describe("getComplianceStatus", () => {
-    it("returns frameworks array when available", async () => {
-      const status = await getComplianceStatus(
+    it("returns framework categorization arrays", () => {
+      const status = _service.getComplianceStatus(
         "Moderate" as SecurityLevel,
         "Moderate" as SecurityLevel,
         "Moderate" as SecurityLevel,
       );
 
-      // Use optional chaining to handle potentially undefined properties
-      if (status.frameworks?.length) {
-        expect(status.frameworks[0]).toHaveProperty("id");
-        expect(status.frameworks[0]).toHaveProperty("name");
-      } else {
-        // If frameworks is undefined or empty, the test should still pass
-        expect(status).toBeDefined();
-      }
+      expect(status).toBeDefined();
+      expect(Array.isArray(status.compliantFrameworks)).toBe(true);
+      expect(Array.isArray(status.partiallyCompliantFrameworks)).toBe(true);
+      expect(Array.isArray(status.nonCompliantFrameworks)).toBe(true);
     });
   });
 });

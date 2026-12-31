@@ -5,7 +5,10 @@
  */
 
 import { vi } from "vitest";
-import { SecurityLevel } from "../../types/cia";
+import {
+  SecurityLevel,
+  getSecurityLevelValue as getCanonicalSecurityLevelValue,
+} from "../../types/cia";
 import { TEST_CIA_OPTIONS } from "../testUtils/testData";
 
 /**
@@ -48,14 +51,7 @@ export function toSecurityLevel(level: string): SecurityLevel {
  * @returns Number from 0-4 representing the level
  */
 export function getSecurityLevelValue(level: SecurityLevel): number {
-  const values: Record<SecurityLevel, number> = {
-    None: 0,
-    Low: 1,
-    Moderate: 2,
-    High: 3,
-    "Very High": 4,
-  };
-  return values[level] || 0;
+  return getCanonicalSecurityLevelValue(level);
 }
 
 /**

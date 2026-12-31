@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { SECURITY_SUMMARY_TEST_IDS } from "../../../constants/testIds";
-import { mockWidgetProps } from "../../../utils/testUtils";
+import { mockWidgetProps } from "../../../tests/widgetTestUtils";
 import SecuritySummaryWidget from "./SecuritySummaryWidget";
 
 // Mock the content service

@@ -21,10 +21,19 @@ const AppWrapper: React.FC<{
   return <KeyboardShortcutProvider>{children}</KeyboardShortcutProvider>;
 };
 
-// Mock the useLocalStorage hook
-vi.mock("../hooks/useLocalStorage", () => ({
-  useLocalStorage: () => [true, vi.fn()],
-}));
+// Mock the useLocalStorage hook with a stateful per-key store so both
+// "securityLevels" (object) and "darkMode" (boolean) behave realistically
+vi.mock("../hooks/useLocalStorage", async () => {
+  const React = await import("react");
+  return {
+    useLocalStorage: (key: string, initialValue: unknown) => {
+      const [value, setValue] = React.useState<unknown>(() =>
+        key === "darkMode" ? true : initialValue
+      );
+      return [value, setValue];
+    },
+  };
+});
 
 // Mock useCIAOptions to avoid dependencies
 vi.mock("../hooks/useCIAOptions", () => {

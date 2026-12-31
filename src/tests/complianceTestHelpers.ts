@@ -4,7 +4,7 @@ import {
   ComplianceGapAnalysis,
   ComplianceStatusDetails,
 } from "../types/compliance";
-import { ComplianceServiceAdapter } from "./ComplianceServiceAdapter";
+import { ComplianceServiceAdapter } from "../services/ComplianceServiceAdapter";
 
 // Add the missing COMPLIANCE_FRAMEWORKS constant
 const COMPLIANCE_FRAMEWORKS = {

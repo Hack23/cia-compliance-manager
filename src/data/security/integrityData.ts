@@ -1,4 +1,5 @@
 import { SecurityLevel } from "../../types/cia";
+import { BASE_IMPLEMENTATION_COSTS } from "../../constants/costConstants";
 import { CIADetails } from "../../types/cia-services";
 import { getSecurityLevelColorPair } from "../../utils/colorUtils";
 
@@ -19,8 +20,8 @@ const integrityData: Record<SecurityLevel, CIADetails> = {
       "There is no input validation, no checksums, no audit logging, and no data verification mechanisms.",
     businessImpact:
       "This lack of controls poses a critical risk to decision-making and financial reporting, potentially leading to significant operational disruptions.",
-    capex: 0,
-    opex: 0,
+    capex: BASE_IMPLEMENTATION_COSTS.None.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.None.opex,
     bg: getSecurityLevelColorPair("None").bg,
     text: getSecurityLevelColorPair("None").text,
     recommendations: [
@@ -70,8 +71,8 @@ const integrityData: Record<SecurityLevel, CIADetails> = {
       "Relies on simple input validation, rudimentary access controls, and manual checksum verification without automated oversight.",
     businessImpact:
       "Data inaccuracies may occur intermittently, potentially leading to errors in financial calculations and operational inefficiencies.",
-    capex: 5,
-    opex: 3,
+    capex: BASE_IMPLEMENTATION_COSTS.Low.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Low.opex,
     bg: getSecurityLevelColorPair("Low").bg,
     text: getSecurityLevelColorPair("Low").text,
     recommendations: [
@@ -122,8 +123,8 @@ const integrityData: Record<SecurityLevel, CIADetails> = {
       "Utilizes comprehensive input validation, checksums, version control, and audit logging with a blend of automated and manual checks.",
     businessImpact:
       "Most data corruption is detected and corrected, though sophisticated attacks or subtle errors may still occur.",
-    capex: 15,
-    opex: 10,
+    capex: BASE_IMPLEMENTATION_COSTS.Moderate.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Moderate.opex,
     bg: getSecurityLevelColorPair("Moderate").bg,
     text: getSecurityLevelColorPair("Moderate").text,
     recommendations: [
@@ -180,8 +181,8 @@ const integrityData: Record<SecurityLevel, CIADetails> = {
       "Incorporates digital signatures, hash verifications, and tamper-resistant audit logs to secure data integrity.",
     businessImpact:
       "Data integrity is strongly maintained, reducing risks in financial and operational decision-making, but the high investment may limit broader scalability.",
-    capex: 30,
-    opex: 20,
+    capex: BASE_IMPLEMENTATION_COSTS.High.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.High.opex,
     bg: getSecurityLevelColorPair("High").bg,
     text: getSecurityLevelColorPair("High").text,
     recommendations: [
@@ -238,8 +239,8 @@ const integrityData: Record<SecurityLevel, CIADetails> = {
       "Employs multi-party verification, blockchain-based ledgers, and zero-knowledge proofs to ensure immutable audit trails.",
     businessImpact:
       "Data integrity is virtually guaranteed, which is critical for high-stakes regulatory and financial environments, but the substantial investment and complexity may not be justifiable for all organizations.",
-    capex: 60,
-    opex: 40,
+    capex: BASE_IMPLEMENTATION_COSTS["Very High"].capex,
+    opex: BASE_IMPLEMENTATION_COSTS["Very High"].opex,
     bg: getSecurityLevelColorPair("Very High").bg,
     text: getSecurityLevelColorPair("Very High").text,
     recommendations: [

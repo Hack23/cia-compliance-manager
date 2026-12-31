@@ -1,4 +1,4 @@
-import { useState, useEffect, DependencyList } from 'react';
+import { useState, useEffect, useCallback, useRef, DependencyList } from 'react';
 
 /**
  * Service data state
@@ -96,11 +96,17 @@ export function useServiceData<T>(
     error: null,
   });
 
-  const fetchData = (): void => {
+  // Keep the latest fetch function in a ref so fetchData can stay stable
+  // (useCallback with no dependencies) while still invoking the caller's
+  // current closure. Re-fetching is driven by the caller-supplied deps.
+  const fetchFnRef = useRef(fetchFn);
+  fetchFnRef.current = fetchFn;
+
+  const fetchData = useCallback((): void => {
     setState(prev => ({ ...prev, loading: true, error: null }));
-    
+
     try {
-      const data = fetchFn();
+      const data = fetchFnRef.current();
       setState({ data, loading: false, error: null });
     } catch (error) {
       setState({
@@ -109,11 +115,13 @@ export function useServiceData<T>(
         error: error instanceof Error ? error : new Error('Unknown error occurred'),
       });
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchData();
-
+    // Deps are intentionally caller-controlled (see hook contract above):
+    // callers list the values that should trigger a re-fetch.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 
   return {

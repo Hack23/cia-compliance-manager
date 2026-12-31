@@ -1,4 +1,4 @@
-import { SecurityLevel } from "../types/cia";
+import { SecurityLevel, parseSecurityLevel } from "../types/cia";
 import { RiskLevelLiteral } from "../types/risk";
 
 /**
@@ -146,16 +146,6 @@ export const RISK_SCORE_TO_LEVEL: Record<number, string> = {
   25: RISK_LEVELS.CRITICAL,
 };
 
-/**
- * Color coding for risk levels
- */
-export const RISK_LEVEL_COLORS: Record<string, string> = {
-  [RISK_LEVELS.MINIMAL]: "#4caf50",
-  [RISK_LEVELS.LOW]: "#8bc34a",
-  [RISK_LEVELS.MEDIUM]: "#ffeb3b",
-  [RISK_LEVELS.HIGH]: "#ff9800",
-  [RISK_LEVELS.CRITICAL]: "#f44336",
-};
 
 /**
  * TailwindCSS classes for risk levels
@@ -186,15 +176,6 @@ export const RISK_LEVEL_CSS_CLASSES: Record<
   },
 };
 
-/**
- * Get color for risk level
- *
- * @param riskLevel - Risk level string
- * @returns Hex color for the risk level
- */
-export function getRiskLevelColor(riskLevel: string): string {
-  return RISK_LEVEL_COLORS[riskLevel] || RISK_LEVEL_COLORS[RISK_LEVELS.MEDIUM];
-}
 
 /**
  * Get risk level from security level
@@ -205,5 +186,11 @@ export function getRiskLevelColor(riskLevel: string): string {
 export function getRiskLevelFromSecurityLevel(
   securityLevel: SecurityLevel
 ): string {
-  return SECURITY_TO_RISK_MAP[securityLevel] || RISK_LEVELS.MEDIUM;
+  const parsed = parseSecurityLevel(securityLevel);
+  if (!parsed) {
+    throw new RangeError(
+      `Invalid security level: ${JSON.stringify(securityLevel)}. Expected one of: None, Low, Moderate, High, Very High.`
+    );
+  }
+  return SECURITY_TO_RISK_MAP[parsed];
 }

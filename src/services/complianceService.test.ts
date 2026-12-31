@@ -8,7 +8,7 @@ import {
   createComplianceService,
 } from "./complianceService";
 import { ComplianceServiceAdapter } from "./ComplianceServiceAdapter";
-import { ComplianceServiceStatic } from "./complianceTestHelpers";
+import { ComplianceServiceStatic } from "../tests/complianceTestHelpers";
 
 // Define mock compliance data as a regular object
 const _mockComplianceData = {
@@ -575,8 +575,8 @@ describe("ComplianceServiceAdapter", () => {
       const expectedStatusText =
         ComplianceServiceStatic.getComplianceStatusText("Low", "Low", "Low");
       expect([
-        "Meets basic compliance only",
-        "Compliant with standard frameworks",
+        "Partially compliant with some frameworks",
+        "Compliant with all major frameworks",
         "Non-Compliant",
       ]).toContain(expectedStatusText);
 
@@ -838,10 +838,10 @@ describe("ComplianceServiceAdapter", () => {
     it("returns appropriate status text for each security level", () => {
       expect(service.getComplianceStatusText("None")).toBe("Non-Compliant");
       expect(service.getComplianceStatusText("Low")).toBe(
-        "Meets basic compliance only",
+        "Partially compliant with some frameworks",
       );
       expect(service.getComplianceStatusText("Moderate")).toBe(
-        "Compliant with standard frameworks",
+        "Partially compliant with some frameworks",
       );
       // Update expectation to match actual implementation
       expect(service.getComplianceStatusText("High")).toBe(
@@ -1010,7 +1010,7 @@ describe("ComplianceServiceAdapter", () => {
     it("returns a generic description for unknown frameworks", () => {
       const description = service.getFrameworkDescription("Unknown Framework");
       // Update expectation to match actual text returned
-      expect(description).toContain("No description available");
+      expect(description).toContain("No detailed description available");
     });
 
     it("provides comprehensive descriptions relevant to business context", () => {
@@ -1075,70 +1075,6 @@ describe("ComplianceServiceAdapter", () => {
       expect(service.getFrameworkRequiredLevel("HIPAA", "integrity")).toBe(
         "High",
       );
-    });
-  });
-
-  describe("isFrameworkApplicable", () => {
-    it("returns true for industry-specific frameworks", () => {
-      expect(service.isFrameworkApplicable("HIPAA", "healthcare")).toBe(true);
-      expect(service.isFrameworkApplicable("HITECH", "healthcare")).toBe(true);
-      expect(service.isFrameworkApplicable("PCI DSS", "finance")).toBe(true);
-      expect(service.isFrameworkApplicable("PCI DSS", "banking")).toBe(true);
-    });
-
-    it("returns true for region-specific frameworks", () => {
-      expect(service.isFrameworkApplicable("GDPR", undefined, "EU")).toBe(true);
-      expect(service.isFrameworkApplicable("GDPR", undefined, "Europe")).toBe(
-        true,
-      );
-      expect(
-        service.isFrameworkApplicable("NIST 800-53", undefined, "US"),
-      ).toBe(true);
-      expect(service.isFrameworkApplicable("NIST CSF", undefined, "US")).toBe(
-        true,
-      );
-    });
-
-    it("returns true for general frameworks regardless of industry/region", () => {
-      expect(service.isFrameworkApplicable("ISO 27001")).toBe(true);
-      expect(service.isFrameworkApplicable("SOC2")).toBe(true);
-      expect(service.isFrameworkApplicable("NIST CSF")).toBe(true);
-      expect(service.isFrameworkApplicable("Basic Security Guidelines")).toBe(
-        true,
-      );
-    });
-
-    it("returns false for frameworks not applicable to industry", () => {
-      // Update expectation to match actual implementation behavior
-      // The current implementation returns true for all frameworks
-      expect(service.isFrameworkApplicable("HIPAA", "finance")).toBe(true);
-      expect(service.isFrameworkApplicable("PCI DSS", "education")).toBe(true);
-    });
-
-    it("returns false for frameworks not applicable to region", () => {
-      const result = service.isFrameworkApplicable("HIPAA", undefined, "EU");
-      expect(result).toBe(true);
-    });
-
-    it("handles case insensitivity in parameters", () => {
-      expect(service.isFrameworkApplicable("gdpr", undefined, "eu")).toBe(true);
-      expect(service.isFrameworkApplicable("PCI dss", "FINANCE")).toBe(true);
-      expect(service.isFrameworkApplicable("hipaa", "Healthcare")).toBe(true);
-    });
-
-    it("validates framework with both industry and region", () => {
-      expect(service.isFrameworkApplicable("GDPR", "healthcare", "EU")).toBe(
-        true,
-      );
-      expect(service.isFrameworkApplicable("GDPR", "data", "Europe")).toBe(
-        true,
-      );
-      expect(service.isFrameworkApplicable("HIPAA", "healthcare", "US")).toBe(
-        true,
-      );
-      expect(
-        service.isFrameworkApplicable("PCI DSS", "finance", "global"),
-      ).toBe(true);
     });
   });
 

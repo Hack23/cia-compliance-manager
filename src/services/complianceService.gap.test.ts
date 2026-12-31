@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createMockDataProvider } from "../tests/testMocks/mockTypes";
 import { SecurityLevel } from "../types/cia";
-import { ComplianceService, getComplianceStatus } from "./complianceService";
+import { ComplianceService } from "./complianceService";
 
 describe("ComplianceService Gap Analysis", () => {
   // Test through public API
@@ -70,22 +70,18 @@ describe("ComplianceService Gap Analysis", () => {
   });
 
   describe("getComplianceStatus helper function", () => {
-    it("returns compliance status with nullable frameworks property", async () => {
-      const status = await getComplianceStatus(
+    it("returns compliance status with framework categorizations", () => {
+      const service = new ComplianceService(createMockDataProvider());
+      const status = service.getComplianceStatus(
         "Moderate" as SecurityLevel,
         "Moderate" as SecurityLevel,
         "Moderate" as SecurityLevel
       );
 
       expect(status).toBeDefined();
-      expect(status).toHaveProperty("status");
-
-      // Use optional chaining for potentially undefined properties
-      if (status.frameworks?.length) {
-        expect(status.frameworks[0]).toHaveProperty("id");
-        expect(status.frameworks[0]).toHaveProperty("name");
-        expect(status.frameworks[0]).toHaveProperty("status");
-      }
+      expect(Array.isArray(status.compliantFrameworks)).toBe(true);
+      expect(Array.isArray(status.partiallyCompliantFrameworks)).toBe(true);
+      expect(Array.isArray(status.nonCompliantFrameworks)).toBe(true);
     });
   });
 
@@ -95,10 +91,10 @@ describe("ComplianceService Gap Analysis", () => {
     it("returns appropriate status text for different security levels", () => {
       expect(service.getComplianceStatusText("None")).toBe("Non-Compliant");
       expect(service.getComplianceStatusText("Low")).toBe(
-        "Meets basic compliance only"
+        "Partially compliant with some frameworks"
       );
       expect(service.getComplianceStatusText("Moderate")).toBe(
-        "Compliant with standard frameworks"
+        "Partially compliant with some frameworks"
       );
       // Updated expectation to match actual implementation
       expect(service.getComplianceStatusText("High")).toBe(
@@ -137,10 +133,10 @@ describe("ComplianceService Gap Analysis", () => {
       );
     });
 
-    it("returns a default level for unknown frameworks", () => {
-      expect(
+    it("throws for unknown frameworks", () => {
+      expect(() =>
         service.getFrameworkRequiredLevel("Unknown", "confidentiality")
-      ).toBe("Moderate");
+      ).toThrow(RangeError);
     });
   });
 });

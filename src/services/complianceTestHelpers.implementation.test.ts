@@ -9,7 +9,7 @@ import {
   getComplianceStatusForTest,
   getComplianceStatusTextForTest,
   getMockComplianceGapAnalysis,
-} from "./complianceTestHelpers";
+} from "../tests/complianceTestHelpers";
 
 describe("ComplianceTestHelpers Implementation", () => {
   // Test createMockComplianceStatus implementation
@@ -153,7 +153,7 @@ describe("ComplianceTestHelpers Implementation", () => {
           "Low" as SecurityLevel,
           "Low" as SecurityLevel,
         ),
-      ).toMatch(/basic/i);
+      ).toMatch(/partial/i);
 
       expect(
         getComplianceStatusTextForTest(
@@ -161,7 +161,7 @@ describe("ComplianceTestHelpers Implementation", () => {
           "Moderate" as SecurityLevel,
           "Moderate" as SecurityLevel,
         ),
-      ).toMatch(/standard/i);
+      ).toMatch(/partial/i);
 
       // Update to use the correct method name and accept either the regex pattern or "Fully Compliant"
       expect(

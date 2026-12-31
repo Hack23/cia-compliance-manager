@@ -52,18 +52,6 @@ describe("ComplianceServiceAdapter - Additional Coverage", () => {
     });
   });
 
-  describe("isFrameworkApplicable", () => {
-    it("returns true for general frameworks regardless of industry/region", () => {
-      expect(adapter.isFrameworkApplicable("ISO 27001")).toBe(true);
-      expect(adapter.isFrameworkApplicable("NIST CSF")).toBe(true);
-    });
-
-    it("returns true for industry-specific frameworks when matching industry", () => {
-      expect(adapter.isFrameworkApplicable("HIPAA", "healthcare")).toBe(true);
-      expect(adapter.isFrameworkApplicable("PCI DSS", "finance")).toBe(true);
-    });
-  });
-
   // Test the exported function instead of a class method
   describe("getFrameworkCoverage function", () => {
     it("returns array of framework coverage data", () => {

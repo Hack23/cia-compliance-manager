@@ -21,9 +21,13 @@ describe("levelValuesUtils", () => {
       expect(getSecurityLevelValue("none")).toBe(0);
       expect(getSecurityLevelValue("MODERATE")).toBe(2);
       
-      // Test handling of unknown values
-      expect(getSecurityLevelValue("unknown" as SecurityLevel)).toBe(0);
-      expect(getSecurityLevelValue("" as SecurityLevel)).toBe(0);
+      // Unknown values throw (strict canonical parser)
+      expect(() =>
+        getSecurityLevelValue("unknown" as SecurityLevel)
+      ).toThrow(RangeError);
+      expect(() =>
+        getSecurityLevelValue("" as SecurityLevel)
+      ).toThrow(RangeError);
     });
 
     it("handles string variations", () => {
@@ -46,9 +50,9 @@ describe("levelValuesUtils", () => {
       expect(getSecurityLevelFromValue(3)).toBe("High");
       expect(getSecurityLevelFromValue(4)).toBe("Very High");
       
-      // Check handling of out-of-range values
-      expect(getSecurityLevelFromValue(-1)).toBe("None");
-      expect(getSecurityLevelFromValue(5)).toBe("None");
+      // Out-of-range values throw
+      expect(() => getSecurityLevelFromValue(-1)).toThrow(RangeError);
+      expect(() => getSecurityLevelFromValue(5)).toThrow(RangeError);
     });
 
     it("handles boundary values", () => {
@@ -56,9 +60,9 @@ describe("levelValuesUtils", () => {
       expect(getSecurityLevelFromValue(4)).toBe("Very High");
     });
 
-    it("handles invalid numeric values", () => {
-      expect(getSecurityLevelFromValue(10)).toBe("None");
-      expect(getSecurityLevelFromValue(-5)).toBe("None");
+    it("throws for invalid numeric values", () => {
+      expect(() => getSecurityLevelFromValue(10)).toThrow(RangeError);
+      expect(() => getSecurityLevelFromValue(-5)).toThrow(RangeError);
     });
   });
 

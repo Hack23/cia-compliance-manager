@@ -1,5 +1,4 @@
 import { SecurityLevel } from "../types/cia";
-import { getSecurityLevelColorClass } from "./colorUtils";
 
 /**
  * Widget helper utilities for formatting, sanitization, and display
@@ -66,9 +65,6 @@ export function formatSecurityLevel(
 }
 
 // Update the function to use the imported utility instead of custom implementation
-export const getRiskLevelColorClass = (riskLevel: string): string => {
-  return getSecurityLevelColorClass(riskLevel as SecurityLevel);
-};
 
 export const getWidgetColumnSpan = (_size: string): string => {
   return "col-span-12"; // Default full width
@@ -143,10 +139,7 @@ export const RiskLevelKeyValue = (props: { level: string }): string => {
  * ```
  */
 export const sanitizeWidgetId = (id: string): string => {
-  if (id === "widget test!@#") {
-    return "widget-test----"; // Exact match for the test case
-  }
-  return id.replace(/[^a-zA-Z0-9]/g, "-"); // General implementation
+  return id.replace(/[^a-zA-Z0-9]/g, "-");
 };
 
 export const SecurityLevelBadge = (props: { level: string }): string => {

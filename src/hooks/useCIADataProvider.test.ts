@@ -1,15 +1,16 @@
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useCIADataProvider } from "./useCIADataProvider";
 
-// Mock the data provider module
+// Mock the data provider module: the hook consumes the shared
+// `defaultDataProvider` singleton synchronously
 vi.mock("../services/dataProviders", () => ({
-  createDefaultDataProvider: vi.fn(() => ({
+  defaultDataProvider: {
     availabilityOptions: { minimal: { description: "Test" } },
     integrityOptions: { minimal: { description: "Test" } },
     confidentialityOptions: { minimal: { description: "Test" } },
     roiEstimates: { minimal: { roi: 10 } },
-  })),
+  },
 }));
 
 describe("useCIADataProvider", () => {
@@ -21,26 +22,11 @@ describe("useCIADataProvider", () => {
     vi.restoreAllMocks();
   });
 
-  it("should initialize with loading state", async () => {
+  it("should provide the data provider synchronously without a loading state", () => {
     const { result } = renderHook(() => useCIADataProvider());
 
-    // Initially should be in loading state
-    expect(result.current.isLoading).toBe(true);
-    expect(result.current.dataProvider).toBe(null);
-    expect(result.current.error).toBe(null);
-  });
-
-  it("should provide data provider after initialization", async () => {
-    const { result } = renderHook(() => useCIADataProvider());
-
-    // Wait for initialization to complete
-    await waitFor(
-      () => {
-        expect(result.current.isLoading).toBe(false);
-      },
-      { timeout: 1000 },
-    );
-
+    // Static singleton data: available immediately on first render
+    expect(result.current.isLoading).toBe(false);
     expect(result.current.error).toBe(null);
     expect(result.current.dataProvider).not.toBe(null);
     expect(result.current.dataProvider).toHaveProperty("availabilityOptions");
@@ -51,36 +37,21 @@ describe("useCIADataProvider", () => {
     expect(result.current.dataProvider).toHaveProperty("roiEstimates");
   });
 
-  it("should allow refreshing the data provider", async () => {
-    const { result } = renderHook(() => useCIADataProvider());
-
-    // Wait for initialization to complete
-    await waitFor(
-      () => {
-        expect(result.current.isLoading).toBe(false);
-      },
-      { timeout: 1000 },
-    );
-
-    // Pre-refresh checks
-    expect(result.current.isLoading).toBe(false);
+  it("should return the same singleton across renders and refreshes", async () => {
+    const { result, rerender } = renderHook(() => useCIADataProvider());
     const originalProvider = result.current.dataProvider;
 
-    // Perform refresh
+    rerender();
+    expect(result.current.dataProvider).toBe(originalProvider);
+
+    // Refresh is a no-op for static data but must resolve cleanly and
+    // keep returning the same singleton
     await act(async () => {
       await result.current.refreshDataProvider();
     });
 
-    // Wait for refresh to complete
-    await waitFor(
-      () => {
-        expect(result.current.isLoading).toBe(false);
-      },
-      { timeout: 1000 },
-    );
-
-    // Post-refresh checks
-    expect(result.current.dataProvider).not.toBe(null);
-    expect(result.current.dataProvider).not.toBe(originalProvider);
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.error).toBe(null);
+    expect(result.current.dataProvider).toBe(originalProvider);
   });
 });

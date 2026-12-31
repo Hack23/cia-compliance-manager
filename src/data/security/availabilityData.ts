@@ -1,4 +1,5 @@
 import { SecurityLevel } from "../../types/cia";
+import { BASE_IMPLEMENTATION_COSTS } from "../../constants/costConstants";
 import { CIADetails } from "../../types/cia-services";
 import { getSecurityLevelColorPair } from "../../utils/colorUtils";
 
@@ -19,8 +20,8 @@ const availabilityData: Record<SecurityLevel, CIADetails> = {
       "No redundancy, backup systems, monitoring, or disaster recovery procedures are implemented.",
     businessImpact:
       "Severe disruptions occur during outages, potentially resulting in revenue losses estimated at 5-10% annually under prolonged conditions.",
-    capex: 0,
-    opex: 0,
+    capex: BASE_IMPLEMENTATION_COSTS.None.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.None.opex,
     bg: getSecurityLevelColorPair("None").bg,
     text: getSecurityLevelColorPair("None").text,
     recommendations: [
@@ -80,8 +81,8 @@ const availabilityData: Record<SecurityLevel, CIADetails> = {
       "Reliance on manual backup processes and limited monitoring, with basic recovery documentation.",
     businessImpact:
       "Moderate disruptions can lead to revenue losses estimated at 3-5% annually, heavily dependent on recovery speed.",
-    capex: 5,
-    opex: 3,
+    capex: BASE_IMPLEMENTATION_COSTS.Low.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Low.opex,
     bg: getSecurityLevelColorPair("Low").bg,
     text: getSecurityLevelColorPair("Low").text,
     recommendations: [
@@ -137,8 +138,8 @@ const availabilityData: Record<SecurityLevel, CIADetails> = {
       "Scheduled backups, automated monitoring with alerts, documented recovery procedures, and partial redundancy for key components.",
     businessImpact:
       "Occasional disruptions are generally contained, with revenue losses estimated at 1-3% annually.",
-    capex: 15,
-    opex: 10,
+    capex: BASE_IMPLEMENTATION_COSTS.Moderate.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Moderate.opex,
     bg: getSecurityLevelColorPair("Moderate").bg,
     text: getSecurityLevelColorPair("Moderate").text,
     recommendations: [
@@ -195,8 +196,8 @@ const availabilityData: Record<SecurityLevel, CIADetails> = {
       "N+1 redundancy, multi-region standby systems, automated failover, comprehensive monitoring, and regular disaster recovery testing.",
     businessImpact:
       "Business continuity is well-maintained with negligible revenue impact (generally under 1%).",
-    capex: 30,
-    opex: 20,
+    capex: BASE_IMPLEMENTATION_COSTS.High.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.High.opex,
     bg: getSecurityLevelColorPair("High").bg,
     text: getSecurityLevelColorPair("High").text,
     recommendations: [
@@ -258,8 +259,8 @@ const availabilityData: Record<SecurityLevel, CIADetails> = {
       "N+2 redundancy, active-active multi-region architecture, real-time replication, and automated remediation ensure near-zero downtime.",
     businessImpact:
       "Operational continuity is nearly uninterrupted under normal conditions, with revenue impact considered negligible—though extreme events remain a risk.",
-    capex: 60,
-    opex: 40,
+    capex: BASE_IMPLEMENTATION_COSTS["Very High"].capex,
+    opex: BASE_IMPLEMENTATION_COSTS["Very High"].opex,
     bg: getSecurityLevelColorPair("Very High").bg,
     text: getSecurityLevelColorPair("Very High").text,
     recommendations: [

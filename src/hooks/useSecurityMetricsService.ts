@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   createSecurityMetricsService,
   SecurityMetricsService,
@@ -17,27 +17,43 @@ export const useSecurityMetricsService = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const { dataProvider } = useCIADataProvider();
+  const isMountedRef = useRef(true);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
 
   const initService = useCallback(async () => {
     try {
-      setIsLoading(true);
-      setError(null);
+      if (isMountedRef.current) {
+        setIsLoading(true);
+        setError(null);
+      }
 
       const service = dataProvider
         ? createSecurityMetricsService(dataProvider)
         : createSecurityMetricsService();
 
-      setSecurityMetricsService(service);
+      if (isMountedRef.current) {
+        setSecurityMetricsService(service);
+      }
     } catch (err) {
       console.error("Error initializing security metrics service:", err);
-      setError(
-        err instanceof Error
-          ? err
-          : new Error("Failed to initialize security metrics service")
-      );
-      setSecurityMetricsService(null);
+      if (isMountedRef.current) {
+        setError(
+          err instanceof Error
+            ? err
+            : new Error("Failed to initialize security metrics service")
+        );
+        setSecurityMetricsService(null);
+      }
     } finally {
-      setIsLoading(false);
+      if (isMountedRef.current) {
+        setIsLoading(false);
+      }
     }
   }, [dataProvider]);
 

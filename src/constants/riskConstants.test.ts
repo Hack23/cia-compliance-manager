@@ -11,9 +11,7 @@ import {
   REGULATORY_IMPACT,
   RISK_MATRIX,
   RISK_SCORE_TO_LEVEL,
-  RISK_LEVEL_COLORS,
   RISK_LEVEL_CSS_CLASSES,
-  getRiskLevelColor,
   getRiskLevelFromSecurityLevel,
 } from "./riskConstants";
 import { SecurityLevel } from "../types/cia";
@@ -209,22 +207,6 @@ describe("riskConstants", () => {
     });
   });
 
-  describe("RISK_LEVEL_COLORS", () => {
-    it("contains colors for all risk levels", () => {
-      expect(RISK_LEVEL_COLORS[RISK_LEVELS.MINIMAL]).toBeDefined();
-      expect(RISK_LEVEL_COLORS[RISK_LEVELS.LOW]).toBeDefined();
-      expect(RISK_LEVEL_COLORS[RISK_LEVELS.MEDIUM]).toBeDefined();
-      expect(RISK_LEVEL_COLORS[RISK_LEVELS.HIGH]).toBeDefined();
-      expect(RISK_LEVEL_COLORS[RISK_LEVELS.CRITICAL]).toBeDefined();
-    });
-
-    it("has valid hex color codes", () => {
-      Object.values(RISK_LEVEL_COLORS).forEach((color) => {
-        expect(color).toMatch(/^#[0-9a-f]{6}$/i);
-      });
-    });
-  });
-
   describe("RISK_LEVEL_CSS_CLASSES", () => {
     it("contains CSS classes for all risk levels", () => {
       expect(RISK_LEVEL_CSS_CLASSES[RISK_LEVELS.MINIMAL]).toBeDefined();
@@ -244,35 +226,6 @@ describe("riskConstants", () => {
     });
   });
 
-  describe("getRiskLevelColor", () => {
-    it("returns correct color for valid risk levels", () => {
-      expect(getRiskLevelColor(RISK_LEVELS.MINIMAL)).toBe(
-        RISK_LEVEL_COLORS[RISK_LEVELS.MINIMAL]
-      );
-      expect(getRiskLevelColor(RISK_LEVELS.LOW)).toBe(
-        RISK_LEVEL_COLORS[RISK_LEVELS.LOW]
-      );
-      expect(getRiskLevelColor(RISK_LEVELS.CRITICAL)).toBe(
-        RISK_LEVEL_COLORS[RISK_LEVELS.CRITICAL]
-      );
-    });
-
-    it("returns default color for invalid risk levels", () => {
-      const defaultColor = RISK_LEVEL_COLORS[RISK_LEVELS.MEDIUM];
-      expect(getRiskLevelColor("Invalid Risk Level")).toBe(defaultColor);
-      expect(getRiskLevelColor("")).toBe(defaultColor);
-    });
-
-    it("returns correct color for all valid risk levels", () => {
-      expect(getRiskLevelColor(RISK_LEVELS.MEDIUM)).toBe(
-        RISK_LEVEL_COLORS[RISK_LEVELS.MEDIUM]
-      );
-      expect(getRiskLevelColor(RISK_LEVELS.HIGH)).toBe(
-        RISK_LEVEL_COLORS[RISK_LEVELS.HIGH]
-      );
-    });
-  });
-
   describe("getRiskLevelFromSecurityLevel", () => {
     it("returns correct risk level for valid security levels", () => {
       expect(getRiskLevelFromSecurityLevel("None")).toBe(RISK_LEVELS.CRITICAL);
@@ -282,11 +235,10 @@ describe("riskConstants", () => {
       expect(getRiskLevelFromSecurityLevel("Very High")).toBe(RISK_LEVELS.MINIMAL);
     });
 
-    it("returns default risk level for invalid security levels", () => {
-      const defaultRisk = RISK_LEVELS.MEDIUM;
-      expect(getRiskLevelFromSecurityLevel("Invalid" as SecurityLevel)).toBe(
-        defaultRisk
-      );
+    it("throws for invalid security levels", () => {
+      expect(() =>
+        getRiskLevelFromSecurityLevel("Invalid" as SecurityLevel)
+      ).toThrow(RangeError);
     });
 
     it("demonstrates inverse relationship", () => {

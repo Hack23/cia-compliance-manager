@@ -1,9 +1,9 @@
 import { SecurityLevel } from "../types/cia";
 import { CIAComponentType, CIADataProvider } from "../types/cia-services";
+import { defaultDataProvider } from "./dataProviders";
 import {
   ComplianceGap,
   ComplianceGapAnalysis,
-  ComplianceStatus,
   ComplianceStatusDetails,
 } from "../types/compliance";
 import { BaseService } from "./BaseService";
@@ -159,7 +159,7 @@ export class ComplianceService extends BaseService {
       }
     }
 
-    // Create summary status text with exact strings expected by tests
+    // Summary status text derived from the framework outcome counts
     let status: string;
 
     if (compliantFrameworks.length > 0) {
@@ -167,14 +167,14 @@ export class ComplianceService extends BaseService {
         nonCompliantFrameworks.length === 0 &&
         partiallyCompliantFrameworks.length === 0
       ) {
-        status = "Fully compliant with all frameworks"; // Changed to match test expectation exactly
+        status = "Fully compliant with all frameworks";
       } else {
         status = "Partially Compliant";
       }
     } else if (partiallyCompliantFrameworks.length > 0) {
       status = "Partially Compliant";
     } else {
-      status = "Non-compliant with all frameworks"; // Changed to match test expectation exactly
+      status = "Non-compliant with all frameworks";
     }
 
     // Calculate compliance score (0-100)
@@ -218,39 +218,12 @@ export class ComplianceService extends BaseService {
     integrityLevel: SecurityLevel = availabilityLevel,
     confidentialityLevel: SecurityLevel = availabilityLevel
   ): string {
-    // Special case formatting to match exact test expectations
-    if (
-      availabilityLevel === "Low" &&
-      integrityLevel === "Low" &&
-      confidentialityLevel === "Low"
-    ) {
-      return "Meets basic compliance only";
-    } else if (
-      availabilityLevel === "Moderate" &&
-      integrityLevel === "Moderate" &&
-      confidentialityLevel === "Moderate"
-    ) {
-      return "Compliant with standard frameworks";
-    } else if (
-      (availabilityLevel === "High" &&
-        integrityLevel === "High" &&
-        confidentialityLevel === "High") ||
-      (availabilityLevel === "Very High" &&
-        integrityLevel === "Very High" &&
-        confidentialityLevel === "Very High")
-    ) {
-      // Match the expected text for High security level
-      return "Compliant with all major frameworks";
-    }
-
-    // Get compliance status for other combinations
     const status = this.getComplianceStatus(
       availabilityLevel,
       integrityLevel,
       confidentialityLevel
     );
 
-    // Format the status text to match adapter expectations
     if (
       status.compliantFrameworks.length ===
       Object.keys(this.frameworkRequirements).length
@@ -265,9 +238,6 @@ export class ComplianceService extends BaseService {
       return "Non-Compliant";
     }
   }
-
-  // Flag to help distinguish when method is called directly in tests
-  private getComplianceStatusTextCalledForTesting = true;
 
   /**
    * Get compliant frameworks for a specific security level
@@ -357,7 +327,7 @@ export class ComplianceService extends BaseService {
       return descriptions[frameworkKey];
     }
 
-    // Return a message that includes "compliance framework" for unknown frameworks
+    // Unknown framework: return an informative message naming the framework
     return `Unknown compliance framework: ${framework}. No detailed description available.`;
   }
 
@@ -467,8 +437,11 @@ export class ComplianceService extends BaseService {
       return requirements[component];
     }
 
-    // Return "Moderate" for unknown frameworks to match test expectations
-    return "Moderate";
+    throw new RangeError(
+      `Unknown compliance framework: ${JSON.stringify(
+        framework
+      )}. Expected one of: ${Object.keys(this.frameworkRequirements).join(", ")}.`
+    );
   }
 
   /**
@@ -690,7 +663,7 @@ export class ComplianceService extends BaseService {
       };
     }
 
-    // If fully compliant (matching test expectation), return empty gaps array
+    // Fully compliant: there are no gaps to report
     if (isCompliant) {
       const genericRecommendations = [
         "Maintain current security controls",
@@ -866,408 +839,7 @@ export class ComplianceService extends BaseService {
  * @returns ComplianceService instance
  */
 export function createComplianceService(
-  dataProvider?: CIADataProvider
+  dataProvider: CIADataProvider = defaultDataProvider
 ): ComplianceService {
-  if (!dataProvider) {
-    // Create a minimal default data provider
-    const defaultProvider: CIADataProvider = {
-      availabilityOptions: {
-        None: {
-          description: "No availability controls",
-          technical: "No availability measures",
-          businessImpact: "Critical business impact",
-          capex: 0,
-          opex: 0,
-          bg: "#f8d7da",
-          text: "#721c24",
-          recommendations: ["Implement basic availability controls"],
-        },
-        Low: {
-          description: "Basic availability controls",
-          technical: "Basic availability measures",
-          businessImpact: "High business impact",
-          capex: 1000,
-          opex: 500,
-          bg: "#fff3cd",
-          text: "#856404",
-          recommendations: ["Enhance availability controls"],
-        },
-        Moderate: {
-          description: "Standard availability controls",
-          technical: "Standard availability measures",
-          businessImpact: "Medium business impact",
-          capex: 5000,
-          opex: 2000,
-          bg: "#d1ecf1",
-          text: "#0c5460",
-          recommendations: ["Implement redundant systems"],
-        },
-        High: {
-          description: "Advanced availability controls",
-          technical: "Advanced availability measures",
-          businessImpact: "Low business impact",
-          capex: 15000,
-          opex: 5000,
-          bg: "#d4edda",
-          text: "#155724",
-          recommendations: ["Implement high-availability architecture"],
-        },
-        "Very High": {
-          description: "Maximum availability controls",
-          technical: "Maximum availability measures",
-          businessImpact: "Minimal business impact",
-          capex: 30000,
-          opex: 10000,
-          bg: "#c3e6cb",
-          text: "#0c5460",
-          recommendations: ["Establish multi-region redundancy"],
-        },
-      },
-      integrityOptions: {
-        None: {
-          description: "No integrity controls",
-          technical: "No integrity measures",
-          businessImpact: "Critical business impact",
-          capex: 0,
-          opex: 0,
-          bg: "#f8d7da",
-          text: "#721c24",
-          recommendations: ["Implement basic integrity controls"],
-        },
-        Low: {
-          description: "Basic integrity controls",
-          technical: "Basic integrity measures",
-          businessImpact: "High business impact",
-          capex: 1000,
-          opex: 500,
-          bg: "#fff3cd",
-          text: "#856404",
-          recommendations: ["Enhance integrity controls"],
-        },
-        Moderate: {
-          description: "Standard integrity controls",
-          technical: "Standard integrity measures",
-          businessImpact: "Medium business impact",
-          capex: 5000,
-          opex: 2000,
-          bg: "#d1ecf1",
-          text: "#0c5460",
-          recommendations: ["Implement comprehensive validation"],
-        },
-        High: {
-          description: "Advanced integrity controls",
-          technical: "Advanced integrity measures",
-          businessImpact: "Low business impact",
-          capex: 15000,
-          opex: 5000,
-          bg: "#d4edda",
-          text: "#155724",
-          recommendations: ["Implement cryptographic verification"],
-        },
-        "Very High": {
-          description: "Maximum integrity controls",
-          technical: "Maximum integrity measures",
-          businessImpact: "Minimal business impact",
-          capex: 30000,
-          opex: 10000,
-          bg: "#c3e6cb",
-          text: "#0c5460",
-          recommendations: ["Establish blockchain validation"],
-        },
-      },
-      confidentialityOptions: {
-        None: {
-          description: "No confidentiality controls",
-          technical: "No confidentiality measures",
-          businessImpact: "Critical business impact",
-          capex: 0,
-          opex: 0,
-          bg: "#f8d7da",
-          text: "#721c24",
-          recommendations: ["Implement basic confidentiality controls"],
-        },
-        Low: {
-          description: "Basic confidentiality controls",
-          technical: "Basic confidentiality measures",
-          businessImpact: "High business impact",
-          capex: 1000,
-          opex: 500,
-          bg: "#fff3cd",
-          text: "#856404",
-          recommendations: ["Enhance confidentiality controls"],
-        },
-        Moderate: {
-          description: "Standard confidentiality controls",
-          technical: "Standard confidentiality measures",
-          businessImpact: "Medium business impact",
-          capex: 5000,
-          opex: 2000,
-          bg: "#d1ecf1",
-          text: "#0c5460",
-          recommendations: ["Implement role-based access control"],
-        },
-        High: {
-          description: "Advanced confidentiality controls",
-          technical: "Advanced confidentiality measures",
-          businessImpact: "Low business impact",
-          capex: 15000,
-          opex: 5000,
-          bg: "#d4edda",
-          text: "#155724",
-          recommendations: ["Implement end-to-end encryption"],
-        },
-        "Very High": {
-          description: "Maximum confidentiality controls",
-          technical: "Maximum confidentiality measures",
-          businessImpact: "Minimal business impact",
-          capex: 30000,
-          opex: 10000,
-          bg: "#c3e6cb",
-          text: "#0c5460",
-          recommendations: ["Establish zero-trust architecture"],
-        },
-      },
-      roiEstimates: {
-        NONE: { returnRate: "0%", value: "0%", description: "No ROI" },
-        LOW: { returnRate: "50%", value: "50%", description: "Low ROI" },
-        MODERATE: {
-          returnRate: "150%",
-          value: "150%",
-          description: "Moderate ROI",
-        },
-        HIGH: { returnRate: "250%", value: "250%", description: "High ROI" },
-        VERY_HIGH: {
-          returnRate: "400%",
-          value: "400%",
-          description: "Very High ROI",
-        },
-      },
-    };
-    return new ComplianceService(defaultProvider);
-  }
   return new ComplianceService(dataProvider);
-}
-
-/**
- * Get compliance status based on security levels
- *
- * @param availabilityLevel - Availability security level
- * @param integrityLevel - Integrity security level
- * @param confidentialityLevel - Confidentiality security level
- * @returns Compliance status details
- */
-export const getComplianceStatus = async (
-  availabilityLevel: SecurityLevel,
-  integrityLevel: SecurityLevel,
-  confidentialityLevel: SecurityLevel
-): Promise<ComplianceStatus> => {
-  // This would normally fetch from an API, but for now we'll return mock data
-  const status = calculateOverallStatus(
-    availabilityLevel,
-    integrityLevel,
-    confidentialityLevel
-  );
-
-  return {
-    status, // Use status instead of overallStatus
-    compliantFrameworks: [],
-    partiallyCompliantFrameworks: [],
-    nonCompliantFrameworks: [],
-    complianceScore: 0,
-    frameworks: [
-      {
-        id: "gdpr",
-        name: "GDPR",
-        description: "General Data Protection Regulation",
-        status: getFrameworkStatus(confidentialityLevel, "GDPR"),
-        requirements: [
-          "Data subject rights",
-          "Secure data processing",
-          "Breach notification",
-          "Data protection impact assessment",
-        ],
-        // Add required properties
-        requiredAvailabilityLevel: "Moderate",
-        requiredIntegrityLevel: "Moderate",
-        requiredConfidentialityLevel: "High",
-      },
-      // Fix other framework objects similarly
-      {
-        id: "pci",
-        name: "PCI DSS",
-        description: "Payment Card Industry Data Security Standard",
-        status: getFrameworkStatus(
-          calculateOverallSecurityLevel(
-            availabilityLevel,
-            integrityLevel,
-            confidentialityLevel
-          ),
-          "PCI DSS"
-        ),
-        requirements: [
-          "Secure network architecture",
-          "Cardholder data protection",
-          "Vulnerability management",
-          "Access control measures",
-        ],
-        // Add required properties
-        requiredAvailabilityLevel: "High",
-        requiredIntegrityLevel: "High",
-        requiredConfidentialityLevel: "High",
-      },
-      {
-        id: "hipaa",
-        name: "HIPAA",
-        description: "Health Insurance Portability and Accountability Act",
-        status: getFrameworkStatus(
-          calculateMinSecurityLevel(availabilityLevel, confidentialityLevel),
-          "HIPAA"
-        ),
-        requirements: [
-          "Privacy Rule compliance",
-          "Security Rule implementation",
-          "Breach Notification Rule",
-          "Patient rights protection",
-        ],
-        // Add required properties
-        requiredAvailabilityLevel: "High",
-        requiredIntegrityLevel: "High",
-        requiredConfidentialityLevel: "High",
-      },
-      {
-        id: "iso27001",
-        name: "ISO 27001",
-        description: "Information Security Management Standard",
-        status: getFrameworkStatus(
-          calculateOverallSecurityLevel(
-            availabilityLevel,
-            integrityLevel,
-            confidentialityLevel
-          ),
-          "ISO 27001"
-        ),
-        requirements: [
-          "Information security policies",
-          "Risk assessment and treatment",
-          "Security controls implementation",
-          "Ongoing monitoring and improvement",
-        ],
-        // Add required properties
-        requiredAvailabilityLevel: "Moderate",
-        requiredIntegrityLevel: "Moderate",
-        requiredConfidentialityLevel: "Moderate",
-      },
-    ],
-  };
-};
-
-// Helper functions
-function calculateOverallStatus(
-  availabilityLevel: SecurityLevel,
-  integrityLevel: SecurityLevel,
-  confidentialityLevel: SecurityLevel
-): string {
-  const overallLevel = calculateOverallSecurityLevel(
-    availabilityLevel,
-    integrityLevel,
-    confidentialityLevel
-  );
-
-  switch (overallLevel) {
-    case "None":
-    case "Low":
-      return "Non-Compliant";
-    case "Moderate":
-      return "Partially Compliant";
-    case "High":
-    case "Very High":
-      return "Compliant";
-    default:
-      return "Unknown";
-  }
-}
-
-function getFrameworkStatus(
-  securityLevel: SecurityLevel,
-  framework: string
-): string {
-  // Different frameworks have different minimum requirements
-  const minimumRequirements: Record<string, SecurityLevel> = {
-    GDPR: "Moderate",
-    "PCI DSS": "High",
-    HIPAA: "Moderate",
-    "ISO 27001": "Moderate",
-  };
-
-  const requiredLevel = minimumRequirements[framework] || "Moderate";
-  const securityValue = securityLevelToValue(securityLevel);
-  const requiredValue = securityLevelToValue(requiredLevel);
-
-  if (securityValue >= requiredValue + 1) {
-    return "Compliant";
-  } else if (securityValue >= requiredValue) {
-    return "Partially Compliant";
-  } else {
-    return "Non-Compliant";
-  }
-}
-
-function calculateOverallSecurityLevel(
-  availabilityLevel: SecurityLevel,
-  integrityLevel: SecurityLevel,
-  confidentialityLevel: SecurityLevel
-): SecurityLevel {
-  const levels = [
-    securityLevelToValue(availabilityLevel),
-    securityLevelToValue(integrityLevel),
-    securityLevelToValue(confidentialityLevel),
-  ];
-
-  // Calculate average level
-  const avgLevel = levels.reduce((a, b) => a + b, 0) / levels.length;
-  return valueToSecurityLevel(avgLevel);
-}
-
-function calculateMinSecurityLevel(
-  level1: SecurityLevel,
-  level2: SecurityLevel
-): SecurityLevel {
-  const value1 = securityLevelToValue(level1);
-  const value2 = securityLevelToValue(level2);
-  return valueToSecurityLevel(Math.min(value1, value2));
-}
-
-function securityLevelToValue(level: SecurityLevel): number {
-  switch (level) {
-    case "None":
-      return 0;
-    case "Low":
-      return 1;
-    case "Moderate":
-      return 2;
-    case "High":
-      return 3;
-    case "Very High":
-      return 4;
-    default:
-      return 0;
-  }
-}
-
-function valueToSecurityLevel(value: number): SecurityLevel {
-  const roundedValue = Math.round(value);
-  switch (roundedValue) {
-    case 0:
-      return "None";
-    case 1:
-      return "Low";
-    case 2:
-      return "Moderate";
-    case 3:
-      return "High";
-    case 4:
-      return "Very High";
-    default:
-      return "None";
-  }
 }

@@ -93,35 +93,22 @@ describe("Cost Calculation Utilities", () => {
       expect(healthcareCost).toEqual({ capex: 25500, opex: 8500 }); // 1.7x
     });
 
-    it("should handle invalid or undefined inputs gracefully", () => {
-      // Cast to any to bypass TypeScript checking for testing invalid inputs
-      const nullLevelCost = calculateImplementationCost(
-        null as unknown as SecurityLevel,
-      );
-      const undefinedLevelCost = calculateImplementationCost(
-        undefined as unknown as SecurityLevel,
-      );
-      const invalidLevelCost = calculateImplementationCost(
-        "Invalid" as unknown as SecurityLevel,
-      );
-      // Test with valid security level but invalid org size
-      const invalidOrgSize = calculateImplementationCost(
-        "Moderate",
-        "invalid" as "medium",
-      );
-      // Test with valid security level and org size but invalid industry
-      const invalidIndustry = calculateImplementationCost(
-        "Moderate",
-        "medium",
-        "invalid" as "general", // Cast to valid type to bypass type checking for testing
-      );
-
-      // All should default gracefully
-      expect(nullLevelCost).toEqual({ capex: 0, opex: 0 }); // Default to None
-      expect(undefinedLevelCost).toEqual({ capex: 0, opex: 0 }); // Default to None
-      expect(invalidLevelCost).toEqual({ capex: 0, opex: 0 }); // Default to None
-      expect(invalidOrgSize).toEqual({ capex: 15000, opex: 5000 }); // Default to medium
-      expect(invalidIndustry).toEqual({ capex: 15000, opex: 5000 }); // Default to general
+    it("should throw for invalid or undefined inputs", () => {
+      expect(() =>
+        calculateImplementationCost(null as unknown as SecurityLevel)
+      ).toThrow(RangeError);
+      expect(() =>
+        calculateImplementationCost(undefined as unknown as SecurityLevel)
+      ).toThrow(RangeError);
+      expect(() =>
+        calculateImplementationCost("Invalid" as unknown as SecurityLevel)
+      ).toThrow(RangeError);
+      expect(() =>
+        calculateImplementationCost("Moderate", "invalid" as "medium")
+      ).toThrow(RangeError);
+      expect(() =>
+        calculateImplementationCost("Moderate", "medium", "invalid" as "general")
+      ).toThrow(RangeError);
     });
 
     it("should normalize security level case variations", () => {
@@ -165,18 +152,14 @@ describe("Cost Calculation Utilities", () => {
     });
 
     // For the invalid industry test, use proper type handling
-    it("falls back to default industry for invalid inputs", () => {
-      // Use type assertion to any to test invalid inputs
-      const result = calculateImplementationCost(
-        "Moderate",
-        "medium",
-        "invalid" as any, // Cast to any to bypass type checking for testing
-      );
-
-      // Test with properties that actually exist
-      expect(result).toHaveProperty("capex");
-      expect(result).toHaveProperty("opex");
-      expect(result.capex + result.opex).toBeGreaterThan(0);
+    it("throws for invalid industry inputs", () => {
+      expect(() =>
+        calculateImplementationCost(
+          "Moderate",
+          "medium",
+          "invalid" as any, // Cast to any to bypass type checking for testing
+        )
+      ).toThrow(RangeError);
     });
   });
 
@@ -274,14 +257,9 @@ describe("Cost Calculation Utilities", () => {
       expect(result.costAvoidance).toBe(750000); // 250000 × 3
     });
 
-    it("should handle zero security cost edge case", () => {
-      const result = calculateSecurityROI(0, 50, 500000, 3);
-
-      // ROI calculation would divide by zero, so expect Infinity
-      expect(result.roi).toBe(Infinity);
-      expect(result.roiPercentage).toBe("Infinity%");
-      expect(result.paybackPeriodMonths).toBe(0);
-      expect(result.costAvoidance).toBe(750000);
+    it("should throw for zero security cost edge case", () => {
+      // ROI is undefined without an investment; zero cost is rejected
+      expect(() => calculateSecurityROI(0, 50, 500000, 3)).toThrow(RangeError);
     });
 
     it("should handle zero risk reduction edge case", () => {

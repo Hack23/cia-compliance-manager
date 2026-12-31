@@ -6,7 +6,7 @@ import SecurityLevelWidget from "../components/widgets/assessmentcenter/Security
 import { APP_TEST_IDS, UI_TEXT } from "../constants";
 import { KEYBOARD_SHORTCUTS } from "../constants/keyboardShortcuts";
 import { useKeyboardShortcutContext } from "../contexts/KeyboardShortcutContext";
-import { useSecurityLevelState, useLocalStorage, SecurityLevelState } from "../hooks";
+import { useSecurityLevelState, useLocalStorage, SecurityLevelState, isSecurityLevelState } from "../hooks";
 import { useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts";
 import type { SecurityLevel } from "../types/cia";
 import type { ShortcutMap } from "../types/keyboard";
@@ -168,21 +168,40 @@ const DashboardCell: React.FC<DashboardCellProps> = ({ id, name, children }) => 
  * across the application, ensuring consistent security posture visualization
  * and providing a unified user experience for security professionals. 🔒
  */
+const DEFAULT_SECURITY_LEVELS: SecurityLevelState = {
+  availability: "Moderate",
+  integrity: "Moderate",
+  confidentiality: "Moderate",
+};
+
 const CIAClassificationApp: React.FC = () => {
   const { showHelp, setShowHelp } = useKeyboardShortcutContext();
 
-  const defaultLevels: SecurityLevelState = {
-    availability: "Moderate",
-    integrity: "Moderate",
-    confidentiality: "Moderate",
-  };
-  const [savedLevels, setSavedLevels] = useLocalStorage("securityLevels", defaultLevels);
+  const [savedLevels, setSavedLevels] = useLocalStorage(
+    "securityLevels",
+    DEFAULT_SECURITY_LEVELS,
+    isSecurityLevelState
+  );
 
-  const { levels, setLevel } = useSecurityLevelState(savedLevels);
+  const { levels, setLevel, setLevels } = useSecurityLevelState(savedLevels);
 
   useEffect(() => {
     setSavedLevels(levels);
   }, [levels, setSavedLevels]);
+
+  // Adopt changes made in other browser tabs: useLocalStorage updates
+  // savedLevels on storage events, and the equality guard prevents the
+  // persist effect's own echo from triggering a redundant update here.
+  useEffect(() => {
+    if (
+      isSecurityLevelState(savedLevels) &&
+      (savedLevels.availability !== levels.availability ||
+      savedLevels.integrity !== levels.integrity ||
+      savedLevels.confidentiality !== levels.confidentiality)
+    ) {
+      setLevels(savedLevels);
+    }
+  }, [savedLevels, levels, setLevels]);
 
   const defaultDarkMode =
     window.matchMedia &&

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   formatSecurityLevel,
-  getRiskLevelColorClass,
   getWidgetColumnSpan,
   getWidgetRowSpan,
   handleWidgetError,
@@ -37,11 +36,6 @@ describe("widgetHelpers", () => {
     });
   });
 
-  describe("getRiskLevelColorClass", () => {
-    it("returns a string class", () => {
-      expect(typeof getRiskLevelColorClass("Medium")).toBe("string");
-    });
-  });
 
   describe("getWidgetColumnSpan", () => {
     it("returns a column span class", () => {
@@ -70,7 +64,7 @@ describe("widgetHelpers", () => {
 
   describe("sanitizeWidgetId", () => {
     it("sanitizes widget IDs correctly", () => {
-      expect(sanitizeWidgetId("widget test!@#")).toBe("widget-test----");
+      expect(sanitizeWidgetId("widget test!@#")).toBe("widget-test---");
       expect(sanitizeWidgetId("123-abc")).toBe("123-abc");
     });
   });

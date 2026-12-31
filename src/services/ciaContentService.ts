@@ -16,12 +16,12 @@ import { SecurityResourceService } from "./securityResourceService";
 import { TechnicalImplementationService } from "./technicalImplementationService";
 
 import {
-  ROI_ESTIMATES,
   availabilityOptions,
   confidentialityOptions,
   integrityOptions,
 } from "../data/security";
 import { BaseService } from "./BaseService";
+import { defaultDataProvider } from "./dataProviders";
 import logger from "../utils/logger";
 
 /**
@@ -156,17 +156,10 @@ export class CIAContentService extends BaseService {
   private technicalImplementationService: TechnicalImplementationService;
   private securityResourceService: SecurityResourceService;
 
-  constructor(dataProvider?: CIADataProvider) {
-    const effectiveDataProvider = dataProvider || {
-      availabilityOptions,
-      integrityOptions,
-      confidentialityOptions,
-      roiEstimates: ROI_ESTIMATES,
-    };
+  constructor(dataProvider: CIADataProvider = defaultDataProvider) {
+    super(dataProvider);
 
-    super(effectiveDataProvider);
-
-    this.dataProvider = effectiveDataProvider;
+    this.dataProvider = dataProvider;
 
     this.businessImpactService = new BusinessImpactService(this.dataProvider);
     this.complianceService = new ComplianceServiceAdapter(this.dataProvider);
@@ -1253,57 +1246,7 @@ const defaultService = new CIAContentService();
 
 export default defaultService;
 
-/**
- * Default implementation of security icon getter
- *
- * @param level - Security level
- * @returns Icon representing the security level
- */
-function getDefaultSecurityIconImpl(level: SecurityLevel): string {
-  const icons: Record<SecurityLevel, string> = {
-    None: "⚠️",
-    Low: "🔑",
-    Moderate: "🔓",
-    High: "🔒",
-    "Very High": "🔐",
-  };
-  return icons[level] || "❓";
-}
 
-/**
- * Default implementation of value points getter
- *
- * @param level - Security level
- * @returns Array of value points for the security level
- */
-function getDefaultValuePointsImpl(level: SecurityLevel): string[] {
-  const basePoints = [
-    `Provides ${level.toLowerCase()} level of protection`,
-    `Meets ${
-      level === "High" || level === "Very High" ? "advanced" : "basic"
-    } security requirements`,
-  ];
-
-  const levelSpecificPoints: Record<SecurityLevel, string[]> = {
-    None: [],
-    Low: ["Cost-effective basic security measures"],
-    Moderate: [
-      "Balanced security and cost",
-      "Suitable for standard business operations",
-    ],
-    High: [
-      "Strong protection for sensitive data",
-      "Complies with most regulatory frameworks",
-    ],
-    "Very High": [
-      "Maximum protection for critical assets",
-      "Exceeds regulatory requirements",
-      "Enterprise-grade security",
-    ],
-  };
-
-  return [...basePoints, ...(levelSpecificPoints[level] || [])];
-}
 
 /**
  * Create a CIA content service with the specified data provider
@@ -1312,20 +1255,9 @@ function getDefaultValuePointsImpl(level: SecurityLevel): string[] {
  * @returns A new CIAContentService instance
  */
 export function createCIAContentService(
-  dataProvider?: CIADataProvider
+  dataProvider: CIADataProvider = defaultDataProvider
 ): CIAContentService {
-  const provider: CIADataProvider = dataProvider || {
-    availabilityOptions: availabilityOptions,
-    integrityOptions: integrityOptions,
-    confidentialityOptions: confidentialityOptions,
-    roiEstimates: ROI_ESTIMATES,
-    getDefaultSecurityIcon: getDefaultSecurityIconImpl,
-    getDefaultValuePoints: getDefaultValuePointsImpl,
-  };
-
-  const service: CIAContentService = new CIAContentService(provider);
-
-  return service;
+  return new CIAContentService(dataProvider);
 }
 
 export const getInformationSensitivity = (level: SecurityLevel): string => {

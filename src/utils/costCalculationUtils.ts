@@ -10,10 +10,37 @@
  * of different security level choices. They provide consistent cost models
  * that can be used for budgeting and ROI analysis. 💰
  *
+ * ## Cost model (single source of truth)
+ *
+ * All monetary values are in USD. The canonical per-level base costs live
+ * in `BASE_IMPLEMENTATION_COSTS` in `../constants/costConstants`:
+ *
+ * | Level    | CAPEX (USD) | OPEX (USD/year) |
+ * |----------|-------------|-----------------|
+ * | None     | 0           | 0               |
+ * | Low      | 5,000       | 2,000           |
+ * | Moderate | 15,000      | 5,000           |
+ * | High     | 50,000      | 15,000          |
+ * | Very High| 200,000     | 50,000          |
+ *
+ * Every other cost figure in the codebase (CIADetails capex/opex in the
+ * security data files, default data providers, factories) is derived from
+ * that table. Invalid inputs throw `RangeError` instead of silently
+ * falling back to a default level, size, or industry.
+ *
  * @packageDocumentation
  */
 
-import { SecurityLevel } from "../types/cia";
+import {
+  BASE_IMPLEMENTATION_COSTS,
+  INDUSTRY_COST_FACTORS,
+  ORGANIZATION_SIZE_MULTIPLIERS,
+} from "../constants/costConstants";
+import {
+  SecurityLevel,
+  getSecurityLevelValue,
+  parseSecurityLevel,
+} from "../types/cia";
 
 // Export the types so they can be imported elsewhere
 export type OrganizationSize = "small" | "medium" | "large" | "enterprise";
@@ -27,73 +54,48 @@ export type Industry =
   | "manufacturing";
 
 export interface CostResult {
+  /** Capital expenditure in USD */
   capex: number;
+  /** Annual operational expenditure in USD */
   opex: number;
 }
 
-// Base implementation costs per security level
-const BASE_IMPLEMENTATION_COSTS = {
-  None: { capex: 0, opex: 0 },
-  Low: { capex: 5000, opex: 2000 },
-  Moderate: { capex: 15000, opex: 5000 },
-  High: { capex: 50000, opex: 15000 },
-  "Very High": { capex: 200000, opex: 50000 },
-};
-
-// Organization size multipliers
-const ORG_SIZE_MULTIPLIERS = {
-  small: 0.5,
-  medium: 1.0,
-  large: 2.5,
-  enterprise: 5.0,
-};
-
-// Industry complexity factors
-const INDUSTRY_COST_FACTORS = {
-  general: 1.0,
-  financial: 1.5,
-  healthcare: 1.7,
-  government: 1.3,
-  retail: 1.2,
-  technology: 1.4,
-  manufacturing: 1.1,
-};
-
 /**
- * Normalize security level to ensure it matches expected keys
- * @param level Security level to normalize
- * @returns Normalized security level that matches BASE_IMPLEMENTATION_COSTS keys
+ * Parse a security level input into the canonical SecurityLevel union.
+ *
+ * Accepts canonical names case-insensitively (see parseSecurityLevel in
+ * types/cia, including the "medium" alias and "very_high"/"very-high").
+ *
+ * @throws {RangeError} If the value is not a recognised security level
  */
 function normalizeSecurityLevel(
   level: string | SecurityLevel | undefined
 ): SecurityLevel {
-  if (!level) return "None";
-
-  const normalizedLevel = typeof level === "string" ? level.trim() : "";
-
-  if (/^none$/i.test(normalizedLevel)) return "None";
-  if (/^low$/i.test(normalizedLevel)) return "Low";
-  if (/^(moderate|medium)$/i.test(normalizedLevel)) return "Moderate";
-  if (/^high$/i.test(normalizedLevel)) return "High";
-  if (/^very\s*high$/i.test(normalizedLevel)) return "Very High";
-
-  return "None";
+  const parsed = parseSecurityLevel(level);
+  if (!parsed) {
+    throw new RangeError(
+      `Invalid security level: ${JSON.stringify(level)}. Expected one of: None, Low, Moderate, High, Very High.`
+    );
+  }
+  return parsed;
 }
 
 /**
  * Calculate implementation cost based on security level
+ *
+ * @param securityLevel - Security level (canonical names, case-insensitive)
+ * @param orgSize - Organization size multiplier key
+ * @param industry - Industry cost factor key
+ * @returns CAPEX/OPEX in USD for a medium/general organization by default
+ * @throws {RangeError} For unrecognised level, organization size, or industry
  */
 export function calculateImplementationCost(
-  securityLevel: SecurityLevel | string, // Allow string for more flexible inputs
+  securityLevel: SecurityLevel | string,
   orgSize: OrganizationSize = "medium",
   industry: Industry = "general"
 ): CostResult {
   const normalizedLevel = normalizeSecurityLevel(securityLevel);
-
-  const baseCosts = BASE_IMPLEMENTATION_COSTS[normalizedLevel] || {
-    capex: 0,
-    opex: 0,
-  };
+  const baseCosts = BASE_IMPLEMENTATION_COSTS[normalizedLevel];
 
   const sizeFactor = getSizeFactor(orgSize);
   const industryFactor = getIndustryFactor(industry);
@@ -106,6 +108,8 @@ export function calculateImplementationCost(
 
 /**
  * Calculate total security costs across all CIA components
+ *
+ * @throws {RangeError} For unrecognised inputs (see calculateImplementationCost)
  */
 export function calculateTotalSecurityCost(
   availabilityLevel: SecurityLevel,
@@ -154,6 +158,15 @@ export function calculateTotalSecurityCost(
 
 /**
  * Calculate security ROI
+ *
+ * ROI is undefined when there is no security investment to compare
+ * against, so a non-positive `securityCost` throws rather than returning
+ * `Infinity`. A payback period of `Infinity` means the investment never
+ * pays back (no cost avoidance), which is a meaningful finite-timeframe
+ * answer and is documented as such.
+ *
+ * @throws {RangeError} For non-finite/negative inputs, a non-positive
+ *   security cost, or a non-positive timeframe
  */
 export function calculateSecurityROI(
   securityCost: number,
@@ -166,21 +179,41 @@ export function calculateSecurityROI(
   paybackPeriodMonths: number;
   costAvoidance: number;
 } {
+  if (!Number.isFinite(securityCost) || securityCost <= 0) {
+    throw new RangeError(
+      `securityCost must be a positive finite number, got ${securityCost}. ROI is undefined without an investment.`
+    );
+  }
+  if (!Number.isFinite(riskReductionPercent) || riskReductionPercent < 0) {
+    throw new RangeError(
+      `riskReductionPercent must be a finite non-negative number, got ${riskReductionPercent}.`
+    );
+  }
+  if (!Number.isFinite(potentialLoss) || potentialLoss < 0) {
+    throw new RangeError(
+      `potentialLoss must be a finite non-negative number, got ${potentialLoss}.`
+    );
+  }
+  if (!Number.isFinite(timeframeYears) || timeframeYears <= 0) {
+    throw new RangeError(
+      `timeframeYears must be a positive finite number, got ${timeframeYears}.`
+    );
+  }
+
   const riskReduction = riskReductionPercent / 100;
 
   const annualCostAvoidance = potentialLoss * riskReduction;
 
   const costAvoidance = annualCostAvoidance * timeframeYears;
 
-  const roi = securityCost > 0
-    ? (costAvoidance - securityCost) / securityCost
-    : costAvoidance > 0 ? Infinity : 0;
+  const roi = (costAvoidance - securityCost) / securityCost;
 
   const roiPercentage = `${Math.round(roi * 100)}%`;
 
-  const paybackPeriodMonths = annualCostAvoidance > 0
-    ? Number(((securityCost / annualCostAvoidance) * 12).toFixed(1))
-    : Infinity;
+  const paybackPeriodMonths =
+    annualCostAvoidance > 0
+      ? Number(((securityCost / annualCostAvoidance) * 12).toFixed(1))
+      : Infinity;
 
   return {
     roi,
@@ -192,6 +225,8 @@ export function calculateSecurityROI(
 
 /**
  * Get recommended budget allocation based on security levels
+ *
+ * @throws {RangeError} For a negative/non-finite budget or invalid levels
  */
 export function getRecommendedBudgetAllocation(
   totalBudget: number,
@@ -203,6 +238,12 @@ export function getRecommendedBudgetAllocation(
   integrity: number;
   confidentiality: number;
 } {
+  if (!Number.isFinite(totalBudget) || totalBudget < 0) {
+    throw new RangeError(
+      `totalBudget must be a finite non-negative number, got ${totalBudget}.`
+    );
+  }
+
   const availabilityValue = getSecurityLevelValue(availabilityLevel);
   const integrityValue = getSecurityLevelValue(integrityLevel);
   const confidentialityValue = getSecurityLevelValue(confidentialityLevel);
@@ -236,32 +277,22 @@ export function getRecommendedBudgetAllocation(
 
 // Helper functions
 
-function getSizeFactor(size?: OrganizationSize): number {
-  return (
-    ORG_SIZE_MULTIPLIERS[size as OrganizationSize] ||
-    ORG_SIZE_MULTIPLIERS.medium
-  );
-}
-
-function getIndustryFactor(industry?: Industry): number {
-  return (
-    INDUSTRY_COST_FACTORS[industry as Industry] || INDUSTRY_COST_FACTORS.general
-  );
-}
-
-function getSecurityLevelValue(level: SecurityLevel): number {
-  switch (level) {
-    case "None":
-      return 0;
-    case "Low":
-      return 1;
-    case "Moderate":
-      return 2;
-    case "High":
-      return 3;
-    case "Very High":
-      return 4;
-    default:
-      return 0;
+function getSizeFactor(size: OrganizationSize): number {
+  const factor = ORGANIZATION_SIZE_MULTIPLIERS[size];
+  if (factor === undefined) {
+    throw new RangeError(
+      `Invalid organization size: ${JSON.stringify(size)}. Expected one of: ${Object.keys(ORGANIZATION_SIZE_MULTIPLIERS).join(", ")}.`
+    );
   }
+  return factor;
+}
+
+function getIndustryFactor(industry: Industry): number {
+  const factor = INDUSTRY_COST_FACTORS[industry];
+  if (factor === undefined) {
+    throw new RangeError(
+      `Invalid industry: ${JSON.stringify(industry)}. Expected one of: ${Object.keys(INDUSTRY_COST_FACTORS).join(", ")}.`
+    );
+  }
+  return factor;
 }

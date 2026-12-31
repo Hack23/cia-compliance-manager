@@ -33,8 +33,10 @@ describe("securityLevelUtils", () => {
       expect(getSecurityLevelValue("Very High")).toBe(4);
     });
 
-    test("returns 0 for invalid security levels", () => {
-      expect(getSecurityLevelValue("Invalid" as SecurityLevel)).toBe(0);
+    test("throws for invalid security levels", () => {
+      expect(() =>
+        getSecurityLevelValue("Invalid" as SecurityLevel)
+      ).toThrow(RangeError);
     });
   });
 
@@ -47,9 +49,9 @@ describe("securityLevelUtils", () => {
       expect(getSecurityLevelFromValue(4)).toBe("Very High");
     });
 
-    test('returns "None" for out-of-range values', () => {
-      expect(getSecurityLevelFromValue(-1)).toBe("None");
-      expect(getSecurityLevelFromValue(5)).toBe("None");
+    test("throws for out-of-range values", () => {
+      expect(() => getSecurityLevelFromValue(-1)).toThrow(RangeError);
+      expect(() => getSecurityLevelFromValue(5)).toThrow(RangeError);
     });
   });
 
@@ -141,12 +143,13 @@ describe("securityLevelUtils", () => {
       expect(normalizeSecurityLevel("LOW")).toBe("Low");
       expect(normalizeSecurityLevel("moderate")).toBe("Moderate");
       expect(normalizeSecurityLevel("HIGH")).toBe("High");
-      expect(normalizeSecurityLevel("very high")).toBe("Moderate"); // Can't handle spaces
+      expect(normalizeSecurityLevel("very high")).toBe("Very High"); // Spaces handled by canonical parser
     });
 
-    test("returns default for invalid values", () => {
+    test("returns default for absent values and throws for invalid ones", () => {
       expect(normalizeSecurityLevel()).toBe(DEFAULT_SECURITY_LEVEL);
-      expect(normalizeSecurityLevel("invalid")).toBe(DEFAULT_SECURITY_LEVEL);
+      expect(normalizeSecurityLevel("")).toBe(DEFAULT_SECURITY_LEVEL);
+      expect(() => normalizeSecurityLevel("invalid")).toThrow(RangeError);
     });
   });
 
@@ -159,10 +162,10 @@ describe("securityLevelUtils", () => {
       expect(getRiskLevelFromSecurityLevel("Very High")).toBe("Minimal");
     });
 
-    test('returns "Unknown" for invalid security levels', () => {
-      expect(getRiskLevelFromSecurityLevel("Invalid" as SecurityLevel)).toBe(
-        "Unknown"
-      );
+    test("throws for invalid security levels", () => {
+      expect(() =>
+        getRiskLevelFromSecurityLevel("Invalid" as SecurityLevel)
+      ).toThrow(RangeError);
     });
   });
 
@@ -415,9 +418,8 @@ describe("securityLevelUtils", () => {
       expect(getSecurityLevelBadgeVariant("None")).toBe("error");
     });
 
-    it("returns info for invalid levels (normalized to Moderate)", () => {
-      // normalizeSecurityLevel returns Moderate for invalid values
-      expect(getSecurityLevelBadgeVariant("Invalid")).toBe("info");
+    it("throws for invalid levels (strict normalization)", () => {
+      expect(() => getSecurityLevelBadgeVariant("Invalid")).toThrow(RangeError);
     });
   });
 
