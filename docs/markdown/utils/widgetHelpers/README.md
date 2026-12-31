@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../README.md)
 
 ***
 
@@ -9,7 +9,6 @@
 ## Functions
 
 - [formatSecurityLevel](functions/formatSecurityLevel.md)
-- [getRiskLevelColorClass](functions/getRiskLevelColorClass.md)
 - [getWidgetColumnSpan](functions/getWidgetColumnSpan.md)
 - [getWidgetRowSpan](functions/getWidgetRowSpan.md)
 - [handleWidgetError](functions/handleWidgetError.md)

@@ -401,7 +401,8 @@
 <a name='L324'></a><a href='#L324'>324</a>
 <a name='L325'></a><a href='#L325'>325</a>
 <a name='L326'></a><a href='#L326'>326</a>
-<a name='L327'></a><a href='#L327'>327</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L327'></a><a href='#L327'>327</a>
+<a name='L328'></a><a href='#L328'>328</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -414,7 +415,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">38x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">39x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -728,6 +730,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { SecurityLevel } from "../../types/cia";
+import { BASE_IMPLEMENTATION_COSTS } from "../../constants/costConstants";
 import { CIADetails } from "../../types/cia-services";
 import { getSecurityLevelColorPair } from "../../utils/colorUtils";
 &nbsp;
@@ -748,8 +751,8 @@ const confidentialityData: Record&lt;SecurityLevel, CIADetails&gt; = {
       "There are no access controls, no encryption measures, and no data classification processes.",
     businessImpact:
       "This exposes the organization to severe reputational damage and regulatory non-compliance, with potential legal penalties if sensitive data is compromised.",
-    capex: 0,
-    opex: 0,
+    capex: BASE_IMPLEMENTATION_COSTS.None.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.None.opex,
     bg: getSecurityLevelColorPair("None").bg,
     text: getSecurityLevelColorPair("None").text,
     recommendations: [
@@ -810,8 +813,8 @@ const confidentialityData: Record&lt;SecurityLevel, CIADetails&gt; = {
       "Relies on password protection, basic role-based access controls, and minimal encryption.",
     businessImpact:
       "Sensitive data is somewhat protected, but the risk of exposure remains high, potentially leading to moderate reputational harm and regulatory challenges.",
-    capex: 5,
-    opex: 3,
+    capex: BASE_IMPLEMENTATION_COSTS.Low.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Low.opex,
     bg: getSecurityLevelColorPair("Low").bg,
     text: getSecurityLevelColorPair("Low").text,
     recommendations: [
@@ -870,8 +873,8 @@ const confidentialityData: Record&lt;SecurityLevel, CIADetails&gt; = {
       "Utilizes strong authentication, role-based access control, and encryption both at rest and in transit.",
     businessImpact:
       "Most unauthorized access attempts are thwarted, reducing the risk of data breaches. However, sophisticated threats might still pose a risk, leading to moderate operational and reputational impacts.",
-    capex: 15,
-    opex: 10,
+    capex: BASE_IMPLEMENTATION_COSTS.Moderate.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Moderate.opex,
     bg: getSecurityLevelColorPair("Moderate").bg,
     text: getSecurityLevelColorPair("Moderate").text,
     recommendations: [
@@ -931,8 +934,8 @@ const confidentialityData: Record&lt;SecurityLevel, CIADetails&gt; = {
       "Employs multi-factor authentication, robust encryption, fine-grained access controls, and continuous security monitoring.",
     businessImpact:
       "Significantly reduces the risk of data breaches, thereby minimizing reputational damage and ensuring compliance with stringent regulatory standards.",
-    capex: 30,
-    opex: 20,
+    capex: BASE_IMPLEMENTATION_COSTS.High.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.High.opex,
     bg: getSecurityLevelColorPair("High").bg,
     text: getSecurityLevelColorPair("High").text,
     recommendations: [
@@ -993,8 +996,8 @@ const confidentialityData: Record&lt;SecurityLevel, CIADetails&gt; = {
       "Utilizes military-grade encryption, hardware security modules, zero-trust architecture, and continuous threat monitoring and response.",
     businessImpact:
       "Provides the highest level of data protection required for regulated industries, government contractors, or organizations handling extremely sensitive data.",
-    capex: 60,
-    opex: 40,
+    capex: BASE_IMPLEMENTATION_COSTS["Very High"].capex,
+    opex: BASE_IMPLEMENTATION_COSTS["Very High"].opex,
     bg: getSecurityLevelColorPair("Very High").bg,
     text: getSecurityLevelColorPair("Very High").text,
     recommendations: [
@@ -1060,7 +1063,7 @@ export default confidentialityData;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-30T11:44:06.096Z
+                at 2026-12-31T11:17:07.084Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getValuePoints**(`level`): `string`[]
 
-Defined in: [data/valueCreationData.ts:391](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/data/valueCreationData.ts#L391)
+Defined in: [data/valueCreationData.ts:391](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/data/valueCreationData.ts#L391)
 
 Get value points for a specific security level
 

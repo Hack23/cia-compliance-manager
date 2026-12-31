@@ -35,30 +35,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">97.43% </span>
+                <span class="strong">95.65% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>38/39</span>
+                <span class='fraction'>22/23</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">92.3% </span>
+                <span class="strong">90% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>24/26</span>
+                <span class='fraction'>9/10</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>5/5</span>
+                <span class='fraction'>3/3</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">96.87% </span>
+                <span class="strong">95.23% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>31/32</span>
+                <span class='fraction'>20/21</span>
             </div>
         
             
@@ -186,21 +186,7 @@
 <a name='L109'></a><a href='#L109'>109</a>
 <a name='L110'></a><a href='#L110'>110</a>
 <a name='L111'></a><a href='#L111'>111</a>
-<a name='L112'></a><a href='#L112'>112</a>
-<a name='L113'></a><a href='#L113'>113</a>
-<a name='L114'></a><a href='#L114'>114</a>
-<a name='L115'></a><a href='#L115'>115</a>
-<a name='L116'></a><a href='#L116'>116</a>
-<a name='L117'></a><a href='#L117'>117</a>
-<a name='L118'></a><a href='#L118'>118</a>
-<a name='L119'></a><a href='#L119'>119</a>
-<a name='L120'></a><a href='#L120'>120</a>
-<a name='L121'></a><a href='#L121'>121</a>
-<a name='L122'></a><a href='#L122'>122</a>
-<a name='L123'></a><a href='#L123'>123</a>
-<a name='L124'></a><a href='#L124'>124</a>
-<a name='L125'></a><a href='#L125'>125</a>
-<a name='L126'></a><a href='#L126'>126</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L112'></a><a href='#L112'>112</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -218,7 +204,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">44x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -233,17 +218,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">6817x</span>
-<span class="cline-any cline-yes">6817x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">6817x</span>
-<span class="cline-any cline-yes">6211x</span>
-<span class="cline-any cline-yes">5248x</span>
-<span class="cline-any cline-yes">2565x</span>
-<span class="cline-any cline-yes">508x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -253,8 +227,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">28x</span>
-<span class="cline-any cline-yes">28x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -325,7 +297,17 @@
 <span class="cline-any cline-yes">24x</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { SecurityLevel } from "../types/cia";
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import {
+  SecurityLevel,
+  getSecurityLevelFromValue,
+  getSecurityLevelValue,
+} from "../types/cia";
+&nbsp;
+export {
+  SECURITY_LEVEL_VALUES,
+  getSecurityLevelFromValue,
+  getSecurityLevelValue,
+} from "../types/cia";
 &nbsp;
 /**
  * Utility functions for security level calculations and conversions
@@ -343,13 +325,6 @@
 /**
  * Map security levels to numeric values for calculations
  */
-export const SECURITY_LEVEL_VALUES: Record&lt;SecurityLevel, number&gt; = {
-  "None": 0,
-  "Low": 1,
-  "Moderate": 2,
-  "High": 3,
-  "Very High": 4
-};
 &nbsp;
 /**
  * Get numeric value for a security level
@@ -357,19 +332,6 @@ export const SECURITY_LEVEL_VALUES: Record&lt;SecurityLevel, number&gt; = {
  * @param level - Security level or string representation
  * @returns Numeric value (0-4)
  */
-export function getSecurityLevelValue(level: SecurityLevel | string): number {
-  <span class="missing-if-branch" title="else path not taken" >E</span>if (typeof level === 'string') {
-    const normalizedLevel = level.trim();
-&nbsp;
-    if (/^none$/i.test(normalizedLevel)) return 0;
-    if (/^low$/i.test(normalizedLevel)) return 1;
-    if (/^(moderate|medium)$/i.test(normalizedLevel)) return 2;
-    if (/^high$/i.test(normalizedLevel)) return 3;
-    if (/^very\s*high$/i.test(normalizedLevel)) return 4;
-  }
-&nbsp;
-  return SECURITY_LEVEL_VALUES[level as SecurityLevel] ?? 0;
-}
 &nbsp;
 /**
  * Get security level from numeric value
@@ -377,10 +339,6 @@ export function getSecurityLevelValue(level: SecurityLevel | string): number {
  * @param value - Numeric value (0-4)
  * @returns Corresponding security level
  */
-export function getSecurityLevelFromValue(value: number): SecurityLevel {
-  const levels: SecurityLevel[] = ["None", "Low", "Moderate", "High", "Very High"];
-  return levels[value] || "None";
-}
 &nbsp;
 /**
  * Calculate overall security level from individual CIA components
@@ -457,7 +415,7 @@ export function compareSecurityLevels(levelA: SecurityLevel, levelB: SecurityLev
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-30T11:44:06.208Z
+                at 2026-12-31T11:17:07.195Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

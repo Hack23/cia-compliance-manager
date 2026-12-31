@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,6 +8,8 @@
 
 > `const` **securityResourcesData**: [`SecurityResource`](../../../types/securityResources/interfaces/SecurityResource.md)[]
 
-Defined in: [data/securityResources.ts:200](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/data/securityResources.ts#L200)
+Defined in: [data/securityResources.ts:202](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/data/securityResources.ts#L202)
 
-Sample security resources for development and testing
+Curated security resources linking to canonical publisher guidance
+(NIST, OWASP, AWS, CSA, ISO). Placeholder URLs are forbidden
+here - see securityResources.test.ts.

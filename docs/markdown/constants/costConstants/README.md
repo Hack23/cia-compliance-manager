@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../README.md)
 
 ***
 
@@ -21,7 +21,6 @@
 - [COST\_COMPONENTS](variables/COST_COMPONENTS.md)
 - [SECURITY\_LEVEL\_CAPEX](variables/SECURITY_LEVEL_CAPEX.md)
 - [SECURITY\_LEVEL\_OPEX](variables/SECURITY_LEVEL_OPEX.md)
-- [IMPLEMENTATION\_TIME](variables/IMPLEMENTATION_TIME.md)
 - [RESOURCE\_SCALE](variables/RESOURCE_SCALE.md)
 - [CALCULATION\_CONSTANTS](variables/CALCULATION_CONSTANTS.md)
 

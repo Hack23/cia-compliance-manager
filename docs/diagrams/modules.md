@@ -1,8 +1,8 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](README.md)
 
 ***
 
-# CIA Compliance Manager — UML Diagrams v1.1.177
+# CIA Compliance Manager — UML Diagrams v1.1.179
 
 ## Modules
 
@@ -54,8 +54,6 @@
 - [constants/appConstants](constants/appConstants/README.md)
 - [constants/businessConstants](constants/businessConstants/README.md)
 - [colorConstants](colorConstants/README.md)
-- [constants/complianceConstants](constants/complianceConstants/README.md)
-- [coreConstants](coreConstants/README.md)
 - [constants/costConstants](constants/costConstants/README.md)
 - [constants/designTokens](constants/designTokens/README.md)
 - [constants](constants/README.md)
@@ -128,7 +126,6 @@
 - [utils/businessValueUtils](utils/businessValueUtils/README.md)
 - [utils/ciaColorUtils](utils/ciaColorUtils/README.md)
 - [utils/colorUtils](utils/colorUtils/README.md)
-- [utils/complianceTextUtils](utils/complianceTextUtils/README.md)
 - [utils/costCalculationUtils](utils/costCalculationUtils/README.md)
 - [utils/errorUtils](utils/errorUtils/README.md)
 - [utils/formatUtils](utils/formatUtils/README.md)

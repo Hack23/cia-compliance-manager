@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **getSecurityLevelFromValue**(`value`): [`SecurityLevel`](../../../types/cia/type-aliases/SecurityLevel.md)
 
-Defined in: [utils/securityLevelUtils.ts:159](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/utils/securityLevelUtils.ts#L159)
+Defined in: [utils/securityLevelUtils.ts:121](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/utils/securityLevelUtils.ts#L121)
 
 Maps numeric values to security levels
 
@@ -38,8 +38,8 @@ getSecurityLevelFromValue(1)    // 'Low'
 getSecurityLevelFromValue(2)    // 'Moderate'
 getSecurityLevelFromValue(3)    // 'High'
 getSecurityLevelFromValue(4)    // 'Very High'
-getSecurityLevelFromValue(5)    // 'None' (out of range)
-getSecurityLevelFromValue(-1)   // 'None' (out of range)
+getSecurityLevelFromValue(5)    // throws RangeError (out of range)
+getSecurityLevelFromValue(-1)   // throws RangeError (out of range)
 
 // Use with calculated average
 const avgValue = Math.round((val1 + val2 + val3) / 3);

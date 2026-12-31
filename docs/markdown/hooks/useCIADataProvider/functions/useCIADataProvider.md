@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,9 +8,13 @@
 
 > **useCIADataProvider**(): `object`
 
-Defined in: [hooks/useCIADataProvider.ts:9](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/hooks/useCIADataProvider.ts#L9)
+Defined in: [hooks/useCIADataProvider.ts:14](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/hooks/useCIADataProvider.ts#L14)
 
 Hook that provides access to the CIA data provider
+
+The provider is a shared singleton (services/dataProviders) backed by
+static data, so it is available synchronously on every mount instead of
+being re-created (via dynamic import) per component.
 
 ## Returns
 
@@ -20,7 +24,7 @@ An object containing the data provider, loading state, and error
 
 ### dataProvider
 
-> **dataProvider**: [`CIADataProvider`](../../../types/cia-services/interfaces/CIADataProvider.md) \| `null`
+> **dataProvider**: [`CIADataProvider`](../../../types/cia-services/interfaces/CIADataProvider.md)
 
 ### error
 
@@ -32,7 +36,7 @@ An object containing the data provider, loading state, and error
 
 ### refreshDataProvider
 
-> **refreshDataProvider**: () => `Promise`\<`void`\> = `initDataProvider`
+> **refreshDataProvider**: () => `Promise`\<`void`\>
 
 #### Returns
 

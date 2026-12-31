@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,4 +8,4 @@
 
 > `const` **ROI\_ESTIMATES**: [`ROIEstimatesMap`](../../../types/cia-services/interfaces/ROIEstimatesMap.md) = `roiEstimatesData`
 
-Defined in: [data/security/index.ts:23](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/data/security/index.ts#L23)
+Defined in: [data/security/index.ts:23](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/data/security/index.ts#L23)

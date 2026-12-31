@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,9 +8,11 @@
 
 > **createDefaultDataProvider**(): [`CIADataProvider`](../../../types/cia-services/interfaces/CIADataProvider.md)
 
-Defined in: [services/dataProviders.ts:8](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/dataProviders.ts#L8)
+Defined in: [services/dataProviders.ts:12](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/dataProviders.ts#L12)
 
-Creates a default data provider with mock data
+Creates the default data provider. CAPEX/OPEX derive from the canonical
+BASE_IMPLEMENTATION_COSTS table (USD) in constants/costConstants, and ROI
+estimates come from data/security/roiEstimatesData.
 
 ## Returns
 

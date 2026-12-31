@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > `const` **STORAGE\_KEYS**: `object`
 
-Defined in: [constants/appConstants.ts:405](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/constants/appConstants.ts#L405)
+Defined in: [constants/appConstants.ts:371](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/constants/appConstants.ts#L371)
 
 Local storage keys
 

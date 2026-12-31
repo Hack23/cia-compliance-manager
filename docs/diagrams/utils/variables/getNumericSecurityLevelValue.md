@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../README.md)
 
 ***
 
@@ -8,9 +8,9 @@
 
 > **getNumericSecurityLevelValue**: (`level`) => `number`
 
-Defined in: [utils/index.ts:97](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/utils/index.ts#L97)
+Defined in: [utils/index.ts:91](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/utils/index.ts#L91)
 
-Get numeric value for a security level
+Get a numeric value for a security level
 
 ## Parameters
 
@@ -18,10 +18,14 @@ Get numeric value for a security level
 
 `string`
 
-Security level or string representation
+Security level to convert
 
 ## Returns
 
 `number`
 
 Numeric value (0-4)
+
+## Throws
+
+If the level is not a recognised security level

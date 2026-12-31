@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../README.md)
 
 ***
 
@@ -9,7 +9,6 @@
 ## Variables
 
 - [SECURITY\_LEVELS](variables/SECURITY_LEVELS.md)
-- [SECURITY\_LEVEL\_VALUES](variables/SECURITY_LEVEL_VALUES.md)
 - [SECURITY\_LEVEL\_FROM\_VALUE](variables/SECURITY_LEVEL_FROM_VALUE.md)
 - [SECURITY\_LEVEL\_DESCRIPTIONS](variables/SECURITY_LEVEL_DESCRIPTIONS.md)
 - [SECURITY\_LEVEL\_COLOR\_MAP](variables/SECURITY_LEVEL_COLOR_MAP.md)
@@ -20,5 +19,16 @@
 ## Functions
 
 - [getSecurityLevelByValue](functions/getSecurityLevelByValue.md)
-- [getSecurityLevelValue](functions/getSecurityLevelValue.md)
 - [getRiskLevelForSecurity](functions/getRiskLevelForSecurity.md)
+
+## References
+
+### SECURITY\_LEVEL\_VALUES
+
+Re-exports [SECURITY_LEVEL_VALUES](../../types/cia/variables/SECURITY_LEVEL_VALUES.md)
+
+***
+
+### getSecurityLevelValue
+
+Re-exports [getSecurityLevelValue](../../types/cia/functions/getSecurityLevelValue.md)

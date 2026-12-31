@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,7 +8,6 @@
 
 > `const` **SECURITY\_LEVEL\_CAPEX**: `Record`\<[`SecurityLevel`](../../../types/cia/type-aliases/SecurityLevel.md), `number`\>
 
-Defined in: [constants/costConstants.ts:177](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/constants/costConstants.ts#L177)
+Defined in: [constants/costConstants.ts:180](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/constants/costConstants.ts#L180)
 
-CAPEX cost ratio for each security level
-Used for calculating implementation costs
+CAPEX in USD for each security level, derived from BASE_IMPLEMENTATION_COSTS

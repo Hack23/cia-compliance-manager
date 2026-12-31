@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../README.md)
 
 ***
 
@@ -25,8 +25,13 @@
 - [RiskLevel](type-aliases/RiskLevel.md)
 - [CIAComponent](type-aliases/CIAComponent.md)
 
+## Variables
+
+- [SECURITY\_LEVEL\_VALUES](variables/SECURITY_LEVEL_VALUES.md)
+
 ## Functions
 
+- [parseSecurityLevel](functions/parseSecurityLevel.md)
 - [isSecurityLevel](functions/isSecurityLevel.md)
 - [formatSecurityLevel](functions/formatSecurityLevel.md)
 - [getSecurityLevelValue](functions/getSecurityLevelValue.md)

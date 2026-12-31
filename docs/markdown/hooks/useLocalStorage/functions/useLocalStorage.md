@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../../README.md)
 
 ***
 
@@ -6,9 +6,9 @@
 
 # Function: useLocalStorage()
 
-> **useLocalStorage**\<`T`\>(`key`, `initialValue`): \[`T`, (`value`) => `void`\]
+> **useLocalStorage**\<`T`\>(`key`, `initialValue`, `validate?`): \[`T`, (`value`) => `void`\]
 
-Defined in: [hooks/useLocalStorage.ts:55](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/hooks/useLocalStorage.ts#L55)
+Defined in: [hooks/useLocalStorage.ts:55](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/hooks/useLocalStorage.ts#L55)
 
 Custom hook to sync state with localStorage
 
@@ -46,6 +46,10 @@ localStorage key to use for storage
 `T`
 
 Initial value if key doesn't exist in localStorage
+
+### validate?
+
+(`value`) => `value is T`
 
 ## Returns
 

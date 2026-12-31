@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > `const` **ORGANIZATION\_SIZE\_MULTIPLIERS**: `object`
 
-Defined in: [constants/costConstants.ts:25](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/constants/costConstants.ts#L25)
+Defined in: [constants/costConstants.ts:25](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/constants/costConstants.ts#L25)
 
 Cost multipliers based on organization size
 
@@ -24,8 +24,8 @@ Cost multipliers based on organization size
 
 ### large
 
-> **large**: `number` = `2.0`
+> **large**: `number` = `2.5`
 
 ### enterprise
 
-> **enterprise**: `number` = `4.0`
+> **enterprise**: `number` = `5.0`

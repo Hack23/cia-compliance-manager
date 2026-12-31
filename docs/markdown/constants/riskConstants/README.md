@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../README.md)
 
 ***
 
@@ -23,12 +23,10 @@
 - [REGULATORY\_IMPACT](variables/REGULATORY_IMPACT.md)
 - [RISK\_MATRIX](variables/RISK_MATRIX.md)
 - [RISK\_SCORE\_TO\_LEVEL](variables/RISK_SCORE_TO_LEVEL.md)
-- [RISK\_LEVEL\_COLORS](variables/RISK_LEVEL_COLORS.md)
 - [RISK\_LEVEL\_CSS\_CLASSES](variables/RISK_LEVEL_CSS_CLASSES.md)
 
 ## Functions
 
-- [getRiskLevelColor](functions/getRiskLevelColor.md)
 - [getRiskLevelFromSecurityLevel](functions/getRiskLevelFromSecurityLevel.md)
 
 ## References

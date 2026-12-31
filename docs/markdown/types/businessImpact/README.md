@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../README.md)
 
 ***
 
@@ -24,8 +24,3 @@
 - [BusinessROIEstimates](interfaces/BusinessROIEstimates.md)
 - [BusinessTimeToValue](interfaces/BusinessTimeToValue.md)
 - [BusinessValueMetrics](interfaces/BusinessValueMetrics.md)
-
-## Variables
-
-- [BUSINESS\_CONSIDERATIONS](variables/BUSINESS_CONSIDERATIONS.md)
-- [BUSINESS\_KEY\_BENEFITS](variables/BUSINESS_KEY_BENEFITS.md)

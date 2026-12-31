@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../README.md)
 
 ***
 
@@ -25,8 +25,3 @@
 ## Functions
 
 - [createSecurityMetricsService](functions/createSecurityMetricsService.md)
-- [getCostEstimation](functions/getCostEstimation.md)
-- [getValueCreationMetrics](functions/getValueCreationMetrics.md)
-- [getSecurityMetrics](functions/getSecurityMetrics.md)
-- [getTechnicalDetails](functions/getTechnicalDetails.md)
-- [getSecurityResources](functions/getSecurityResources.md)

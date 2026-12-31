@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **areKeyboardShortcutsSupported**(): `boolean`
 
-Defined in: [utils/keyboardUtils.ts:408](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/utils/keyboardUtils.ts#L408)
+Defined in: [utils/keyboardUtils.ts:408](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/utils/keyboardUtils.ts#L408)
 
 Check if keyboard shortcuts are supported in the current environment
 

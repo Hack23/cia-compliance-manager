@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../README.md)
 
 ***
 
@@ -14,3 +14,4 @@
 ## Functions
 
 - [useSecurityLevelState](functions/useSecurityLevelState.md)
+- [isSecurityLevelState](functions/isSecurityLevelState.md)

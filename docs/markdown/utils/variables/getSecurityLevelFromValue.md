@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../README.md)
 
 ***
 
@@ -8,9 +8,9 @@
 
 > **getSecurityLevelFromValue**: (`value`) => [`SecurityLevel`](../../types/cia/type-aliases/SecurityLevel.md)
 
-Defined in: [utils/index.ts:98](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/utils/index.ts#L98)
+Defined in: [utils/index.ts:92](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/utils/index.ts#L92)
 
-Get security level from numeric value
+Convert a numeric value to a security level
 
 ## Parameters
 
@@ -24,4 +24,4 @@ Numeric value (0-4)
 
 [`SecurityLevel`](../../types/cia/type-aliases/SecurityLevel.md)
 
-Corresponding security level
+Security level

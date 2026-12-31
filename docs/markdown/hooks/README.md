@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../README.md)
 
 ***
 
@@ -92,6 +92,12 @@ Re-exports [Breakpoint](useResponsiveBreakpoint/type-aliases/Breakpoint.md)
 ### useSecurityLevelState
 
 Re-exports [useSecurityLevelState](useSecurityLevelState/functions/useSecurityLevelState.md)
+
+***
+
+### isSecurityLevelState
+
+Re-exports [isSecurityLevelState](useSecurityLevelState/functions/isSecurityLevelState.md)
 
 ***
 

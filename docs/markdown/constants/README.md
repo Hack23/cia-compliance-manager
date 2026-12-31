@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../README.md)
 
 ***
 
@@ -107,12 +107,6 @@ Re-exports [TEST_MATCHERS](appConstants/variables/TEST_MATCHERS.md)
 ### TEST\_DATA
 
 Re-exports [TEST_DATA](appConstants/variables/TEST_DATA.md)
-
-***
-
-### IMPLEMENTATION\_COSTS
-
-Re-exports [IMPLEMENTATION_COSTS](appConstants/variables/IMPLEMENTATION_COSTS.md)
 
 ***
 
@@ -251,12 +245,6 @@ Re-exports [SECURITY_LEVEL_CAPEX](costConstants/variables/SECURITY_LEVEL_CAPEX.m
 ### SECURITY\_LEVEL\_OPEX
 
 Re-exports [SECURITY_LEVEL_OPEX](costConstants/variables/SECURITY_LEVEL_OPEX.md)
-
-***
-
-### IMPLEMENTATION\_TIME
-
-Re-exports [IMPLEMENTATION_TIME](costConstants/variables/IMPLEMENTATION_TIME.md)
 
 ***
 
@@ -638,21 +626,9 @@ Re-exports [RISK_SCORE_TO_LEVEL](riskConstants/variables/RISK_SCORE_TO_LEVEL.md)
 
 ***
 
-### RISK\_LEVEL\_COLORS
-
-Re-exports [RISK_LEVEL_COLORS](riskConstants/variables/RISK_LEVEL_COLORS.md)
-
-***
-
 ### RISK\_LEVEL\_CSS\_CLASSES
 
 Re-exports [RISK_LEVEL_CSS_CLASSES](riskConstants/variables/RISK_LEVEL_CSS_CLASSES.md)
-
-***
-
-### getRiskLevelColor
-
-Re-exports [getRiskLevelColor](riskConstants/functions/getRiskLevelColor.md)
 
 ***
 

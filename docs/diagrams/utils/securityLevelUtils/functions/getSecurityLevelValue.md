@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,12 +8,12 @@
 
 > **getSecurityLevelValue**(`level`): `number`
 
-Defined in: [utils/securityLevelUtils.ts:105](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/utils/securityLevelUtils.ts#L105)
+Defined in: [utils/securityLevelUtils.ts:92](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/utils/securityLevelUtils.ts#L92)
 
 Get numeric value for a security level (0-4)
 
 Converts SecurityLevel enum values to numeric scores for comparison,
-calculation, and sorting operations. Returns 0 for invalid levels.
+calculation, and sorting operations. Throws for invalid levels.
 
 ## Parameters
 
@@ -37,7 +37,7 @@ getSecurityLevelValue('Low')          // 1
 getSecurityLevelValue('Moderate')     // 2
 getSecurityLevelValue('High')         // 3
 getSecurityLevelValue('Very High')    // 4
-getSecurityLevelValue('invalid')      // 0 (invalid input)
+getSecurityLevelValue('invalid')      // throws RangeError
 
 // Use for comparison
 const isHighEnough = getSecurityLevelValue(currentLevel) >= getSecurityLevelValue('High');

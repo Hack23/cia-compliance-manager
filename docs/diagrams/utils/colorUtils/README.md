@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../README.md)
 
 ***
 
@@ -13,7 +13,6 @@
 - [getSecurityLevelBackgroundClass](functions/getSecurityLevelBackgroundClass.md)
 - [getSecurityLevelBackground](functions/getSecurityLevelBackground.md)
 - [getSecurityLevelTextColor](functions/getSecurityLevelTextColor.md)
-- [getRiskLevelColor](functions/getRiskLevelColor.md)
 - [getSecurityLevelHexColor](functions/getSecurityLevelHexColor.md)
 - [getSecurityLevelClass](functions/getSecurityLevelClass.md)
 - [getContrastColor](functions/getContrastColor.md)

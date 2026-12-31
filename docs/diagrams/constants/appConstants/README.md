@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../README.md)
 
 ***
 
@@ -27,7 +27,6 @@
 - [UI\_TEXT](variables/UI_TEXT.md)
 - [TEST\_MATCHERS](variables/TEST_MATCHERS.md)
 - [TEST\_DATA](variables/TEST_DATA.md)
-- [IMPLEMENTATION\_COSTS](variables/IMPLEMENTATION_COSTS.md)
 - [WIDGET\_ICONS](variables/WIDGET_ICONS.md)
 - [WIDGET\_TITLES](variables/WIDGET_TITLES.md)
 - [SECURITY\_LEVEL\_COLORS](variables/SECURITY_LEVEL_COLORS.md)

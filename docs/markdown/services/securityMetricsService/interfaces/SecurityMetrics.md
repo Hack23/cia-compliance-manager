@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: SecurityMetrics
 
-Defined in: [services/securityMetricsService.ts:131](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L131)
+Defined in: [services/securityMetricsService.ts:135](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L135)
 
 Represents comprehensive security metrics
 
@@ -16,7 +16,7 @@ Represents comprehensive security metrics
 
 > **availability**: [`ComponentMetrics`](ComponentMetrics.md)
 
-Defined in: [services/securityMetricsService.ts:133](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L133)
+Defined in: [services/securityMetricsService.ts:137](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L137)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [services/securityMetricsService.ts:133](https://github.com/Hack23/c
 
 > **integrity**: [`ComponentMetrics`](ComponentMetrics.md)
 
-Defined in: [services/securityMetricsService.ts:134](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L134)
+Defined in: [services/securityMetricsService.ts:138](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L138)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [services/securityMetricsService.ts:134](https://github.com/Hack23/c
 
 > **confidentiality**: [`ComponentMetrics`](ComponentMetrics.md)
 
-Defined in: [services/securityMetricsService.ts:135](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L135)
+Defined in: [services/securityMetricsService.ts:139](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L139)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [services/securityMetricsService.ts:135](https://github.com/Hack23/c
 
 > **impactMetrics**: [`ImpactMetrics`](ImpactMetrics.md)
 
-Defined in: [services/securityMetricsService.ts:138](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L138)
+Defined in: [services/securityMetricsService.ts:142](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L142)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [services/securityMetricsService.ts:138](https://github.com/Hack23/c
 
 > **overallScore**: `number`
 
-Defined in: [services/securityMetricsService.ts:141](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L141)
+Defined in: [services/securityMetricsService.ts:145](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L145)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [services/securityMetricsService.ts:141](https://github.com/Hack23/c
 
 > `optional` **score?**: `number`
 
-Defined in: [services/securityMetricsService.ts:142](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L142)
+Defined in: [services/securityMetricsService.ts:146](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L146)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [services/securityMetricsService.ts:142](https://github.com/Hack23/c
 
 > `optional` **maxScore?**: `number`
 
-Defined in: [services/securityMetricsService.ts:143](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L143)
+Defined in: [services/securityMetricsService.ts:147](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L147)
 
 ***
 
@@ -72,7 +72,7 @@ Defined in: [services/securityMetricsService.ts:143](https://github.com/Hack23/c
 
 > `optional` **percentage?**: `string`
 
-Defined in: [services/securityMetricsService.ts:144](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L144)
+Defined in: [services/securityMetricsService.ts:148](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L148)
 
 ***
 
@@ -80,7 +80,7 @@ Defined in: [services/securityMetricsService.ts:144](https://github.com/Hack23/c
 
 > `optional` **totalCapex?**: `number`
 
-Defined in: [services/securityMetricsService.ts:147](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L147)
+Defined in: [services/securityMetricsService.ts:151](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L151)
 
 ***
 
@@ -88,7 +88,7 @@ Defined in: [services/securityMetricsService.ts:147](https://github.com/Hack23/c
 
 > `optional` **totalOpex?**: `number`
 
-Defined in: [services/securityMetricsService.ts:148](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L148)
+Defined in: [services/securityMetricsService.ts:152](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L152)
 
 ***
 
@@ -96,7 +96,7 @@ Defined in: [services/securityMetricsService.ts:148](https://github.com/Hack23/c
 
 > `optional` **totalCost?**: `number`
 
-Defined in: [services/securityMetricsService.ts:149](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L149)
+Defined in: [services/securityMetricsService.ts:153](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L153)
 
 ***
 
@@ -104,7 +104,7 @@ Defined in: [services/securityMetricsService.ts:149](https://github.com/Hack23/c
 
 > `optional` **riskReduction?**: `string`
 
-Defined in: [services/securityMetricsService.ts:152](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L152)
+Defined in: [services/securityMetricsService.ts:156](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L156)
 
 ***
 
@@ -112,7 +112,7 @@ Defined in: [services/securityMetricsService.ts:152](https://github.com/Hack23/c
 
 > **monitoring**: `number`
 
-Defined in: [services/securityMetricsService.ts:155](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L155)
+Defined in: [services/securityMetricsService.ts:159](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L159)
 
 ***
 
@@ -120,7 +120,7 @@ Defined in: [services/securityMetricsService.ts:155](https://github.com/Hack23/c
 
 > **resilience**: `number`
 
-Defined in: [services/securityMetricsService.ts:156](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L156)
+Defined in: [services/securityMetricsService.ts:160](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L160)
 
 ***
 
@@ -128,7 +128,7 @@ Defined in: [services/securityMetricsService.ts:156](https://github.com/Hack23/c
 
 > **compliance**: `number`
 
-Defined in: [services/securityMetricsService.ts:157](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L157)
+Defined in: [services/securityMetricsService.ts:161](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L161)
 
 ***
 
@@ -136,7 +136,7 @@ Defined in: [services/securityMetricsService.ts:157](https://github.com/Hack23/c
 
 > **benchmarkScore**: `number`
 
-Defined in: [services/securityMetricsService.ts:158](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L158)
+Defined in: [services/securityMetricsService.ts:162](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L162)
 
 ***
 
@@ -144,4 +144,4 @@ Defined in: [services/securityMetricsService.ts:158](https://github.com/Hack23/c
 
 > **securityMaturity**: `string`
 
-Defined in: [services/securityMetricsService.ts:159](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L159)
+Defined in: [services/securityMetricsService.ts:163](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L163)

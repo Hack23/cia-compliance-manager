@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: LoadingSkeletonProps
 
-Defined in: [types/componentPropExports.ts:340](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/types/componentPropExports.ts#L340)
+Defined in: [types/componentPropExports.ts:340](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/types/componentPropExports.ts#L340)
 
 Props for LoadingSkeleton component
 
@@ -16,7 +16,7 @@ Props for LoadingSkeleton component
 
 > `optional` **lines?**: `number`
 
-Defined in: [types/componentPropExports.ts:345](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/types/componentPropExports.ts#L345)
+Defined in: [types/componentPropExports.ts:345](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/types/componentPropExports.ts#L345)
 
 Number of skeleton lines to display
 
@@ -32,7 +32,7 @@ Number of skeleton lines to display
 
 > `optional` **testId?**: `string`
 
-Defined in: [types/componentPropExports.ts:350](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/types/componentPropExports.ts#L350)
+Defined in: [types/componentPropExports.ts:350](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/types/componentPropExports.ts#L350)
 
 Optional test ID for automated testing
 
@@ -42,7 +42,7 @@ Optional test ID for automated testing
 
 > `optional` **className?**: `string`
 
-Defined in: [types/componentPropExports.ts:355](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/types/componentPropExports.ts#L355)
+Defined in: [types/componentPropExports.ts:355](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/types/componentPropExports.ts#L355)
 
 Optional CSS class name
 
@@ -52,7 +52,7 @@ Optional CSS class name
 
 > `optional` **variant?**: [`SkeletonVariant`](../type-aliases/SkeletonVariant.md)
 
-Defined in: [types/componentPropExports.ts:522](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/types/componentPropExports.ts#L522)
+Defined in: [types/componentPropExports.ts:522](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/types/componentPropExports.ts#L522)
 
 Skeleton variant for different widget types
 

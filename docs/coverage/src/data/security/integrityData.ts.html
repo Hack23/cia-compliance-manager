@@ -370,7 +370,8 @@
 <a name='L293'></a><a href='#L293'>293</a>
 <a name='L294'></a><a href='#L294'>294</a>
 <a name='L295'></a><a href='#L295'>295</a>
-<a name='L296'></a><a href='#L296'>296</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L296'></a><a href='#L296'>296</a>
+<a name='L297'></a><a href='#L297'>297</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -383,7 +384,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">38x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">39x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -666,6 +668,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { SecurityLevel } from "../../types/cia";
+import { BASE_IMPLEMENTATION_COSTS } from "../../constants/costConstants";
 import { CIADetails } from "../../types/cia-services";
 import { getSecurityLevelColorPair } from "../../utils/colorUtils";
 &nbsp;
@@ -686,8 +689,8 @@ const integrityData: Record&lt;SecurityLevel, CIADetails&gt; = {
       "There is no input validation, no checksums, no audit logging, and no data verification mechanisms.",
     businessImpact:
       "This lack of controls poses a critical risk to decision-making and financial reporting, potentially leading to significant operational disruptions.",
-    capex: 0,
-    opex: 0,
+    capex: BASE_IMPLEMENTATION_COSTS.None.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.None.opex,
     bg: getSecurityLevelColorPair("None").bg,
     text: getSecurityLevelColorPair("None").text,
     recommendations: [
@@ -737,8 +740,8 @@ const integrityData: Record&lt;SecurityLevel, CIADetails&gt; = {
       "Relies on simple input validation, rudimentary access controls, and manual checksum verification without automated oversight.",
     businessImpact:
       "Data inaccuracies may occur intermittently, potentially leading to errors in financial calculations and operational inefficiencies.",
-    capex: 5,
-    opex: 3,
+    capex: BASE_IMPLEMENTATION_COSTS.Low.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Low.opex,
     bg: getSecurityLevelColorPair("Low").bg,
     text: getSecurityLevelColorPair("Low").text,
     recommendations: [
@@ -789,8 +792,8 @@ const integrityData: Record&lt;SecurityLevel, CIADetails&gt; = {
       "Utilizes comprehensive input validation, checksums, version control, and audit logging with a blend of automated and manual checks.",
     businessImpact:
       "Most data corruption is detected and corrected, though sophisticated attacks or subtle errors may still occur.",
-    capex: 15,
-    opex: 10,
+    capex: BASE_IMPLEMENTATION_COSTS.Moderate.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.Moderate.opex,
     bg: getSecurityLevelColorPair("Moderate").bg,
     text: getSecurityLevelColorPair("Moderate").text,
     recommendations: [
@@ -847,8 +850,8 @@ const integrityData: Record&lt;SecurityLevel, CIADetails&gt; = {
       "Incorporates digital signatures, hash verifications, and tamper-resistant audit logs to secure data integrity.",
     businessImpact:
       "Data integrity is strongly maintained, reducing risks in financial and operational decision-making, but the high investment may limit broader scalability.",
-    capex: 30,
-    opex: 20,
+    capex: BASE_IMPLEMENTATION_COSTS.High.capex,
+    opex: BASE_IMPLEMENTATION_COSTS.High.opex,
     bg: getSecurityLevelColorPair("High").bg,
     text: getSecurityLevelColorPair("High").text,
     recommendations: [
@@ -905,8 +908,8 @@ const integrityData: Record&lt;SecurityLevel, CIADetails&gt; = {
       "Employs multi-party verification, blockchain-based ledgers, and zero-knowledge proofs to ensure immutable audit trails.",
     businessImpact:
       "Data integrity is virtually guaranteed, which is critical for high-stakes regulatory and financial environments, but the substantial investment and complexity may not be justifiable for all organizations.",
-    capex: 60,
-    opex: 40,
+    capex: BASE_IMPLEMENTATION_COSTS["Very High"].capex,
+    opex: BASE_IMPLEMENTATION_COSTS["Very High"].opex,
     bg: getSecurityLevelColorPair("Very High").bg,
     text: getSecurityLevelColorPair("Very High").text,
     recommendations: [
@@ -967,7 +970,7 @@ export default integrityData;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-30T11:44:06.096Z
+                at 2026-12-31T11:17:07.084Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

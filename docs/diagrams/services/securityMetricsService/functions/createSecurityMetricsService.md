@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,20 +8,20 @@
 
 > **createSecurityMetricsService**(`dataProvider?`): [`SecurityMetricsService`](../classes/SecurityMetricsService.md)
 
-Defined in: [services/securityMetricsService.ts:1108](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/services/securityMetricsService.ts#L1108)
+Defined in: [services/securityMetricsService.ts:1129](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/services/securityMetricsService.ts#L1129)
 
-Create a SecurityMetricsService instance
+Create a security metrics service instance.
+
+Defaults to the shared canonical data provider
+(see services/dataProviders) so every consumer reads the same
+cost/ROI model.
 
 ## Parameters
 
 ### dataProvider?
 
-[`CIADataProvider`](../../../types/cia-services/interfaces/CIADataProvider.md)
-
-Optional data provider for the service
+[`CIADataProvider`](../../../types/cia-services/interfaces/CIADataProvider.md) = `defaultDataProvider`
 
 ## Returns
 
 [`SecurityMetricsService`](../classes/SecurityMetricsService.md)
-
-A new SecurityMetricsService instance

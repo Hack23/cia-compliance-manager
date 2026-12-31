@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **normalizeSecurityLevel**: (`level?`) => [`SecurityLevel`](../../types/cia/type-aliases/SecurityLevel.md)
 
-Defined in: [utils/index.ts:127](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/utils/index.ts#L127)
+Defined in: [utils/index.ts:121](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/utils/index.ts#L121)
 
 Normalize any security level input to a valid SecurityLevel enum value
 
@@ -36,6 +36,6 @@ normalizeSecurityLevel('high')        // 'High' (case normalization)
 normalizeSecurityLevel('VERY HIGH')   // 'Very High' (case normalization)
 normalizeSecurityLevel(null)          // 'Moderate' (default)
 normalizeSecurityLevel(undefined)     // 'Moderate' (default)
-normalizeSecurityLevel('invalid')     // 'Moderate' (default for invalid input)
+normalizeSecurityLevel('invalid')     // throws RangeError
 normalizeSecurityLevel('High')        // 'High' (already valid)
 ```

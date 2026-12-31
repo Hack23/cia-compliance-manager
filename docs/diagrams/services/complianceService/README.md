@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../README.md)
 
 ***
 
@@ -17,4 +17,3 @@
 ## Functions
 
 - [createComplianceService](functions/createComplianceService.md)
-- [getComplianceStatus](functions/getComplianceStatus.md)

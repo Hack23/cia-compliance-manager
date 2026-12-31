@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > `const` **default**: `React.FC`\<[`CodeBlockProps`](../../../../types/componentPropExports/interfaces/CodeBlockProps.md)\>
 
-Defined in: [components/common/CodeBlock.tsx:115](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/components/common/CodeBlock.tsx#L115)
+Defined in: [components/common/CodeBlock.tsx:137](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/components/common/CodeBlock.tsx#L137)
 
 CodeBlock component - displays code with optional syntax highlighting and copy functionality
 
@@ -25,10 +25,9 @@ It uses simple regex-based syntax highlighting for common languages (TypeScript,
 JavaScript, Python, Bash). Supports copy-to-clipboard functionality and optional
 line numbers.
 
-**Security Note**: The 'code' prop should only contain trusted content. This
-component uses dangerouslySetInnerHTML for syntax highlighting with HTML spans.
-While HTML characters are escaped (&, <, >) before processing, the code input
-should not come from untrusted user sources to prevent potential XSS risks.
+**Security Note**: The 'code' prop is rendered as React text nodes (never as
+HTML), so arbitrary code content is safe to display: markup in the input is
+shown literally instead of being interpreted.
 
 ## Component
 

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../README.md)
 
 ***
 
@@ -9,7 +9,17 @@
 ## Functions
 
 - [formatSecurityLevel](functions/formatSecurityLevel.md)
-- [getSecurityLevelValue](functions/getSecurityLevelValue.md)
-- [getSecurityLevelFromValue](functions/getSecurityLevelFromValue.md)
 - [calculateOverallSecurityLevel](functions/calculateOverallSecurityLevel.md)
 - [calculateRiskLevel](functions/calculateRiskLevel.md)
+
+## References
+
+### getSecurityLevelFromValue
+
+Re-exports [getSecurityLevelFromValue](../cia/functions/getSecurityLevelFromValue.md)
+
+***
+
+### getSecurityLevelValue
+
+Re-exports [getSecurityLevelValue](../cia/functions/getSecurityLevelValue.md)

@@ -42,16 +42,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">50% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/0</span>
+                <span class='fraction'>3/6</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>4/4</span>
+                <span class='fraction'>5/5</span>
             </div>
         
             
@@ -262,8 +262,12 @@
 <a name='L185'></a><a href='#L185'>185</a>
 <a name='L186'></a><a href='#L186'>186</a>
 <a name='L187'></a><a href='#L187'>187</a>
-<a name='L188'></a><a href='#L188'>188</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L188'></a><a href='#L188'>188</a>
+<a name='L189'></a><a href='#L189'>189</a>
+<a name='L190'></a><a href='#L190'>190</a>
+<a name='L191'></a><a href='#L191'>191</a>
+<a name='L192'></a><a href='#L192'>192</a>
+<a name='L193'></a><a href='#L193'>193</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -413,46 +417,51 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">183x</span>
+<span class="cline-any cline-yes">183x</span>
+<span class="cline-any cline-yes">183x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">391x</span>
-<span class="cline-any cline-yes">391x</span>
-<span class="cline-any cline-yes">391x</span>
+<span class="cline-any cline-yes">183x</span>
+<span class="cline-any cline-yes">166x</span>
+<span class="cline-any cline-yes">166x</span>
+<span class="cline-any cline-yes">166x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">391x</span>
-<span class="cline-any cline-yes">201x</span>
-<span class="cline-any cline-yes">201x</span>
-<span class="cline-any cline-yes">201x</span>
-<span class="cline-any cline-yes">201x</span>
-<span class="cline-any cline-yes">200x</span>
-<span class="cline-any cline-yes">200x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">183x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">201x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">391x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">391x</span>
-<span class="cline-any cline-yes">200x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">391x</span>
+<span class="cline-any cline-yes">183x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { useEffect, useState } from "react";
-import {
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { useCallback, useEffect, useRef, useState } from "react";
+import defaultCIAContentService, {
   CIAContentService,
-  createCIAContentService,
 } from "../services/ciaContentService";
 import { toErrorObject } from "../utils";
 &nbsp;
@@ -600,37 +609,43 @@ export interface UseCIAContentServiceReturn {
  * ```
  */
 export const useCIAContentService = (): UseCIAContentServiceReturn =&gt; {
-  const [ciaContentService, setCIAContentService] =
-    useState&lt;CIAContentService | null&gt;(null);
-  const [isLoading, setIsLoading] = useState&lt;boolean&gt;(true);
+  const [isLoading, setIsLoading] = useState&lt;boolean&gt;(false);
   const [error, setError] = useState&lt;Error | null&gt;(null);
-&nbsp;
-  const initService = async () =&gt; {
-    try {
-      setIsLoading(true);
-      const service = createCIAContentService();
-      await service.initialize();
-      setCIAContentService(service);
-      setError(null);
-    } catch (err) {
-      setCIAContentService(null);
-      setError(toErrorObject(err));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-&nbsp;
-  const refresh = () =&gt; {
-    setIsLoading(true);
-    initService();
-  };
+  const isMountedRef = useRef(true);
 &nbsp;
   useEffect(() =&gt; {
-    initService();
+    isMountedRef.current = true;
+    return () =&gt; {
+      isMountedRef.current = false;
+    };
+  }, []);
+&nbsp;
+  // The content service is a stateless, data-only singleton shared by all
+  // consumers (see services/ciaContentService). It is ready synchronously;
+  // refresh() re-runs initialization for callers that need to retry after
+  // an error.
+  const refresh = useCallback(() =&gt; {
+    setIsLoading(true);
+    void (async () =&gt; {
+      try {
+        await defaultCIAContentService.initialize();
+        <span class="missing-if-branch" title="else path not taken" >E</span>if (isMountedRef.current) {
+          setError(null);
+        }
+      } catch (err) {
+        <span class="missing-if-branch" title="else path not taken" >E</span>if (isMountedRef.current) {
+          setError(toErrorObject(err));
+        }
+      } finally {
+        <span class="missing-if-branch" title="else path not taken" >E</span>if (isMountedRef.current) {
+          setIsLoading(false);
+        }
+      }
+    })();
   }, []);
 &nbsp;
   return {
-    ciaContentService,
+    ciaContentService: defaultCIAContentService,
     isLoading,
     error,
     refresh,
@@ -643,7 +658,7 @@ export const useCIAContentService = (): UseCIAContentServiceReturn =&gt; {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-30T11:44:06.208Z
+                at 2026-12-31T11:17:07.195Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../README.md)
 
 ***
 
@@ -30,8 +30,6 @@ to ensure they're properly accessible throughout the application.
 - [announceToScreenReader](variables/announceToScreenReader.md)
 - [meetsContrastRequirement](variables/meetsContrastRequirement.md)
 - [getSecurityLevelColorClass](variables/getSecurityLevelColorClass.md)
-- [getColorForRiskLevel](variables/getColorForRiskLevel.md)
-- [getComplianceStatusColor](variables/getComplianceStatusColor.md)
 - [calculateImplementationCost](variables/calculateImplementationCost.md)
 - [calculateTotalSecurityCost](variables/calculateTotalSecurityCost.md)
 - [calculateSecurityROI](variables/calculateSecurityROI.md)

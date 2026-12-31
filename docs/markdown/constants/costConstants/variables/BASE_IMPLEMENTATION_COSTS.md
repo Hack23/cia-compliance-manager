@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — Markdown Documentation v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — Markdown Documentation v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,9 +8,13 @@
 
 > `const` **BASE\_IMPLEMENTATION\_COSTS**: `object`
 
-Defined in: [constants/costConstants.ts:48](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/constants/costConstants.ts#L48)
+Defined in: [constants/costConstants.ts:52](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/constants/costConstants.ts#L52)
 
-Base implementation costs (in USD) for each security level
+Canonical base implementation costs (in USD) for each security level.
+
+This table is the single cost model for the whole codebase: the cost
+calculation utilities in utils/costCalculationUtils and every
+CIADetails.capex/opex value in the data providers derive from it.
 
 ## Type Declaration
 
@@ -36,11 +40,11 @@ Base implementation costs (in USD) for each security level
 
 #### Low.capex
 
-> **capex**: `number` = `25000`
+> **capex**: `number` = `5000`
 
 #### Low.opex
 
-> **opex**: `number` = `10000`
+> **opex**: `number` = `2000`
 
 #### Low.fte
 
@@ -52,11 +56,11 @@ Base implementation costs (in USD) for each security level
 
 #### Moderate.capex
 
-> **capex**: `number` = `100000`
+> **capex**: `number` = `15000`
 
 #### Moderate.opex
 
-> **opex**: `number` = `50000`
+> **opex**: `number` = `5000`
 
 #### Moderate.fte
 
@@ -68,11 +72,11 @@ Base implementation costs (in USD) for each security level
 
 #### High.capex
 
-> **capex**: `number` = `250000`
+> **capex**: `number` = `50000`
 
 #### High.opex
 
-> **opex**: `number` = `125000`
+> **opex**: `number` = `15000`
 
 #### High.fte
 
@@ -84,11 +88,11 @@ Base implementation costs (in USD) for each security level
 
 #### Very High.capex
 
-> **capex**: `number` = `500000`
+> **capex**: `number` = `200000`
 
 #### Very High.opex
 
-> **opex**: `number` = `250000`
+> **opex**: `number` = `50000`
 
 #### Very High.fte
 

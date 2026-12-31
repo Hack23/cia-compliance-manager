@@ -1,4 +1,4 @@
-[**CIA Compliance Manager — UML Diagrams v1.1.177**](../../../README.md)
+[**CIA Compliance Manager — UML Diagrams v1.1.179**](../../../README.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **calculateTotalSecurityCost**(`availabilityLevel`, `integrityLevel`, `confidentialityLevel`, `orgSize?`, `industry?`): `object`
 
-Defined in: [utils/costCalculationUtils.ts:110](https://github.com/Hack23/cia-compliance-manager/blob/7d3e0a8ac63002dcea9950eab939aefc2d769a01/src/utils/costCalculationUtils.ts#L110)
+Defined in: [utils/costCalculationUtils.ts:114](https://github.com/Hack23/cia-compliance-manager/blob/04eeb4802f01627d082c88d798e95cf11cc6b4ef/src/utils/costCalculationUtils.ts#L114)
 
 Calculate total security costs across all CIA components
 
@@ -61,3 +61,7 @@ Calculate total security costs across all CIA components
 ### totalCost
 
 > **totalCost**: `number`
+
+## Throws
+
+For unrecognised inputs (see calculateImplementationCost)
