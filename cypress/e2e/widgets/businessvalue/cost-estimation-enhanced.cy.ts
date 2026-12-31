@@ -9,7 +9,6 @@ import { costEstimationWidget, securityLevelWidget } from '../../../support/sele
 import { SECURITY_LEVELS } from '../../../support/constants';
 
 // Constants for test timing
-const INTERACTION_DELAY = 200; // 200ms delay between security level changes to allow UI to update
 
 describe('Cost Estimation Widget - Enhanced', () => {
   beforeEach(() => {
@@ -30,11 +29,8 @@ describe('Cost Estimation Widget - Enhanced', () => {
     it('should display cost values after security level selection', () => {
       // Select moderate security levels
       cy.get(securityLevelWidget.availabilitySelect).select(SECURITY_LEVELS.MODERATE, { force: true });
-      cy.wait(INTERACTION_DELAY);
       cy.get(securityLevelWidget.integritySelect).select(SECURITY_LEVELS.MODERATE, { force: true });
-      cy.wait(INTERACTION_DELAY);
       cy.get(securityLevelWidget.confidentialitySelect).select(SECURITY_LEVELS.MODERATE, { force: true });
-      cy.wait(500);
       
       // Verify costs are displayed and not zero
       cy.get(costEstimationWidget.total)
@@ -65,11 +61,11 @@ describe('Cost Estimation Widget - Enhanced', () => {
     it('should update costs when security levels change', () => {
       // Set low security levels
       cy.get(securityLevelWidget.availabilitySelect).select(SECURITY_LEVELS.LOW, { force: true });
-      cy.wait(INTERACTION_DELAY);
       cy.get(securityLevelWidget.integritySelect).select(SECURITY_LEVELS.LOW, { force: true });
-      cy.wait(INTERACTION_DELAY);
       cy.get(securityLevelWidget.confidentialitySelect).select(SECURITY_LEVELS.LOW, { force: true });
-      cy.wait(500);
+      // Retryable guard instead of a fixed wait: the controlled select value
+      // reflects app state, so the cost widget has re-rendered once it holds
+      cy.get(securityLevelWidget.confidentialitySelect).should('have.value', SECURITY_LEVELS.LOW);
       
       // Capture low cost
       let lowCost: string;
@@ -79,11 +75,9 @@ describe('Cost Estimation Widget - Enhanced', () => {
         
         // Set high security levels
         cy.get(securityLevelWidget.availabilitySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-        cy.wait(INTERACTION_DELAY);
         cy.get(securityLevelWidget.integritySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-        cy.wait(INTERACTION_DELAY);
         cy.get(securityLevelWidget.confidentialitySelect).select(SECURITY_LEVELS.HIGH, { force: true });
-        cy.wait(500);
+        cy.get(securityLevelWidget.confidentialitySelect).should('have.value', SECURITY_LEVELS.HIGH);
         
         // Verify high cost is different (and typically higher)
         cy.get(costEstimationWidget.total).invoke('text').should('not.equal', lowCost);
@@ -115,11 +109,9 @@ describe('Cost Estimation Widget - Enhanced', () => {
       
       levels.forEach(level => {
         cy.get(securityLevelWidget.availabilitySelect).select(level, { force: true });
-        cy.wait(INTERACTION_DELAY);
         cy.get(securityLevelWidget.integritySelect).select(level, { force: true });
-        cy.wait(INTERACTION_DELAY);
         cy.get(securityLevelWidget.confidentialitySelect).select(level, { force: true });
-        cy.wait(500);
+        cy.get(securityLevelWidget.confidentialitySelect).should('have.value', level);
         
         cy.get(costEstimationWidget.total).invoke('text').then(text => {
           // Extract numeric value (basic extraction)
@@ -173,7 +165,6 @@ describe('Cost Estimation Widget - Enhanced', () => {
   describe('Responsive Design', () => {
     it('should adapt layout for mobile viewport', () => {
       cy.viewport('iphone-x');
-      cy.wait(500);
       
       cy.get(costEstimationWidget.root)
         .should('be.visible');
@@ -185,7 +176,6 @@ describe('Cost Estimation Widget - Enhanced', () => {
 
     it('should adapt layout for tablet viewport', () => {
       cy.viewport('ipad-2');
-      cy.wait(500);
       
       cy.get(costEstimationWidget.root)
         .should('be.visible');
@@ -193,7 +183,6 @@ describe('Cost Estimation Widget - Enhanced', () => {
 
     it('should display properly on desktop viewport', () => {
       cy.viewport('macbook-15');
-      cy.wait(500);
       
       cy.get(costEstimationWidget.root)
         .should('be.visible');
@@ -245,7 +234,6 @@ describe('Cost Estimation Widget - Enhanced', () => {
       cy.get(securityLevelWidget.availabilitySelect).select(SECURITY_LEVELS.HIGH, { force: true });
       cy.get(securityLevelWidget.availabilitySelect).select(SECURITY_LEVELS.LOW, { force: true });
       cy.get(securityLevelWidget.availabilitySelect).select(SECURITY_LEVELS.MODERATE, { force: true });
-      cy.wait(500);
       
       // Widget should still display costs correctly
       cy.get(costEstimationWidget.root)

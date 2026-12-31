@@ -66,7 +66,6 @@ describe("Security Level Transitions", () => {
         transition.from[1],
         transition.from[2]
       );
-      cy.wait(500); // Reduced wait time
 
       // Take screenshot only once
       cy.screenshot(`transition-initial-${transition.name}`);
@@ -86,7 +85,6 @@ describe("Security Level Transitions", () => {
             transition.to[1],
             transition.to[2]
           );
-          cy.wait(500); // Reduced wait time
 
           // Take screenshot after transition
           cy.screenshot(`transition-after-${transition.name}`);

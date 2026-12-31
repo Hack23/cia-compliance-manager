@@ -45,35 +45,25 @@ describe("Compliance Status Validation", () => {
 
       // More reliable way to set security levels
       cy.setSecurityLevels(...scenario.levels);
-      cy.wait(500); // Reduced wait time
 
       // Take screenshot for debugging (only 2 screenshots now instead of 6)
       cy.screenshot(`compliance-scenario-${scenario.name}`);
 
-      // Search for compliance information using multiple strategies
-      cy.get("body").then(($body) => {
+      // Retryable assertion (replaces the fixed wait + one-shot DOM read):
+      // polls until every expected compliance pattern is present on the page
+      cy.get("body").should(($body) => {
         const bodyText = $body.text();
-
-        // Check if all expected text patterns appear somewhere on the page
-        const allPatternsFound = scenario.expectedTextPatterns.every(
-          (pattern) => pattern.test(bodyText)
+        const missing = scenario.expectedTextPatterns.filter(
+          (pattern) => !pattern.test(bodyText)
         );
-
-        if (allPatternsFound) {
-          cy.log(
-            `✓ Found all expected compliance patterns for ${scenario.name}`
-          );
-        } else {
-          // Log which patterns were not found
-          scenario.expectedTextPatterns.forEach((pattern) => {
-            if (!pattern.test(bodyText)) {
-              cy.log(
-                `⚠️ Could not find pattern: ${pattern} for ${scenario.name}`
-              );
-            }
-          });
-        }
+        expect(
+          missing.map((pattern) => String(pattern)),
+          `missing compliance patterns for ${scenario.name}`
+        ).to.have.length(0);
       });
+      cy.log(
+        `✓ Found all expected compliance patterns for ${scenario.name}`
+      );
     });
   });
 
@@ -84,8 +74,6 @@ describe("Compliance Status Validation", () => {
       SECURITY_LEVELS.HIGH,
       SECURITY_LEVELS.HIGH
     );
-    cy.wait(500); // Reduced wait time
-
     // Look for compliance-related elements using multiple selectors
     const complianceSelectors = [
       '[data-testid*="compliance"]',
@@ -94,7 +82,10 @@ describe("Compliance Status Validation", () => {
       '[class*="framework"]',
     ].join(", ");
 
-    // Try to find compliance elements
+    // Retryable guard instead of a fixed wait: poll until compliance
+    // elements render, then inspect/click within the .then below
+    cy.get(complianceSelectors).should("exist");
+
     cy.get("body").then(($body) => {
       if ($body.find(complianceSelectors).length > 0) {
         cy.get(complianceSelectors).first().scrollIntoView();
@@ -111,7 +102,6 @@ describe("Compliance Status Validation", () => {
 
         if ($body.find(clickableSelectors).length > 0) {
           cy.get(clickableSelectors).first().click({ force: true });
-          cy.wait(300); // Reduced wait time
           cy.log("✓ Successfully clicked on framework item");
         } else {
           cy.log("⚠️ No clickable framework items found");
@@ -129,10 +119,9 @@ describe("Compliance Status Validation", () => {
       SECURITY_LEVELS.HIGH,
       SECURITY_LEVELS.HIGH
     );
-    cy.wait(1000);
-
-    // Look for compliance frameworks section
-    cy.get("body").then(($body) => {
+    // Look for compliance frameworks section. The retryable .should
+    // re-runs the extraction until the assertion below passes (or times out)
+    cy.get("body").should(($body) => {
       // Define a regex pattern to identify framework elements
       const frameworkPattern = /([A-Z0-9]+\s*[A-Z0-9]*\s*[0-9-]*)/g;
 

@@ -66,49 +66,59 @@ export default defineConfig(({ mode }) => ({
     rollupOptions: {
       output: {
         manualChunks: (id) => {
-          // Create separate chunks for better code splitting
-          if (id.includes("node_modules")) {
-            // React and React DOM in separate chunk
-            if (id.includes("react") || id.includes("react-dom") || id.includes("scheduler")) {
+          // Create separate chunks for better code splitting. Match exact
+          // package names / path segments instead of substrings: a bare
+          // includes("react") also catches unrelated packages, and
+          // "\/widgets\/.../" breaks on Windows path separators.
+          const normalizedId = id.replace(/\\/g, "/");
+
+          const nodeModulesMatch = /\/node_modules\/((?:@[^/]+\/)?[^/]+)\//.exec(
+            normalizedId
+          );
+          if (nodeModulesMatch) {
+            const pkg = nodeModulesMatch[1];
+            // React, React DOM, scheduler and the error boundary share a chunk
+            if (
+              pkg === "react" ||
+              pkg === "react-dom" ||
+              pkg === "scheduler" ||
+              pkg === "react-error-boundary"
+            ) {
               return "react-vendor";
             }
             // Chart.js in separate chunk for lazy loading
             // @kurkle/color is a required Chart.js dependency for color handling
-            if (id.includes("chart.js") || id.includes("@kurkle/color")) {
+            if (pkg === "chart.js" || pkg === "@kurkle/color") {
               return "chart";
-            }
-            // React Error Boundary in separate chunk
-            if (id.includes("react-error-boundary")) {
-              return "react-vendor";
             }
             // Other vendor dependencies
             return "vendor";
           }
-          
+
           // Group widgets by category for better chunking efficiency
-          // Assessment Center Widgets (group together)
-          if (id.includes("/widgets/assessmentcenter/") && !id.includes("SecurityLevelWidget")) {
-            return "widgets-assessment";
-          }
-          
-          // Business Value Widgets (group together)
-          if (id.includes("/widgets/businessvalue/")) {
-            return "widgets-business";
-          }
-          
-          // Impact Analysis Widgets (group together)
-          if (id.includes("/widgets/impactanalysis/")) {
-            return "widgets-impact";
-          }
-          
-          // Implementation Guide Widgets (Chart.js widgets separate)
-          if (id.includes("/widgets/implementationguide/")) {
-            if (id.includes("SecurityVisualizationWidget")) {
-              return "widgets-visualization";
+          const segments = normalizedId.split("/");
+          const widgetsIndex = segments.indexOf("widgets");
+          if (widgetsIndex >= 0) {
+            const category = segments[widgetsIndex + 1];
+            const fileName = segments[segments.length - 1] ?? "";
+            switch (category) {
+              case "assessmentcenter":
+                // SecurityLevelWidget stays in the entry chunk (above the fold)
+                return fileName.includes("SecurityLevelWidget")
+                  ? undefined
+                  : "widgets-assessment";
+              case "businessvalue":
+                return "widgets-business";
+              case "impactanalysis":
+                return "widgets-impact";
+              case "implementationguide":
+                // Chart.js widgets separate from other implementation widgets
+                return fileName.includes("SecurityVisualizationWidget")
+                  ? "widgets-visualization"
+                  : "widgets-implementation";
             }
-            // Other implementation widgets together
-            return "widgets-implementation";
           }
+          return undefined;
         },
       },
       external: (id) => id.includes(".test.") || id.includes("__mocks__"),

@@ -82,7 +82,6 @@ const additionalTests = () => {
 
               // Try clicking first two tabs
               cy.wrap($tabs).eq(0).click({ force: true });
-              cy.wait(200);
               cy.wrap($tabs).eq(1).click({ force: true });
             }
           });

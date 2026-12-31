@@ -497,7 +497,6 @@ describe("Complete Assessment Workflow", () => {
 
       viewports.forEach(viewport => {
         cy.viewport(viewport.width, viewport.height);
-        cy.wait(300);
 
         // Verify all key widgets are still visible and functional
         cy.get('[data-testid*="security-level"]').should('be.visible');

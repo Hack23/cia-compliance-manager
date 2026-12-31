@@ -242,11 +242,10 @@ describe("Security Headers", () => {
       });
       cy.ensureAppLoaded();
 
-      // Wait a moment for any violations to be reported
-      cy.wait(1000);
-
-      // Verify no violations occurred during page load
-      cy.window().then((win) => {
+      // Verify no violations occurred during page load. The retryable
+      // .should replaces a fixed wait: it re-checks until the assertion
+      // holds or the command timeout expires.
+      cy.window().should((win) => {
         const violations = (
           win as WindowWithCSPViolations
         ).cspViolations();
