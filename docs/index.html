@@ -2,6 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Apply the persisted/system theme before first paint to avoid a
+      // flash of the wrong theme (dark-mode FOUC). Mirrors the 'darkMode'
+      // localStorage key managed by useLocalStorage in the app.
+      try {
+        var storedTheme = window.localStorage.getItem('darkMode');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (storedTheme ? JSON.parse(storedTheme) : prefersDark) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // localStorage unavailable (e.g. blocked storage): default to light.
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
@@ -29,20 +43,17 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <!-- Clickjacking protection: X-Frame-Options and frame-ancestors must be set via HTTP headers, not meta tags -->
     <!-- These are configured in vite.config.ts (dev) and CloudFront response headers (production) -->
-    <!-- Cross-Origin isolation for Spectre vulnerability protection -->
-    <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin" />
-    <meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp" />
     <!-- Referrer Policy: Control information sent in Referer header -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     
     <title>CIA Compliance Manager</title>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2970031bfc314f63a29a2bd4dd566c20"}'></script><!-- End Cloudflare Web Analytics -->
-    <script type="module" crossorigin src="./assets/index-BfeNIWv7.js"></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "%VITE_CLOUDFLARE_BEACON_TOKEN%"}'></script><!-- End Cloudflare Web Analytics -->
+    <script type="module" crossorigin src="./assets/index-xrJsLDZl.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="./assets/react-vendor---Vy1Dcv.js">
     <link rel="modulepreload" crossorigin href="./assets/chart-Cd-vsIE7.js">
-    <link rel="modulepreload" crossorigin href="./assets/widgets-assessment-CjF259X8.js">
-    <link rel="modulepreload" crossorigin href="./assets/widgets-business-DRfioUrx.js">
+    <link rel="modulepreload" crossorigin href="./assets/widgets-assessment-CWhhoMa4.js">
+    <link rel="modulepreload" crossorigin href="./assets/widgets-business-Ds6acJdM.js">
     <link rel="stylesheet" crossorigin href="./assets/index-nHMQbBls.css">
   </head>
   <body>
